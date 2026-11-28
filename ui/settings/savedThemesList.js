@@ -14,6 +14,7 @@
 import { BASES, SAVED_PREFIX, autoTargetOptions } from './preferences.js';
 import { savedThemeScheme } from './savedThemes.js';
 import { escapeHtml, escapeAttr } from '../html.js';
+import { iconoOculto } from '../emoji.js';
 
 /** Pinta los temas guardados como radios del fieldset «Tema».
  *
@@ -29,7 +30,9 @@ export function renderSavedThemes(contenedor, temas, { editable, onRemove } = {}
 
   contenedor.innerHTML = temas.map(theme => {
     const scheme = savedThemeScheme(theme);
-    const icon = scheme === 'light' ? '☀' : '🌙';
+    // El icono es decorativo: va con aria-hidden para que el lector
+    // de pantalla no lo pronuncie.
+    const icon = iconoOculto(scheme === 'light' ? '☀' : '🌙');
     // El `id` de un tema guardado viene del `localStorage`: se escapa
     // como el nombre (el HTML lo vuelve a decodificar al leer el
     // atributo, así que `dataset.id` sigue siendo el mismo id).
@@ -41,7 +44,7 @@ export function renderSavedThemes(contenedor, temas, { editable, onRemove } = {}
         <div class="saved-theme-row">
           <label class="settings-option saved-theme-option">
             <input type="radio" name="theme" value="${SAVED_PREFIX}${escapeAttr(theme.id)}">
-            <span aria-hidden="true">${icon}</span>
+            ${icon}
             <span class="saved-theme-name">${escapeHtml(theme.name)} <small>(creado por ti)</small></span>
           </label>
           ${deleteBtn}
@@ -58,7 +61,11 @@ export function renderSavedThemes(contenedor, temas, { editable, onRemove } = {}
 }
 
 /** Pinta las opciones del desplegable «Empezar desde»: los estilos
- *  base y, si el usuario tiene, sus temas guardados. */
+ *  base y, si el usuario tiene, sus temas guardados.
+ *
+ *  El icono de los temas guardados va en el texto de la opción: un
+ *  <option> no admite etiquetas (su nombre accesible sale del texto),
+ *  así que ahí no se puede esconder con aria-hidden. */
 export function renderBaseOptions(contenedor, temas) {
   const baseOptions = Object.entries(BASES)
     .map(([id, base]) => `<option value="${id}">${base.label}</option>`)

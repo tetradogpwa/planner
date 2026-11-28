@@ -100,7 +100,7 @@
 
     <div class="custom-actions">
       <button type="button" class="settings-btn settings-btn-block" id="customRestore" title="Volver a los colores originales del estilo elegido">
-        ↺ Restaurar tema
+        <span aria-hidden="true">↺</span> Restaurar tema
       </button>
     </div>
 
@@ -125,14 +125,14 @@
           <legend class="visually-hidden">Es claro u oscuro</legend>
           <label class="settings-option settings-option-small">
             <input type="radio" name="customScheme" value="light">
-            <span>☀ Claro</span>
+            <span><span aria-hidden="true">☀</span> Claro</span>
           </label>
           <label class="settings-option settings-option-small">
             <input type="radio" name="customScheme" value="dark">
-            <span>🌙 Oscuro</span>
+            <span><span aria-hidden="true">🌙</span> Oscuro</span>
           </label>
         </fieldset>
-        <button type="button" class="settings-btn" id="customSave">💾 Guardar</button>
+        <button type="button" class="settings-btn" id="customSave"><span aria-hidden="true">💾</span> Guardar</button>
       </div>
       <p class="settings-help">
         Marca si el tema que vas a guardar es claro u oscuro. Esto se

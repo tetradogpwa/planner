@@ -87,11 +87,21 @@ describe('Gestión de datos: importar, exportar, borrar y PDF', () => {
     // La tarjeta avisa en su #dataStatus con el emoji y el plural.
     await esperarStatus('#dataStatus', '✅ 3 tarea(s) importada(s)');
 
+    // El icono va con aria-hidden: el lector de pantalla anuncia el
+    // texto del mensaje, no el emoji (T-090).
+    const icono = await browser.execute(() => {
+      const span = document.querySelector('#dataStatus span[aria-hidden="true"]');
+      return span ? span.textContent : null;
+    });
+    expect(icono).toBe('✅');
+
     // Y la app entera se ha enterado del cambio.
     const eventos = await browser.execute(() => window.__changed);
     const importacion = eventos.find(e => e.action === 'import');
     expect(importacion).toBeTruthy();   // la importación despacha planner:changed
-    expect(importacion.status).toBe('✅ 3 tarea(s) importada(s)');
+    // El mensaje que se anuncia va SIN emoji: el icono de la tarjeta va
+    // con aria-hidden (T-090) y aquí solo se anuncia el texto.
+    expect(importacion.status).toBe('3 tarea(s) importada(s)');
 
     // Volvemos a la vista Tareas para ver la lista: la lista se
     // actualiza al disparar 'change' (la importación sustituye

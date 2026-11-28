@@ -3,6 +3,7 @@ import { todayISO }         from '../../../back/calendar.js';
 import { DAY_NAMES }        from '../../../back/dayNames.js';
 import { cargarFragmentos, inyectarHtml } from '../../base-card.js';
 import { escapeAttr }      from '../../html.js';
+import { iconoOculto, nodoIconoOculto } from '../../emoji.js';
 
 // Las plantillas de la tarjeta. El CSS necesita su ruta aparte (para
 // inyectarlo junto al HTML): el HTML lleva marcadores {{id}} que se
@@ -229,7 +230,7 @@ export class TaskForm {
         <div class="cycle-week-header">
           <span class="cycle-week-label">Semana ${wi + 1}</span>
           ${this.cycleWeeks.length > 1
-            ? `<button class="btn-remove-week" data-wi="${wi}">✕ Quitar</button>`
+            ? `<button class="btn-remove-week" data-wi="${wi}">${iconoOculto('✕')} Quitar</button>`
             : ''}
         </div>
         <div class="days-grid">${this.#dayCheckboxes(flags)}</div>
@@ -239,7 +240,7 @@ export class TaskForm {
 
     const addBtn = document.createElement('button');
     addBtn.className   = 'btn-add-week';
-    addBtn.textContent = '＋ Añadir semana al ciclo';
+    addBtn.append(nodoIconoOculto('＋'), document.createTextNode(' Añadir semana al ciclo'));
     builder.appendChild(addBtn);
 
     builder.addEventListener('change', e => {

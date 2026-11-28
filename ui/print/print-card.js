@@ -3,6 +3,7 @@ import { DAY_NAMES } from '../../back/dayNames.js';
 import { escapeHtml } from '../html.js';
 import { montarTarjeta } from '../base-card.js';
 import { slotLabel } from '../slotLabel.js';
+import { escribirEstado, nodoIconoOculto } from '../emoji.js';
 
 export class PrintCard {
   constructor(root, context) {
@@ -33,13 +34,17 @@ export class PrintCard {
     };
   }
 
-  #setStatus(msg) {
-    const el = this.root.querySelector('#printStatus');
-    if (el) el.textContent = msg;
+  /** Escribe el mensaje de estado de la impresión.
+   *
+   *  El icono es decorativo: va en un <span aria-hidden="true"> (lo
+   *  pone ui/emoji.js), así que el lector de pantalla no lo pronuncia
+   *  y solo anuncia el texto. */
+  #setStatus(texto, icono = null) {
+    escribirEstado(this.root.querySelector('#printStatus'), texto, icono);
   }
 
   async export(nWeeks, avoid) {
-    this.#setStatus('⏳ Generando PDF…');
+    this.#setStatus('Generando PDF…', nodoIconoOculto('⏳'));
 
     // El PDF parte de la semana que contiene hoy (no de la fecha de
     // inicio del planificador).
@@ -107,10 +112,10 @@ export class PrintCard {
         })
         .from(container)
         .save();
-      this.#setStatus('✅ PDF generado');
+      this.#setStatus('PDF generado', nodoIconoOculto('✅'));
     } catch (e) {
       console.error(e);
-      this.#setStatus('❌ Error al generar PDF');
+      this.#setStatus('Error al generar PDF', nodoIconoOculto('❌'));
     } finally {
       container.remove();
       setTimeout(() => this.#setStatus(''), 4000);

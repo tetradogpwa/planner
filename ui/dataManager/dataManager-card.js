@@ -4,6 +4,7 @@ import { formatLocalDate, parseLocalDate }                from '../../back/calen
 import { montarTarjeta }                                  from '../base-card.js';
 import { abrirDialogo, mostrarAviso }                      from '../avisos.js';
 import { getPreferences, sanitizePreferences, setPreferences } from '../settings/preferences.js';
+import { escribirEstado, nodoIconoOculto }                 from '../emoji.js';
 
 export class DataManagerCard {
   constructor(root, context) {
@@ -67,7 +68,7 @@ export class DataManagerCard {
           copia = parseBackup(ev.target.result, { origin: this.context.StartDate });
         } catch (err) {
           console.warn('[datos] importación descartada:', err);
-          this.#setStatus('❌ JSON inválido');
+          this.#setStatus('JSON inválido', nodoIconoOculto('❌'));
           return;
         }
 
@@ -75,7 +76,8 @@ export class DataManagerCard {
           // El JSON es válido pero no trae ninguna tarea que sepamos
           // leer. Tampoco borramos la lista: para vaciarla hay un botón
           // explícito ("Borrar"), y aquí el usuario no ha pedido nada.
-          this.#setStatus('⚠ El JSON no contiene tareas reconocibles; la lista no se ha modificado');
+          this.#setStatus('El JSON no contiene tareas reconocibles; la lista no se ha modificado',
+            nodoIconoOculto('⚠'));
           return;
         }
 
@@ -90,7 +92,8 @@ export class DataManagerCard {
         });
         if (respuesta !== 'aceptar') {
           // Cancelar no toca nada: la lista sigue como estaba.
-          this.#setStatus('⚠ Importación cancelada; la lista no se ha modificado');
+          this.#setStatus('Importación cancelada; la lista no se ha modificado',
+            nodoIconoOculto('⚠'));
           return;
         }
 
@@ -105,8 +108,13 @@ export class DataManagerCard {
         if (copia.startDate) this.context.StartDate = parseLocalDate(copia.startDate);
         if (copia.preferences) setPreferences(sanitizePreferences(copia.preferences));
 
-        const mensaje = `✅ ${copia.tareas.length} tarea(s) importada(s)`;
-        this.#setStatus(mensaje);
+        // El mensaje que se anuncia (el del evento, que va a la región
+        // role="status" de la app) va SIN emoji: un lector de pantalla
+        // lo pronuncia tal cual y un emoji leído en voz alta suena a
+        // máquina. En la tarjeta el icono sí se ve, pero con
+        // aria-hidden (T-090).
+        const mensaje = `${copia.tareas.length} tarea(s) importada(s)`;
+        this.#setStatus(mensaje, nodoIconoOculto('✅'));
         // Avisamos al resto de la app para que las demás vistas se
         // repinten y se anuncie el resultado.
         emitChanged('import', mensaje);
@@ -139,10 +147,11 @@ export class DataManagerCard {
       this.context.Tasks.length = 0;
       // Con las tareas se van también sus marcas de «hecho» (T-050).
       this.context.ClearAllMarks();
-      this.#setStatus('🗑️ Datos borrados');
+      this.#setStatus('Datos borrados', nodoIconoOculto('🗑️'));
       // La app entera tiene que enterarse del cambio: sin este aviso,
-      // las demás vistas no se repintan (T-053).
-      emitChanged('clear', '🗑️ Datos borrados');
+      // las demás vistas no se repintan (T-053). El mensaje va sin
+      // emoji: se anuncia en la región role="status" de la app.
+      emitChanged('clear', 'Datos borrados');
       // Y se puede deshacer.
       mostrarAviso({
         texto: `Tareas borradas (${total})`,
@@ -156,7 +165,7 @@ export class DataManagerCard {
   #deshacerBorrado(foto) {
     const tareas = this.context.RestaurarTodas(foto);
     if (tareas.length === 0) return;
-    this.#setStatus('↩️ Tareas restauradas');
+    this.#setStatus('Tareas restauradas', nodoIconoOculto('↩️'));
     emitChanged('restore', 'Tareas restauradas');
     // El aviso ya no está (el botón que tenía el foco ha
     // desaparecido): el foco vuelve al botón de Borrar, si se ve.
@@ -164,8 +173,12 @@ export class DataManagerCard {
     if (btn && btn.offsetParent !== null) btn.focus();
   }
 
-  #setStatus(msg) {
-    const el = this.root.querySelector('#dataStatus');
-    if (el) el.textContent = msg;
+  /** Escribe el mensaje de estado de la tarjeta.
+   *
+   *  El icono es decorativo: va en un <span aria-hidden="true"> (lo
+   *  pone ui/emoji.js), así que el lector de pantalla no lo pronuncia
+   *  y solo anuncia el texto. */
+  #setStatus(texto, icono = null) {
+    escribirEstado(this.root.querySelector('#dataStatus'), texto, icono);
   }
 }

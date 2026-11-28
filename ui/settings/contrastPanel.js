@@ -16,6 +16,7 @@ import {
   COLOR_GROUPS,
   CONTRAST_CHECKS,
 } from './preferences.js';
+import { iconoOculto } from '../emoji.js';
 
 const formatRatio = (r) => r.toFixed(2).replace('.', ',');
 
@@ -82,6 +83,12 @@ export function renderContrast(contenedor, colores) {
     const ok = ratio >= check.min;
     if (!ok) failures++;
 
+    // El veredicto lleva un icono decorativo: va con aria-hidden para
+    // que el lector de pantalla no lo lea ("check mark").
+    const veredicto = ok
+      ? `${iconoOculto('✓')} Se lee bien`
+      : `${iconoOculto('✗')} Poco contraste (mín. ${formatRatio(check.min)}:1)`;
+
     let fixesHtml = '';
     if (!ok) {
       const fixes = suggestContrastFixes(fg, bg, check.min);
@@ -126,7 +133,7 @@ export function renderContrast(contenedor, colores) {
           <span class="contrast-swatch" style="background:${bg};color:${fg}" aria-hidden="true">Aa</span>
           <span class="contrast-label">${check.label}</span>
           <span class="contrast-ratio">${formatRatio(ratio)}:1</span>
-          <span class="contrast-verdict">${ok ? '✓ Se lee bien' : `✗ Poco contraste (mín. ${formatRatio(check.min)}:1)`}</span>
+          <span class="contrast-verdict">${veredicto}</span>
           ${fixesHtml}
         </li>`;
   }).join('');
