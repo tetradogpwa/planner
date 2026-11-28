@@ -7687,10 +7687,10 @@
     {
       "id": "T-095",
       "title": "Si las tareas guardadas no se pueden leer, no se pierden al editar",
-      "status": "en_revision",
+      "status": "hecha",
       "relatedTo": "T-045",
       "created": "2026-11-25T15:38:20Z",
-      "updated": "2026-11-28T20:32:51Z",
+      "updated": "2026-11-28T20:52:07Z",
       "attempts": 2,
       "requests": [
         {
@@ -7767,6 +7767,11 @@
           "at": "2026-11-28T20:32:51Z",
           "event": "estado → en_revision",
           "note": "MiniMax ha terminado"
+        },
+        {
+          "at": "2026-11-28T20:52:07Z",
+          "event": "estado → hecha",
+          "note": "Aprobada por la revisión automática; pruebas en verde y commit hecho."
         }
       ],
       "reto": {

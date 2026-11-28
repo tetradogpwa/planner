@@ -5,21 +5,21 @@
 > de cada tarea (dificultad y delicadeza) la hace MiniMax con
 > `tools/minimax/evaluar.sh`. No lo edites a mano: se sobrescribe.
 
-Actualizado: 2026-11-28 20:38 UTC
+Actualizado: 2026-11-28 20:52 UTC
 
 ## Ahora
 
-**T-095 · Si las tareas guardadas no se pueden leer, no se pierden al editar**
+**T-096 · Deshacer «Borrar todo» no borra las tareas creadas después**
 
-- Estado: En revisión (M3) · intentos en total: 2 · correcciones recibidas: 1
+- Estado: Siguiente en la cola · intentos en total: 0 · correcciones recibidas: 0
 - Dificultad: 🟡 media · Delicadeza: 🔴 alta
-- Reto: Guarda una copia del texto de tareas que no se pudo leer y avisa al usuario al arrancar, con prueba que arranca la app. Si se cuela, el usuario pierde sus tareas sin enterarse.
+- Reto: Deshacer «Borrar todo» debe reponer las tareas creadas después y evitar identificadores repetidos. Si se equivoca, el usuario ve tareas duplicadas o desaparece trabajo suyo.
 
 ## Resumen
 
-- Abiertas: 13 (0 sin evaluar)
-- Dificultad: 🟢 3 fácil · 🟡 9 media · 🔴 1 difícil
-- Delicadeza: 🟢 2 baja · 🟡 5 media · 🔴 6 alta
+- Abiertas: 12 (0 sin evaluar)
+- Dificultad: 🟢 3 fácil · 🟡 8 media · 🔴 1 difícil
+- Delicadeza: 🟢 2 baja · 🟡 5 media · 🔴 5 alta
 
 **Dificultad**: cuánto trabajo y riesgo de equivocarse tiene la tarea.
 **Delicadeza**: cuánto daño haría un error que se colara (datos del
@@ -29,7 +29,6 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 
 | Tarea | Estado | Dificultad | Delicadeza | Intentos | Título |
 |---|---|---|---|---|---|
-| T-095 | En revisión (M3) | 🟡 media | 🔴 alta | 2 | Si las tareas guardadas no se pueden leer, no se pierden al editar |
 | T-096 | Pendiente | 🟡 media | 🔴 alta | 0 | Deshacer «Borrar todo» no borra las tareas creadas después |
 | T-097 | Pendiente | 🟡 media | 🔴 alta | 0 | Deshacer varios borrados en otro orden deja cada tarea en su sitio |
 | T-098 | Pendiente | 🟡 media | 🔴 alta | 0 | La copia de seguridad incluye los temas guardados |
@@ -44,12 +43,6 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 | T-108 | Pendiente | 🟡 media | 🟡 media | 0 | Editar un color con un tema predefinido activo parte de ese tema y aplica el cambio |
 
 ## El reto de cada tarea
-
-### T-095 · Si las tareas guardadas no se pueden leer, no se pierden al editar
-
-🟡 media · delicadeza 🔴 alta · sigue a T-045
-
-Guarda una copia del texto de tareas que no se pudo leer y avisa al usuario al arrancar, con prueba que arranca la app. Si se cuela, el usuario pierde sus tareas sin enterarse.
 
 ### T-096 · Deshacer «Borrar todo» no borra las tareas creadas después
 
@@ -125,8 +118,8 @@ Al editar un color con un tema predefinido, el cambio se guardará y partirá de
 
 ## Últimas terminadas
 
+- T-095 · Si las tareas guardadas no se pueden leer, no se pierden al editar (2026-11-28, 2 intentos)
 - T-094 · Prueba: marcar dos veces la misma aparición no la duplica (2026-11-28, 1 intento)
 - T-093 · El progreso de cada día no es una región role=status (2026-11-28, 2 intentos)
 - T-092 · Borrar ui/escape.js: un solo escapado de HTML (2026-11-28, 1 intento)
 - T-091 · Cada campo con su label for y fuera la nota vieja de ui/week (2026-11-28, 1 intento)
-- T-090 · Emojis decorativos con aria-hidden (2026-11-28, 2 intentos)
