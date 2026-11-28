@@ -103,8 +103,9 @@
   display: inline-block;
 }
 
-/* Cuántas hay hechas: "2/5 hechas". Vive en una región role="status",
-   así que el cambio se anuncia a los lectores de pantalla. */
+/* Cuántas hay hechas: "2/5 hechas". Es texto normal, no una región viva:
+   el cambio se anuncia en la región global #plannerStatus (ver
+   anunciarProgreso en taskItem-card.js). */
 .day-progress {
   font-size: calc(0.75rem * var(--fs-meta));
   font-weight: 700;

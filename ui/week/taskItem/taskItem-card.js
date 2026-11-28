@@ -185,6 +185,7 @@ export class TaskItemCard {
       try {
         if (check.checked) PlannerApi.markTask(taskId, date, Number(vez));
         else              PlannerApi.unmarkTask(taskId, date, Number(vez));
+        this.anunciarProgreso();
       } catch (err) {
         // Si no se ha podido guardar, la casilla vuelve a su estado.
         check.checked = !check.checked;
@@ -230,6 +231,24 @@ export class TaskItemCard {
   updateProgress(hechas) {
     const total = this.total ?? 0;
     this.progressEl.textContent = total > 0 ? `${hechas}/${total} hechas` : '';
+  }
+
+  /** Anuncia en la región global de estado (#plannerStatus) cómo queda
+   *  el día: su nombre y cuántas de sus tareas están hechas.
+   *
+   *  El aviso va a UNA región para toda la app, y no a una por día: en
+   *  «Próximas semanas» se pintan doce semanas (84 días) y, con un
+   *  role="status" en cada contador, se anunciaban todos a la vez. */
+  anunciarProgreso() {
+    const region = document.getElementById('plannerStatus');
+    if (!region) return;
+    const hechas = this.list.querySelectorAll('.task-check:checked').length;
+    const total  = this.total ?? 0;
+    const aviso  = `${this.dayLabel}: ${hechas}/${total} hechas`;
+    // El mensaje que deja la API ("Tarea «X» marcada como hecha") se
+    // conserva delante: así se oye qué pasó y cómo queda el día.
+    const previo = region.textContent?.trim();
+    region.textContent = previo ? `${previo}. ${aviso}` : aviso;
   }
 
   open() {
