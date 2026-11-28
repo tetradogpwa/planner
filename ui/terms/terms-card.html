@@ -8,17 +8,24 @@
 
     <div class="terms-tabs" role="tablist" aria-label="Documentos legales">
       <button class="terms-tab" role="tab" data-doc="TERMS"
-              id="terms-tab-TERMS" aria-controls="terms-panel"
+              id="terms-tab-TERMS" aria-controls="terms-panel-TERMS"
               aria-selected="true" tabindex="0">Términos de uso</button>
       <button class="terms-tab" role="tab" data-doc="EULA"
-              id="terms-tab-EULA"  aria-controls="terms-panel"
+              id="terms-tab-EULA"  aria-controls="terms-panel-EULA"
               aria-selected="false" tabindex="-1">Licencia (EULA)</button>
       <button class="terms-tab" role="tab" data-doc="PRIVACY"
-              id="terms-tab-PRIVACY" aria-controls="terms-panel"
+              id="terms-tab-PRIVACY" aria-controls="terms-panel-PRIVACY"
               aria-selected="false" tabindex="-1">Privacidad</button>
     </div>
+    <!-- Cada pestaña tiene su propio panel (aria-controls apunta a su
+         id) y solo se ve el de la pestaña elegida: los demás van
+         ocultos con el atributo hidden. -->
     <article class="terms-doc" role="tabpanel" tabindex="0"
-             id="terms-panel" aria-labelledby="terms-tab-TERMS"></article>
+             id="terms-panel-TERMS" aria-labelledby="terms-tab-TERMS"></article>
+    <article class="terms-doc" role="tabpanel" tabindex="0"
+             id="terms-panel-EULA" aria-labelledby="terms-tab-EULA" hidden></article>
+    <article class="terms-doc" role="tabpanel" tabindex="0"
+             id="terms-panel-PRIVACY" aria-labelledby="terms-tab-PRIVACY" hidden></article>
 
     <div class="terms-actions">
       <button class="terms-btn" data-action="accept">Acepto los términos y la licencia</button>

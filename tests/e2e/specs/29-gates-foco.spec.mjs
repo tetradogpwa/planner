@@ -1,3 +1,112 @@
+// ────────────────────────────────────────────────────────────────────
+// T-089: cada pestaña de los términos controla su propio panel.
+//
+// Las tres pestañas de la pantalla de términos apuntaban con
+// aria-controls al MISMO panel (#terms-panel) y era ese panel el que
+// cambiaba de nombre al cambiar de pestaña. Ahora cada pestaña tiene
+// el suyo (terms-panel-TERMS, terms-panel-EULA, terms-panel-PRIVACY):
+// solo se ve el de la pestaña elegida y los otros dos van ocultos.
+//
+// Este bloque va ANTES del del consentimiento a propósito: la pantalla
+// de términos solo está en pie hasta que se aceptan.
+// ────────────────────────────────────────────────────────────────────
+
+/** Con qué empieza cada documento: comprueba que el panel que se ve
+ *  es el de la pestaña elegida. */
+const TITULO_DEL_DOC = {
+  TERMS:   'Términos de Servicio',
+  EULA:    'Contrato de Licencia',
+  PRIVACY: 'Política de Privacidad',
+};
+
+describe('Términos: cada pestaña tiene su panel (T-089)', () => {
+
+  it('cada pestaña apunta a un panel propio y al activarla solo se ve el suyo', async () => {
+    // La pantalla de términos es lo primero que ve la persona en una
+    // instalación nueva: aquí sigue en pie.
+    expect(await esperarArranque()).toBe('terminos');
+
+    // Cada pestaña apunta a SU panel: un id que existe y que es
+    // distinto en las tres.
+    const pestanas = await browser.execute(() =>
+      [...document.querySelectorAll('.terms-tab')].map(t => ({
+        doc: t.dataset.doc,
+        panel: t.getAttribute('aria-controls'),
+      })));
+    expect(pestanas.length).toBe(3);
+    expect(new Set(pestanas.map(p => p.panel)).size).toBe(3);
+    for (const { panel } of pestanas) {
+      const existe = await browser.execute(id => {
+        const el = document.getElementById(id);
+        return !!el && el.getAttribute('role') === 'tabpanel';
+      }, panel);
+      expect(existe).toBe(true);
+    }
+
+    // Al elegir una pestaña, su panel es el único visible y trae su
+    // documento.
+    for (const { doc, panel } of pestanas) {
+      await $(`#terms-tab-${doc}`).click();
+      await browser.waitUntil(
+        async () => await browser.execute((id) => {
+          const el = document.getElementById(id);
+          return !!el && !el.hidden && el.textContent.trim() !== '';
+        }, panel),
+        { timeout: 10_000, timeoutMsg: `El panel ${panel} no se mostró al elegir ${doc}` },
+      );
+
+      // Los otros dos paneles están ocultos.
+      const visibles = await browser.execute(() =>
+        [...document.querySelectorAll('.terms-gate [role="tabpanel"]')]
+          .filter(p => !p.hidden).map(p => p.id));
+      expect(visibles).toEqual([panel]);
+
+      // Y el texto es el del documento de esa pestaña.
+      const texto = await browser.execute(
+        id => document.getElementById(id).textContent, panel);
+      expect(texto).toContain(TITULO_DEL_DOC[doc]);
+    }
+  });
+
+  it('con letra al 200 % en móvil el panel no se sale de la pantalla', async () => {
+    await ventanaMovil(390, 844);
+    // Letra al 200 %: así lo aplica la app (root.style.fontSize).
+    await browser.execute(() => {
+      document.documentElement.style.fontSize = '200%';
+    });
+    // Se elige el documento más largo (el de privacidad) para medirlo.
+    await $('#terms-tab-PRIVACY').click();
+    await browser.waitUntil(
+      async () => await browser.execute(() => {
+        const el = document.querySelector('.terms-gate [role="tabpanel"]:not([hidden])');
+        return !!el && el.textContent.trim() !== '';
+      }),
+      { timeout: 10_000, timeoutMsg: 'El panel de privacidad no se pintó' },
+    );
+
+    const desborde = await browser.execute(() => {
+      const doc = document.documentElement;
+      const caja = document.querySelector('.terms-box');
+      const panel = document.querySelector('.terms-gate [role="tabpanel"]:not([hidden])');
+      return {
+        doc:   doc.scrollWidth - doc.clientWidth,
+        caja:  caja  ? caja.scrollWidth  - caja.clientWidth  : 0,
+        panel: panel ? panel.scrollWidth - panel.clientWidth : 0,
+      };
+    });
+    // Ni la página, ni la caja de los términos, ni el panel se salen
+    // de la pantalla.
+    expect(desborde.doc).toBeLessThanOrEqual(1);
+    expect(desborde.caja).toBeLessThanOrEqual(1);
+    expect(desborde.panel).toBeLessThanOrEqual(1);
+
+    // Se deja la ventana como estaba.
+    await browser.execute(() => { document.documentElement.style.fontSize = '100%'; });
+    await ventanaEscritorio();
+  });
+});
+
+// ────────────────────────────────────────────────────────────────────
 // Foco atrapado en el gate de consentimiento (T-087).
 //
 // La pantalla de consentimiento se declara como diálogo modal
@@ -12,7 +121,12 @@
 // y se recorre con el teclado real.
 
 import { Key } from 'webdriverio';
-import { aceptarTerminos } from '../helpers.mjs';
+import {
+  aceptarTerminos,
+  esperarArranque,
+  ventanaMovil,
+  ventanaEscritorio,
+} from '../helpers.mjs';
 
 /** ¿Está el foco dentro del gate de consentimiento? */
 const focoDentroDelGate = () => browser.execute(() => {

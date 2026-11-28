@@ -98,8 +98,16 @@ export class TermsCard {
   }
 
   mount() {
-    this.docEl = this.root.querySelector('.terms-doc');
     this.tabs  = [...this.root.querySelectorAll('.terms-tab')];
+    // Cada pestaña tiene su propio panel: se busca por el id que la
+    // pestaña anuncia en aria-controls (así el vínculo entre la
+    // pestaña y su panel no se puede romper por un lado solo).
+    this.panels = {};
+    for (const tab of this.tabs) {
+      const id = tab.getAttribute('aria-controls');
+      const panel = id ? this.root.querySelector(`#${id}`) : null;
+      if (panel) this.panels[tab.dataset.doc] = panel;
+    }
     this.tabs.forEach(tab =>
       tab.addEventListener('click', () => this.showDoc(tab.dataset.doc))
     );
@@ -140,17 +148,20 @@ export class TermsCard {
       t.setAttribute('aria-selected', String(isSelected));
       t.setAttribute('tabindex', isSelected ? '0' : '-1');
     });
-    // El panel siempre expone qué pestaña lo controla para que los
-    // lectores de pantalla anuncien el nombre al entrar.
-    const activeTab = this.tabs.find(t => t.dataset.doc === key);
-    if (activeTab) this.docEl.setAttribute('aria-labelledby', activeTab.id);
+    // Cada pestaña tiene su panel: se muestra el suyo y se ocultan los
+    // demás (solo se ve un documento a la vez).
+    for (const [doc, panel] of Object.entries(this.panels)) {
+      panel.hidden = doc !== key;
+    }
+    const panel = this.panels[key];
+    if (!panel) return;
     try {
       this.cache[key] ??= renderMarkdown(await cargarFragmento(DOCS[key]));
-      this.docEl.innerHTML = this.cache[key];
+      panel.innerHTML = this.cache[key];
     } catch (err) {
-      this.docEl.textContent = `No se ha podido cargar el documento (${err.message}).`;
+      panel.textContent = `No se ha podido cargar el documento (${err.message}).`;
     }
-    this.docEl.scrollTop = 0;
+    panel.scrollTop = 0;
   }
 
   async accept() {
