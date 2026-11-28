@@ -271,11 +271,16 @@ export class Context {
   }
 
   /** Vuelve a poner en la lista la tarea de una foto: en su posición,
-   *  con su id y con sus marcas de «hecho». */
+   *  con su id y con sus marcas de «hecho».
+   *
+   *  Si la tarea ya está en la lista (porque ha vuelto a aparecer, por
+   *  ejemplo, al importar una copia que la trae), no se inserta otra
+   *  vez: quedaría la misma tarea dos veces con el mismo id (T-096). */
   static RestaurarTarea(foto) {
     if (!foto?.json) return null;
     const tareas = FromJson(foto.json, { origin: Context.StartDate });
     if (tareas.length === 0) return null;
+    if (Context.Tasks.some(t => t.Id === tareas[0].Id)) return null;
     const pos = Math.max(0, Math.min(foto.posicion ?? 0, Context.Tasks.length));
     Context.Tasks.splice(pos, 0, tareas[0]);
     for (const [id, marcas] of Object.entries(foto.marcas ?? {})) {
@@ -293,11 +298,19 @@ export class Context {
   }
 
   /** Vuelve a poner en la lista todas las tareas de una foto, con sus
-   *  id y con sus marcas de «hecho». */
+   *  id y con sus marcas de «hecho».
+   *
+   *  Detrás de las de la foto quedan las que se hayan creado mientras
+   *  la foto estaba en pantalla (los segundos que tarda el usuario en
+   *  pulsar «Deshacer»): así deshacer un «Borrar todo» no borra lo que
+   *  se ha hecho después (T-096). */
   static RestaurarTodas(foto) {
     if (!foto?.json) return [];
     const tareas = FromJson(foto.json, { origin: Context.StartDate });
-    Context.Tasks = tareas;
+    const ids = new Set(tareas.map(t => t.Id));
+    const posteriores = Context.Tasks.filter(t => !ids.has(t.Id));
+    // Una sola asignación a la lista: una sola escritura.
+    Context.Tasks = [...tareas, ...posteriores];
     for (const [id, marcas] of Object.entries(foto.marcas ?? {})) {
       Context.RestoreMarks(id, marcas);
     }

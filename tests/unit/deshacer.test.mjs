@@ -130,6 +130,31 @@ test('deshacer un borrado no pisa las tareas que siguen ahí', () => {
   assert.equal(Context.Tasks[2].Name, 'C');
 });
 
+test('deshacer un borrado no mete una tarea que ya vuelve a estar en la lista', () => {
+  const a = tarea('A');
+  Context.Tasks = [a];
+
+  const foto = Context.FotoTarea(a.Id);
+
+  // Se borra la tarea, como hace la vista Tareas.
+  Context.Tasks.splice(0, 1);
+  Context.ClearMarks(a.Id);
+
+  // Pero antes de pulsar «Deshacer», la tarea vuelve a estar en la
+  // lista con el MISMO id: es lo que pasa si el usuario importa una
+  // copia de seguridad que la trae (el importador conserva el id).
+  const importada = tarea('A');
+  importada.Id = a.Id;
+  Context.Tasks.push(importada);
+
+  const restaurada = Context.RestaurarTarea(foto);
+
+  assert.equal(restaurada, null, 'no se restaura nada: la tarea ya está en la lista');
+  assert.equal(Context.Tasks.length, 1, 'no se ha metido una tarea repetida');
+  assert.equal(Context.Tasks.filter(t => t.Id === a.Id).length, 1,
+    'solo hay una tarea con ese id');
+});
+
 // ── 3. La foto de todas las tareas («Borrar todo») ────────────────────────
 
 test('deshacer «Borrar todo» devuelve todas las tareas, con su id y sus marcas', () => {
@@ -157,4 +182,28 @@ test('deshacer «Borrar todo» devuelve todas las tareas, con su id y sus marcas
   assert.equal(Context.Tasks[1].Id, b.Id);
   assert.equal(Context.IsMarked(a.Id, '2026-11-25', 0), true, 'vuelven con sus marcas');
   assert.equal(Context.IsMarked(b.Id, '2026-11-26', 0), true);
+});
+
+test('deshacer «Borrar todo» conserva las tareas creadas después del borrado', () => {
+  const a = tarea('A');
+  const b = tarea('B');
+  Context.Tasks = [a, b];
+
+  const foto = Context.FotoTodas();
+
+  // Se borra todo.
+  Context.Tasks.length = 0;
+
+  // Y, antes de que el usuario pulse «Deshacer», crea otra tarea.
+  const nueva = tarea('Nueva');
+  Context.Tasks.push(nueva);
+
+  Context.RestaurarTodas(foto);
+
+  assert.equal(Context.Tasks.length, 3, 'están las dos de la foto y la nueva');
+  assert.equal(Context.Tasks[0].Name, 'A');
+  assert.equal(Context.Tasks[1].Name, 'B');
+  assert.equal(Context.Tasks[2].Name, 'Nueva',
+    'la tarea creada después del borrado sigue en la lista');
+  assert.equal(Context.Tasks[2].Id, nueva.Id, 'y conserva su id');
 });
