@@ -5,21 +5,21 @@
 > de cada tarea (dificultad y delicadeza) la hace MiniMax con
 > `tools/minimax/evaluar.sh`. No lo edites a mano: se sobrescribe.
 
-Actualizado: 2026-11-28 16:16 UTC
+Actualizado: 2026-11-28 16:33 UTC
 
 ## Ahora
 
-**T-085 · THIRD_PARTY_LICENSES.md sin ficheros que no existen, con prueba**
+**T-087 · La pantalla de consentimiento atrapa el foco**
 
 - Estado: Siguiente en la cola · intentos en total: 0 · correcciones recibidas: 0
-- Dificultad: 🟢 fácil · Delicadeza: 🟡 media
-- Reto: Corrige una licencia que cita un fichero inexistente y añade una prueba que la comprueba. Si se cuela, la lista de licencias miente sobre lo que se distribuye.
+- Dificultad: 🟡 media · Delicadeza: 🟡 media
+- Reto: Añade la captura de foco a la pantalla de consentimiento y su prueba. Un fallo deja el foco escapando a la app de detrás.
 
 ## Resumen
 
-- Abiertas: 22 (0 sin evaluar)
-- Dificultad: 🟢 6 fácil · 🟡 15 media · 🔴 1 difícil
-- Delicadeza: 🟢 4 baja · 🟡 12 media · 🔴 6 alta
+- Abiertas: 21 (0 sin evaluar)
+- Dificultad: 🟢 5 fácil · 🟡 15 media · 🔴 1 difícil
+- Delicadeza: 🟢 4 baja · 🟡 11 media · 🔴 6 alta
 
 **Dificultad**: cuánto trabajo y riesgo de equivocarse tiene la tarea.
 **Delicadeza**: cuánto daño haría un error que se colara (datos del
@@ -29,7 +29,6 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 
 | Tarea | Estado | Dificultad | Delicadeza | Intentos | Título |
 |---|---|---|---|---|---|
-| T-085 | Pendiente | 🟢 fácil | 🟡 media | 0 | THIRD_PARTY_LICENSES.md sin ficheros que no existen, con prueba |
 | T-087 | Pendiente | 🟡 media | 🟡 media | 0 | La pantalla de consentimiento atrapa el foco |
 | T-088 | Pendiente | 🟡 media | 🟡 media | 0 | El modal legal es un diálogo accesible |
 | T-089 | Pendiente | 🟡 media | 🟡 media | 0 | Cada pestaña de términos controla su propio panel |
@@ -53,12 +52,6 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 | T-108 | Pendiente | 🟡 media | 🟡 media | 0 | Editar un color con un tema predefinido activo parte de ese tema y aplica el cambio |
 
 ## El reto de cada tarea
-
-### T-085 · THIRD_PARTY_LICENSES.md sin ficheros que no existen, con prueba
-
-🟢 fácil · delicadeza 🟡 media
-
-Corrige una licencia que cita un fichero inexistente y añade una prueba que la comprueba. Si se cuela, la lista de licencias miente sobre lo que se distribuye.
 
 ### T-087 · La pantalla de consentimiento atrapa el foco
 
@@ -188,8 +181,8 @@ Al editar un color con un tema predefinido, el cambio se guardará y partirá de
 
 ## Últimas terminadas
 
+- T-085 · THIRD_PARTY_LICENSES.md sin ficheros que no existen, con prueba (2026-11-28, 1 intento)
 - T-083 · El servidor MCP se arranca desde un solo sitio del frontend (2026-11-28, 1 intento)
 - T-082 · MCP en Rust: validar índice, vista y spec antes de llamar al frontend (2026-11-28, 2 intentos)
 - T-079 · MCP en Rust: ningún .lock().unwrap() (mutex envenenado) (2026-11-28, 1 intento)
 - T-105 · El CI encuentra el hash del frontend en el binario (2026-11-28, 1 intento)
-- T-078 · Un solo sitio para el prefijo 'saved:' y para el puerto MCP 41237 (2026-11-28, 3 intentos)
