@@ -23,24 +23,27 @@
   <div class="form-group" role="radiogroup" aria-labelledby="{{repeatLabelId}}">
     <span class="form-group-label" id="{{repeatLabelId}}">Tipo de repetición</span>
     <div class="repeat-options">
-      <label class="repeat-option">
-        <input type="radio" name="{{repeatName}}" value="no-repeat">
+      <!-- Cada radio tiene su id: sale del nombre del grupo ({{repeatName}}),
+           que es distinto en el alta ("repeat") y en la edición
+           ("edit-repeat"), así los dos formularios no repiten ids. -->
+      <label class="repeat-option" for="{{repeatName}}NoRepeat">
+        <input type="radio" name="{{repeatName}}" value="no-repeat" id="{{repeatName}}NoRepeat">
         <span>Sin repetición</span>
       </label>
-      <label class="repeat-option">
-        <input type="radio" name="{{repeatName}}" value="daily">
+      <label class="repeat-option" for="{{repeatName}}Daily">
+        <input type="radio" name="{{repeatName}}" value="daily" id="{{repeatName}}Daily">
         <span>Diario</span>
       </label>
-      <label class="repeat-option">
-        <input type="radio" name="{{repeatName}}" value="interval">
+      <label class="repeat-option" for="{{repeatName}}Interval">
+        <input type="radio" name="{{repeatName}}" value="interval" id="{{repeatName}}Interval">
         <span>Cada N días</span>
       </label>
-      <label class="repeat-option">
-        <input type="radio" name="{{repeatName}}" value="days">
+      <label class="repeat-option" for="{{repeatName}}Days">
+        <input type="radio" name="{{repeatName}}" value="days" id="{{repeatName}}Days">
         <span>Días específicos</span>
       </label>
-      <label class="repeat-option">
-        <input type="radio" name="{{repeatName}}" value="cycle">
+      <label class="repeat-option" for="{{repeatName}}Cycle">
+        <input type="radio" name="{{repeatName}}" value="cycle" id="{{repeatName}}Cycle">
         <span>Ciclo</span>
       </label>
     </div>

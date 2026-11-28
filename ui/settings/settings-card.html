@@ -10,7 +10,7 @@
 <div class="settings-card">
   <div class="settings-header">
     <div class="custom-edit-toggle" id="customEditToggleSection">
-      <label class="settings-switch-row">
+      <label class="settings-switch-row" for="customEditToggle">
         <span>Modo edición</span>
         <div class="settings-switch">
           <input type="checkbox" id="customEditToggle">
@@ -25,24 +25,24 @@
       <span aria-hidden="true">🎨</span> Tema
     </h3>
     <div class="settings-options">
-      <label class="settings-option">
-        <input type="radio" name="theme" value="auto">
+      <label class="settings-option" for="themeAuto">
+        <input type="radio" name="theme" value="auto" id="themeAuto">
         <span>Automático <small>(como el sistema)</small></span>
       </label>
-      <label class="settings-option">
-        <input type="radio" name="theme" value="light">
+      <label class="settings-option" for="themeLight">
+        <input type="radio" name="theme" value="light" id="themeLight">
         <span>Claro</span>
       </label>
-      <label class="settings-option">
-        <input type="radio" name="theme" value="dark">
+      <label class="settings-option" for="themeDark">
+        <input type="radio" name="theme" value="dark" id="themeDark">
         <span>Oscuro</span>
       </label>
-      <label class="settings-option">
-        <input type="radio" name="theme" value="contrast-light">
+      <label class="settings-option" for="themeContrastLight">
+        <input type="radio" name="theme" value="contrast-light" id="themeContrastLight">
         <span>Alto contraste <small>(claro)</small></span>
       </label>
-      <label class="settings-option">
-        <input type="radio" name="theme" value="contrast-dark">
+      <label class="settings-option" for="themeContrastDark">
+        <input type="radio" name="theme" value="contrast-dark" id="themeContrastDark">
         <span>Alto contraste <small>(oscuro)</small></span>
       </label>
       <div class="saved-theme-list" id="savedThemeOptions"></div>
@@ -123,12 +123,12 @@
                autocomplete="off" spellcheck="false">
         <fieldset class="custom-save-scheme" id="customScheme" aria-label="Esquema del tema guardado">
           <legend class="visually-hidden">Es claro u oscuro</legend>
-          <label class="settings-option settings-option-small">
-            <input type="radio" name="customScheme" value="light">
+          <label class="settings-option settings-option-small" for="customSchemeLight">
+            <input type="radio" name="customScheme" value="light" id="customSchemeLight">
             <span><span aria-hidden="true">☀</span> Claro</span>
           </label>
-          <label class="settings-option settings-option-small">
-            <input type="radio" name="customScheme" value="dark">
+          <label class="settings-option settings-option-small" for="customSchemeDark">
+            <input type="radio" name="customScheme" value="dark" id="customSchemeDark">
             <span><span aria-hidden="true">🌙</span> Oscuro</span>
           </label>
         </fieldset>
