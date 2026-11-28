@@ -60,6 +60,20 @@ test('cada vez de una tarea es una marca distinta', () => {
   assert.equal(Context.IsMarked('tarea-1', '2026-11-25', 1), true);
 });
 
+test('marcar dos veces la misma aparición no la duplica', () => {
+  Context.Mark('tarea-doble', '2026-11-25', 0);
+  Context.Mark('tarea-doble', '2026-11-25', 0);
+
+  // La vez 0 queda guardada UNA sola vez: marcar dos veces lo mismo
+  // no puede dejar la marca repetida en la lista del día.
+  assert.deepEqual(Context.GetMarks('tarea-doble')['2026-11-25'], [0]);
+  assert.equal(Context.IsMarked('tarea-doble', '2026-11-25', 0), true);
+
+  // Y al desmarcar, la aparición vuelve a estar pendiente.
+  Context.Unmark('tarea-doble', '2026-11-25', 0);
+  assert.equal(Context.IsMarked('tarea-doble', '2026-11-25', 0), false);
+});
+
 test('las marcas de un día no se mezclan con las de otro', () => {
   Context.Mark('tarea-1', '2026-11-25', 0);
   assert.equal(Context.IsMarked('tarea-1', '2026-11-26', 0), false);
