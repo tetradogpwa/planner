@@ -7618,11 +7618,11 @@
     {
       "id": "T-094",
       "title": "Prueba: marcar dos veces la misma aparición no la duplica",
-      "status": "pendiente",
+      "status": "hecha",
       "relatedTo": "T-050",
       "created": "2026-11-25T15:25:45Z",
-      "updated": "2026-11-25T15:54:10Z",
-      "attempts": 0,
+      "updated": "2026-11-28T20:02:17Z",
+      "attempts": 1,
       "requests": [
         {
           "at": "2026-11-25T15:25:45Z",
@@ -7639,7 +7639,7 @@
         "Al terminar, git status --porcelain solo muestra tests/unit/marcas.test.mjs (y .tasks/)."
       ],
       "feedback": [],
-      "baseTree": null,
+      "baseTree": "8fc21ce935617bfc806a8b2fd6a7adb8d6bb38ef",
       "history": [
         {
           "at": "2026-11-25T15:25:45Z",
@@ -7654,6 +7654,26 @@
           "at": "2026-11-25T15:54:10Z",
           "event": "reto evaluado",
           "note": "fácil · delicadeza baja"
+        },
+        {
+          "at": "2026-11-28T19:54:45Z",
+          "event": "foto del árbol",
+          "note": "8fc21ce935"
+        },
+        {
+          "at": "2026-11-28T19:54:45Z",
+          "event": "estado → en_curso",
+          "note": "MiniMax (minimax/MiniMax-M3.1-Flash en OpenCode) empieza; registro en .tasks/logs/T-094-20261128-205444.log"
+        },
+        {
+          "at": "2026-11-28T19:55:42Z",
+          "event": "estado → en_revision",
+          "note": "MiniMax ha terminado"
+        },
+        {
+          "at": "2026-11-28T20:02:17Z",
+          "event": "estado → hecha",
+          "note": "Aprobada por la revisión automática; pruebas en verde y commit hecho."
         }
       ],
       "reto": {
@@ -7661,7 +7681,8 @@
         "delicadeza": "baja",
         "motivo": "Solo añade una prueba que avisa si una marca se duplica; si la prueba estuviera mal, la app no cambia.",
         "at": "2026-11-25T15:54:10Z"
-      }
+      },
+      "firstTree": "8fc21ce935617bfc806a8b2fd6a7adb8d6bb38ef"
     },
     {
       "id": "T-095",

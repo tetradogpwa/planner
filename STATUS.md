@@ -5,21 +5,21 @@
 > de cada tarea (dificultad y delicadeza) la hace MiniMax con
 > `tools/minimax/evaluar.sh`. No lo edites a mano: se sobrescribe.
 
-Actualizado: 2026-11-28 19:54 UTC
+Actualizado: 2026-11-28 20:02 UTC
 
 ## Ahora
 
-**T-094 · Prueba: marcar dos veces la misma aparición no la duplica**
+**T-095 · Si las tareas guardadas no se pueden leer, no se pierden al editar**
 
 - Estado: Siguiente en la cola · intentos en total: 0 · correcciones recibidas: 0
-- Dificultad: 🟢 fácil · Delicadeza: 🟢 baja
-- Reto: Solo añade una prueba que avisa si una marca se duplica; si la prueba estuviera mal, la app no cambia.
+- Dificultad: 🟡 media · Delicadeza: 🔴 alta
+- Reto: Guarda una copia del texto de tareas que no se pudo leer y avisa al usuario al arrancar, con prueba que arranca la app. Si se cuela, el usuario pierde sus tareas sin enterarse.
 
 ## Resumen
 
-- Abiertas: 14 (0 sin evaluar)
-- Dificultad: 🟢 4 fácil · 🟡 9 media · 🔴 1 difícil
-- Delicadeza: 🟢 3 baja · 🟡 5 media · 🔴 6 alta
+- Abiertas: 13 (0 sin evaluar)
+- Dificultad: 🟢 3 fácil · 🟡 9 media · 🔴 1 difícil
+- Delicadeza: 🟢 2 baja · 🟡 5 media · 🔴 6 alta
 
 **Dificultad**: cuánto trabajo y riesgo de equivocarse tiene la tarea.
 **Delicadeza**: cuánto daño haría un error que se colara (datos del
@@ -29,7 +29,6 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 
 | Tarea | Estado | Dificultad | Delicadeza | Intentos | Título |
 |---|---|---|---|---|---|
-| T-094 | Pendiente | 🟢 fácil | 🟢 baja | 0 | Prueba: marcar dos veces la misma aparición no la duplica |
 | T-095 | Pendiente | 🟡 media | 🔴 alta | 0 | Si las tareas guardadas no se pueden leer, no se pierden al editar |
 | T-096 | Pendiente | 🟡 media | 🔴 alta | 0 | Deshacer «Borrar todo» no borra las tareas creadas después |
 | T-097 | Pendiente | 🟡 media | 🔴 alta | 0 | Deshacer varios borrados en otro orden deja cada tarea en su sitio |
@@ -45,12 +44,6 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 | T-108 | Pendiente | 🟡 media | 🟡 media | 0 | Editar un color con un tema predefinido activo parte de ese tema y aplica el cambio |
 
 ## El reto de cada tarea
-
-### T-094 · Prueba: marcar dos veces la misma aparición no la duplica
-
-🟢 fácil · delicadeza 🟢 baja · sigue a T-050
-
-Solo añade una prueba que avisa si una marca se duplica; si la prueba estuviera mal, la app no cambia.
 
 ### T-095 · Si las tareas guardadas no se pueden leer, no se pierden al editar
 
@@ -132,8 +125,8 @@ Al editar un color con un tema predefinido, el cambio se guardará y partirá de
 
 ## Últimas terminadas
 
+- T-094 · Prueba: marcar dos veces la misma aparición no la duplica (2026-11-28, 1 intento)
 - T-093 · El progreso de cada día no es una región role=status (2026-11-28, 2 intentos)
 - T-092 · Borrar ui/escape.js: un solo escapado de HTML (2026-11-28, 1 intento)
 - T-091 · Cada campo con su label for y fuera la nota vieja de ui/week (2026-11-28, 1 intento)
 - T-090 · Emojis decorativos con aria-hidden (2026-11-28, 2 intentos)
-- T-089 · Cada pestaña de términos controla su propio panel (2026-11-28, 1 intento)
