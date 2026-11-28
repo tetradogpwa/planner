@@ -7040,11 +7040,11 @@
     {
       "id": "T-087",
       "title": "La pantalla de consentimiento atrapa el foco",
-      "status": "pendiente",
+      "status": "hecha",
       "relatedTo": null,
       "created": "2026-11-25T15:19:53Z",
-      "updated": "2026-11-25T16:00:53Z",
-      "attempts": 0,
+      "updated": "2026-11-28T17:01:00Z",
+      "attempts": 1,
       "requests": [
         {
           "at": "2026-11-25T15:19:53Z",
@@ -7065,7 +7065,7 @@
         "Supervisor: tests/e2e/specs/29-gates-foco.spec.mjs puede no existir aún (la tarea de la pantalla de términos ahora va más tarde en la cola): si no existe, créalo tú con este describe. Si ya existe la función bloquearFondo en ui/a11y.js, no la dupliques."
       ],
       "feedback": [],
-      "baseTree": null,
+      "baseTree": "21bde35a38f76c096230a15ef76631b28dd2c762",
       "history": [
         {
           "at": "2026-11-25T15:19:53Z",
@@ -7085,6 +7085,26 @@
           "at": "2026-11-25T16:00:53Z",
           "event": "modificada",
           "note": "nota"
+        },
+        {
+          "at": "2026-11-28T16:33:38Z",
+          "event": "foto del árbol",
+          "note": "21bde35a38"
+        },
+        {
+          "at": "2026-11-28T16:33:38Z",
+          "event": "estado → en_curso",
+          "note": "MiniMax (minimax/MiniMax-M3.1-Flash en OpenCode) empieza; registro en .tasks/logs/T-087-20261128-173338.log"
+        },
+        {
+          "at": "2026-11-28T16:50:15Z",
+          "event": "estado → en_revision",
+          "note": "MiniMax ha terminado"
+        },
+        {
+          "at": "2026-11-28T17:01:00Z",
+          "event": "estado → hecha",
+          "note": "Aprobada por la revisión automática; pruebas en verde y commit hecho."
         }
       ],
       "reto": {
@@ -7092,7 +7112,8 @@
         "delicadeza": "media",
         "motivo": "Añade la captura de foco a la pantalla de consentimiento y su prueba. Un fallo deja el foco escapando a la app de detrás.",
         "at": "2026-11-25T15:54:10Z"
-      }
+      },
+      "firstTree": "21bde35a38f76c096230a15ef76631b28dd2c762"
     },
     {
       "id": "T-088",
