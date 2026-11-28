@@ -6,13 +6,13 @@
 // texto y se convierte en una etiqueta viva con su manejador en línea
 // en un WebView que tiene acceso a `window.__TAURI__`.
 //
-// Aquí se comprueba la utilidad compartida (`ui/escape.js`) que usan
+// Aquí se comprueba la utilidad compartida (`ui/html.js`) que usan
 // las vistas al interpolar datos del usuario en HTML.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { escapeHtml } from '../../ui/escape.js';
+import { escapeHtml } from '../../ui/html.js';
 
 /** Lo contrario de escapeHtml: deshace las entidades. Sirve para
  *  comprobar que el texto escaped sigue siendo el mismo. */
