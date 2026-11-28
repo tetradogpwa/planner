@@ -9,6 +9,7 @@ import { TermsCard, termsAccepted } from './ui/terms/terms-card.js';
 import { initMonetization, needsConsent, hasAds } from './monetization.js';
 import { shortcuts }       from './ui/shortcuts/shortcuts-card.js';
 import { isEditable, focusHeading, bindRovingTabindex } from './ui/a11y.js';
+import { mostrarAviso }    from './ui/avisos.js';
 import { startMcpBridge }  from './mcp-bridge.js';
 import { arrancarServidorMcp, leerEstadoMcp, PUERTO_POR_DEFECTO } from './ui/mcp/mcp-state.js';
 import './api.js';   // monta window.PlannerApi
@@ -362,6 +363,21 @@ await requireTerms();
 await startMonetization();
 updateRemoveAdsButton();
 document.body.classList.remove('booting');
+
+// Si las tareas guardadas no se han podido leer, la app ha arrancado
+// con la lista vacía: el usuario tiene que enterarse, porque sus
+// tareas NO están donde las dejó (hay una copia en otra clave del
+// almacenamiento, T-095). Se avisa DESPUÉS de quitar la pantalla de
+// arranque, para que el aviso se vea.
+if (Context.CargaFallida) {
+  mostrarAviso({
+    texto: 'No se han podido leer tus tareas guardadas. Hay una copia en el almacenamiento de la app; exporta o escribe a soporte antes de borrar nada.',
+    // Este aviso dura 60 s en lugar de los 8 s por defecto: avisa de
+    // que las tareas NO están donde el usuario las dejó, y no vale que
+    // se pierda de vista antes de que lo lea.
+    duracion: 60000,
+  });
+}
 
 // Puente MCP: escucha el evento 'mcp:call' del backend y delega en
 // PlannerApi. Solo se activa DESPUÉS de los términos y el

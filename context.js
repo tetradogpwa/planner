@@ -4,6 +4,10 @@ import { today, parseLocalDate } from './back/calendar.js';
 export class Context {
   static _tasks;
   static _startDate;
+  // Si las tareas guardadas no se han podido leer, se marca (T-095):
+  // el usuario tiene que enterarse de que la app ha arrancado con la
+  // lista vacía, aunque sus tareas siguen a salvo en una copia.
+  static _cargaFallida = false;
   // Marcas de «hecho»: el texto guardado en el almacenamiento y las
   // marcas ya interpretadas (se releen si el almacenamiento cambia).
   static #marcasRaw = null;
@@ -14,6 +18,8 @@ export class Context {
   static get KeyMarks()     { return `${Context.name}_MARKS`; }
   static get Tasks()        { return Context._tasks; }
   static get StartDate()    { return Context._startDate; }
+  /** Si al arrancar no se han podido leer las tareas guardadas. */
+  static get CargaFallida() { return Context._cargaFallida === true; }
 
   /** Sustituye la lista de tareas entera de golpe: el Proxy se crea
    *  nuevo y se persiste una sola vez.
@@ -332,8 +338,9 @@ export class Context {
 
     // Un JSON guardado que ya no se puede leer (guardado a medias, por
     // ejemplo) no puede dejar la app sin arrancar: se avisa y se empieza
-    // con la lista vacía. El valor guardado NO se borra, para que el
-    // usuario pueda recuperarlo desde fuera.
+    // con la lista vacía. El valor guardado se copia a otra clave
+    // (T-095): si se dejara donde está, la primera edición lo pisaría
+    // para siempre y las tareas se perderían sin que nadie se entere.
     Context._tasks = Context.#observe([]);
     if (tasksJson) {
       try {
@@ -350,6 +357,15 @@ export class Context {
         // nuevo y el identificador no sería estable (T-049).
         if (usaFormatoAntiguo(tasksJson) || faltanIds(tasksJson)) Context.UpdateTasks();
       } catch (e) {
+        // La carga ha fallado: se avisa al usuario (que ve el aviso al
+        // arrancar, en index.js) y se copia el texto original a otra
+        // clave, para que la primera edición no lo pise (T-095).
+        Context._cargaFallida = true;
+        try {
+          localStorage.setItem(`${Context.KeyTasks}_RESPALDO`, tasksJson);
+        } catch (err) {
+          console.warn('[contexto] no se ha podido copiar el JSON de tareas:', err);
+        }
         console.warn('[contexto] las tareas guardadas no se han podido leer:', e);
       }
     }
