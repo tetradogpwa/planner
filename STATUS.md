@@ -5,21 +5,21 @@
 > de cada tarea (dificultad y delicadeza) la hace MiniMax con
 > `tools/minimax/evaluar.sh`. No lo edites a mano: se sobrescribe.
 
-Actualizado: 2026-11-28 20:52 UTC
+Actualizado: 2026-11-28 21:02 UTC
 
 ## Ahora
 
-**T-096 · Deshacer «Borrar todo» no borra las tareas creadas después**
+**T-097 · Deshacer varios borrados en otro orden deja cada tarea en su sitio**
 
 - Estado: Siguiente en la cola · intentos en total: 0 · correcciones recibidas: 0
 - Dificultad: 🟡 media · Delicadeza: 🔴 alta
-- Reto: Deshacer «Borrar todo» debe reponer las tareas creadas después y evitar identificadores repetidos. Si se equivoca, el usuario ve tareas duplicadas o desaparece trabajo suyo.
+- Reto: Al deshacer varios borrados, cada tarea vuelve junto a su vecina. Es poco código, pero un fallo desordena la lista de tareas del usuario.
 
 ## Resumen
 
-- Abiertas: 12 (0 sin evaluar)
-- Dificultad: 🟢 3 fácil · 🟡 8 media · 🔴 1 difícil
-- Delicadeza: 🟢 2 baja · 🟡 5 media · 🔴 5 alta
+- Abiertas: 11 (0 sin evaluar)
+- Dificultad: 🟢 3 fácil · 🟡 7 media · 🔴 1 difícil
+- Delicadeza: 🟢 2 baja · 🟡 5 media · 🔴 4 alta
 
 **Dificultad**: cuánto trabajo y riesgo de equivocarse tiene la tarea.
 **Delicadeza**: cuánto daño haría un error que se colara (datos del
@@ -29,7 +29,6 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 
 | Tarea | Estado | Dificultad | Delicadeza | Intentos | Título |
 |---|---|---|---|---|---|
-| T-096 | Pendiente | 🟡 media | 🔴 alta | 0 | Deshacer «Borrar todo» no borra las tareas creadas después |
 | T-097 | Pendiente | 🟡 media | 🔴 alta | 0 | Deshacer varios borrados en otro orden deja cada tarea en su sitio |
 | T-098 | Pendiente | 🟡 media | 🔴 alta | 0 | La copia de seguridad incluye los temas guardados |
 | T-099 | Pendiente | 🟡 media | 🟢 baja | 0 | MCP en Rust: una entrada pendiente que se borra sola (EntradaPendiente) |
@@ -43,12 +42,6 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 | T-108 | Pendiente | 🟡 media | 🟡 media | 0 | Editar un color con un tema predefinido activo parte de ese tema y aplica el cambio |
 
 ## El reto de cada tarea
-
-### T-096 · Deshacer «Borrar todo» no borra las tareas creadas después
-
-🟡 media · delicadeza 🔴 alta · sigue a T-053
-
-Deshacer «Borrar todo» debe reponer las tareas creadas después y evitar identificadores repetidos. Si se equivoca, el usuario ve tareas duplicadas o desaparece trabajo suyo.
 
 ### T-097 · Deshacer varios borrados en otro orden deja cada tarea en su sitio
 
@@ -118,8 +111,8 @@ Al editar un color con un tema predefinido, el cambio se guardará y partirá de
 
 ## Últimas terminadas
 
+- T-096 · Deshacer «Borrar todo» no borra las tareas creadas después (2026-11-28, 1 intento)
 - T-095 · Si las tareas guardadas no se pueden leer, no se pierden al editar (2026-11-28, 2 intentos)
 - T-094 · Prueba: marcar dos veces la misma aparición no la duplica (2026-11-28, 1 intento)
 - T-093 · El progreso de cada día no es una región role=status (2026-11-28, 2 intentos)
 - T-092 · Borrar ui/escape.js: un solo escapado de HTML (2026-11-28, 1 intento)
-- T-091 · Cada campo con su label for y fuera la nota vieja de ui/week (2026-11-28, 1 intento)
