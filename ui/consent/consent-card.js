@@ -22,6 +22,7 @@ import {
   openPaidVersion,
 } from '../../monetization.js';
 import { montarTarjeta } from '../base-card.js';
+import { trapFocus } from '../a11y.js';
 
 const BLOCKED_SELECTORS = ['.topbar', '.sidebar-overlay', '.layout'];
 
@@ -72,6 +73,9 @@ export class ConsentCard {
     }
 
     this.setBlocked(true);
+    // La pantalla se declara como diálogo modal (aria-modal): el foco
+    // no puede salir de ella mientras esté abierta.
+    this.soltarFoco = trapFocus(this.root.querySelector('.consent-gate'));
     if (this.mode === 'upgrade')    this.show('upgrade');
     else if (consent === 'reject')  this.show('paywall');
     else                            this.show('ask');
@@ -113,6 +117,9 @@ export class ConsentCard {
 
   close() {
     this.setBlocked(false);
+    // Se suelta la trampa de foco (devuelve el foco a quien abrió el
+    // gate) antes de vaciar la pantalla.
+    this.soltarFoco?.();
     this.root.innerHTML = '';
     this.resolveDone();
   }
