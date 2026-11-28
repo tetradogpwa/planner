@@ -7860,8 +7860,8 @@
       "status": "pendiente",
       "relatedTo": "T-053",
       "created": "2026-11-25T15:38:20Z",
-      "updated": "2026-11-25T15:54:10Z",
-      "attempts": 0,
+      "updated": "2026-11-28T21:13:25Z",
+      "attempts": 1,
       "requests": [
         {
           "at": "2026-11-25T15:38:20Z",
@@ -7878,8 +7878,13 @@
         "Prueba: [A,B,C]; fotoA=FotoTarea(A), borra A; fotoB=FotoTarea(B), borra B; RestaurarTarea(fotoA); RestaurarTarea(fotoB) → nombres en orden A,B,C. Y el orden inverso (B y luego A) también da A,B,C. Prueba en rojo: con el código actual el primer caso da B,A,C.",
         "Empieza editando el código: no construyas herramientas de medición. No dejes sondas ni ficheros de diagnóstico. Al terminar, git status --porcelain solo muestra context.js y tests/unit/deshacer.test.mjs (y .tasks/)."
       ],
-      "feedback": [],
-      "baseTree": null,
+      "feedback": [
+        {
+          "at": "2026-11-28T21:13:25Z",
+          "note": "La restauración no es independiente del orden con 3 o más borrados: con el código entregado, `[A,B,C]` borrados A,B,C y deshechos en ese orden devuelve `C,B,A` (y `[A,B,C,D]` devuelve `D,C,B,A`). Con la nota actual (`anterior`/`siguiente` + reserva en `posicion`) es imposible acertar, porque la foto solo puede anclar a una vecina que esté en la lista en ese momento, y en una racha de borrados la vecina también está pendiente: hay que cambiar el diseño, no insistir en él. La premisa que hay que cambiar es: «basta con la vecina inmediata y una posición absoluta». Solución mínima que he verificado con 0 fallos en 150 combinaciones sobre el `Context` real: que `Context` mantenga una referencia compartida con los ids de la lista en orden, que NO encoge al borrar (los ids borrados quedan como huecos), y que `FotoTarea` guarde en la foto esa referencia (los ids y el índice de la tarea dentro de ella); al restaurar, se busca en la referencia hacia delante el primer id que esté ahora en la lista y se inserta antes de él, y si no hay, se busca hacia atrás el último que esté y se inserta detrás, quedando `posicion` solo como reserva para fotos antiguas sin referencia (p. ej. las que usa `tests/unit/contexto-carga.test.mjs`, que deben seguir funcionando).\n`tests/unit/deshacer.test.mjs` debe cubrir el criterio de aceptación tal como está escrito, no solo el caso de 2 borrados. Añade pruebas que borren 3 tareas seguidas (p. ej. `[A,B,C]` → borrar A, B, C) y las deshegan en más de un orden (A,B,C y A,C,B), comprobando que la lista vuelve a `A,B,C`; y otra con 4 tareas. Estas pruebas tienen que verse **en rojo** con el código actual (ahora mismo dan `C,B,A` / `B,C,A`), no solo pasar en verde.\nLas pruebas de las l.242 («si se deshace al revés») y l.262 («si se deshace el que se borró después») salen **verdes con el código anterior**: no demuestran nada del arreglo, porque la posición absoluta coincidentally acierta. O se las reformulan para que fallen con el código viejo (eligiendo casos que denoten de verdad el fallo), o se sustituyen por las pruebas de 3 y 4 borrados del punto anterior. Y la aserción de las l.78-79 (`foto.anterior` / `foto.siguiente`) comprueba la forma del dato, no lo que ve el usuario: si esos campos se sustituyen por la referencia compartida, la prueba debe comprobar el comportamiento (el orden final de la lista) y no los nombres de los campos internos de la foto."
+        }
+      ],
+      "baseTree": "ef39d8136975fc0cbe9b172a4666cc1d280cfc04",
       "history": [
         {
           "at": "2026-11-25T15:38:20Z",
@@ -7894,6 +7899,26 @@
           "at": "2026-11-25T15:54:10Z",
           "event": "reto evaluado",
           "note": "media · delicadeza alta"
+        },
+        {
+          "at": "2026-11-28T21:02:58Z",
+          "event": "foto del árbol",
+          "note": "ef39d81369"
+        },
+        {
+          "at": "2026-11-28T21:02:58Z",
+          "event": "estado → en_curso",
+          "note": "MiniMax (minimax/MiniMax-M3.1-Flash en OpenCode) empieza; registro en .tasks/logs/T-097-20261128-220258.log"
+        },
+        {
+          "at": "2026-11-28T21:06:32Z",
+          "event": "estado → en_revision",
+          "note": "MiniMax ha terminado"
+        },
+        {
+          "at": "2026-11-28T21:13:25Z",
+          "event": "devuelta a MiniMax",
+          "note": "La restauración no es independiente del orden con 3 o más borrados: con el código entregado, `[A,B,C]` borrados A,B,C y deshechos en ese orden devuelve `C,B,A` (y `[A,B,C,D]` devuelve `D,C,B,A`). Con la nota actual (`anterior`/`siguiente` + reserva en `posicion`) es imposible acertar, porque la foto solo puede anclar a una vecina que esté en la lista en ese momento, y en una racha de borrados la vecina también está pendiente: hay que cambiar el diseño, no insistir en él. La premisa que hay que cambiar es: «basta con la vecina inmediata y una posición absoluta». Solución mínima que he verificado con 0 fallos en 150 combinaciones sobre el `Context` real: que `Context` mantenga una referencia compartida con los ids de la lista en orden, que NO encoge al borrar (los ids borrados quedan como huecos), y que `FotoTarea` guarde en la foto esa referencia (los ids y el índice de la tarea dentro de ella); al restaurar, se busca en la referencia hacia delante el primer id que esté ahora en la lista y se inserta antes de él, y si no hay, se busca hacia atrás el último que esté y se inserta detrás, quedando `posicion` solo como reserva para fotos antiguas sin referencia (p. ej. las que usa `tests/unit/contexto-carga.test.mjs`, que deben seguir funcionando).\n`tests/unit/deshacer.test.mjs` debe cubrir el criterio de aceptación tal como está escrito, no solo el caso de 2 borrados. Añade pruebas que borren 3 tareas seguidas (p. ej. `[A,B,C]` → borrar A, B, C) y las deshegan en más de un orden (A,B,C y A,C,B), comprobando que la lista vuelve a `A,B,C`; y otra con 4 tareas. Estas pruebas tienen que verse **en rojo** con el código actual (ahora mismo dan `C,B,A` / `B,C,A`), no solo pasar en verde.\nLas pruebas de las l.242 («si se deshace al revés») y l.262 («si se deshace el que se borró después») salen **verdes con el código anterior**: no demuestran nada del arreglo, porque la posición absoluta coincidentally acierta. O se las reformulan para que fallen con el código viejo (eligiendo casos que denoten de verdad el fallo), o se sustituyen por las pruebas de 3 y 4 borrados del punto anterior. Y la aserción de las l.78-79 (`foto.anterior` / `foto.siguiente`) comprueba la forma del dato, no lo que ve el usuario: si esos campos se sustituyen por la referencia compartida, la prueba debe comprobar el comportamiento (el orden final de la lista) y no los nombres de los campos internos de la foto."
         }
       ],
       "reto": {
@@ -7901,7 +7926,8 @@
         "delicadeza": "alta",
         "motivo": "Al deshacer varios borrados, cada tarea vuelve junto a su vecina. Es poco código, pero un fallo desordena la lista de tareas del usuario.",
         "at": "2026-11-25T15:54:10Z"
-      }
+      },
+      "firstTree": "ef39d8136975fc0cbe9b172a4666cc1d280cfc04"
     },
     {
       "id": "T-098",
