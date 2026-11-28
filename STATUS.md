@@ -5,13 +5,13 @@
 > de cada tarea (dificultad y delicadeza) la hace MiniMax con
 > `tools/minimax/evaluar.sh`. No lo edites a mano: se sobrescribe.
 
-Actualizado: 2026-11-28 20:02 UTC
+Actualizado: 2026-11-28 20:24 UTC
 
 ## Ahora
 
 **T-095 · Si las tareas guardadas no se pueden leer, no se pierden al editar**
 
-- Estado: Siguiente en la cola · intentos en total: 0 · correcciones recibidas: 0
+- Estado: Siguiente en la cola · intentos en total: 1 · correcciones recibidas: 1
 - Dificultad: 🟡 media · Delicadeza: 🔴 alta
 - Reto: Guarda una copia del texto de tareas que no se pudo leer y avisa al usuario al arrancar, con prueba que arranca la app. Si se cuela, el usuario pierde sus tareas sin enterarse.
 
@@ -29,7 +29,7 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 
 | Tarea | Estado | Dificultad | Delicadeza | Intentos | Título |
 |---|---|---|---|---|---|
-| T-095 | Pendiente | 🟡 media | 🔴 alta | 0 | Si las tareas guardadas no se pueden leer, no se pierden al editar |
+| T-095 | Pendiente | 🟡 media | 🔴 alta | 1 | Si las tareas guardadas no se pueden leer, no se pierden al editar |
 | T-096 | Pendiente | 🟡 media | 🔴 alta | 0 | Deshacer «Borrar todo» no borra las tareas creadas después |
 | T-097 | Pendiente | 🟡 media | 🔴 alta | 0 | Deshacer varios borrados en otro orden deja cada tarea en su sitio |
 | T-098 | Pendiente | 🟡 media | 🔴 alta | 0 | La copia de seguridad incluye los temas guardados |

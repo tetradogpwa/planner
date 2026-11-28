@@ -7690,8 +7690,8 @@
       "status": "pendiente",
       "relatedTo": "T-045",
       "created": "2026-11-25T15:38:20Z",
-      "updated": "2026-11-25T15:54:10Z",
-      "attempts": 0,
+      "updated": "2026-11-28T20:24:21Z",
+      "attempts": 1,
       "requests": [
         {
           "at": "2026-11-25T15:38:20Z",
@@ -7711,8 +7711,13 @@
         "Prueba con tests/unit/helpers/recargar-app.mjs (arranca la app en un proceso hijo con un localStorage dado, como hacen contexto-migracion.test.mjs y contexto-id.test.mjs): guarda en Context_TASKS un JSON con una tarea válida y otra con startDate '2026-02-31'; tras cargar, (a) Context_TASKS_RESPALDO contiene exactamente el texto original; (b) CargaFallida es true; (c) tras añadir una tarea, el respaldo sigue intacto. Prueba en rojo: sin la línea del setItem del respaldo, (a) falla.",
         "Empieza editando el código: no construyas herramientas de medición. No dejes sondas ni ficheros de diagnóstico. Al terminar, git status --porcelain solo muestra los tres ficheros (y .tasks/)."
       ],
-      "feedback": [],
-      "baseTree": null,
+      "feedback": [
+        {
+          "at": "2026-11-28T20:24:21Z",
+          "note": "Añade una prueba que cubra el criterio «el usuario ve un aviso al arrancar cuando la lectura ha fallado», porque ahora mismo no hay ninguna: he quitado el bloque `if (Context.CargaFallida) { mostrarAviso({...}) }` entero de `index.js` y las 4 unitarias de `tests/unit/contexto-carga.test.mjs` siguen en verde, y el E2E completo sigue en ✓. La prueba debe poner en rojo ese aviso si se borra. Lo más natural es una E2E nueva en `tests/e2e/specs/` (p. ej. `28-carga-fallida.spec.mjs`): con `browser.execute(() => localStorage.setItem('Context_TASKS', JSON.stringify([{className:'DailyTask',name:'Agua',total:1,startDate:'2026-02-01',nDays:1,id:'t-agua'},{className:'DailyTask',name:'Gimnasio',total:1,startDate:'2026-02-31',nDays:1,id:'t-gimnasio'}])))` y luego `recargar()` (el mismo patrón que ya usan `08-mcp.spec.mjs:550-557` y `20-marcar-tareas.spec.mjs:256`), comprobar que `$('.aviso')` está visible, que su texto contiene «No se han podido leer tus tareas guardadas», que es una región `role=\"status\"` (convención de `ui/avisos.js`) y que `localStorage.getItem('Context_TASKS_RESPALDO')` contiene el JSON original. Si prefieres una prueba unitaria en lugar de E2E, tendría que ejecutarse contra la app real (el `index.js` no es importable sin DOM), así que la vía E2E es la que puede comprobar de verdad lo que ve el usuario.\nCorrige el comentario de `index.js:375-377`, que dice «Este aviso dura más que los de un segundo»: la duración por defecto de `mostrarAviso` es 8000 ms (`ui/avisos.js:23`, `DURACION_AVISO = 8000`), no un segundo. El comentario tiene que describir lo que el código hace de verdad: que el aviso dura 60 s en lugar de los 8 s por defecto."
+        }
+      ],
+      "baseTree": "c7248c2be1f9aeff534abdba8460cb5ca5fb6d23",
       "history": [
         {
           "at": "2026-11-25T15:38:20Z",
@@ -7727,6 +7732,26 @@
           "at": "2026-11-25T15:54:10Z",
           "event": "reto evaluado",
           "note": "media · delicadeza alta"
+        },
+        {
+          "at": "2026-11-28T20:02:23Z",
+          "event": "foto del árbol",
+          "note": "c7248c2be1"
+        },
+        {
+          "at": "2026-11-28T20:02:23Z",
+          "event": "estado → en_curso",
+          "note": "MiniMax (minimax/MiniMax-M3.1-Flash en OpenCode) empieza; registro en .tasks/logs/T-095-20261128-210223.log"
+        },
+        {
+          "at": "2026-11-28T20:14:50Z",
+          "event": "estado → en_revision",
+          "note": "MiniMax ha terminado"
+        },
+        {
+          "at": "2026-11-28T20:24:21Z",
+          "event": "devuelta a MiniMax",
+          "note": "Añade una prueba que cubra el criterio «el usuario ve un aviso al arrancar cuando la lectura ha fallado», porque ahora mismo no hay ninguna: he quitado el bloque `if (Context.CargaFallida) { mostrarAviso({...}) }` entero de `index.js` y las 4 unitarias de `tests/unit/contexto-carga.test.mjs` siguen en verde, y el E2E completo sigue en ✓. La prueba debe poner en rojo ese aviso si se borra. Lo más natural es una E2E nueva en `tests/e2e/specs/` (p. ej. `28-carga-fallida.spec.mjs`): con `browser.execute(() => localStorage.setItem('Context_TASKS', JSON.stringify([{className:'DailyTask',name:'Agua',total:1,startDate:'2026-02-01',nDays:1,id:'t-agua'},{className:'DailyTask',name:'Gimnasio',total:1,startDate:'2026-02-31',nDays:1,id:'t-gimnasio'}])))` y luego `recargar()` (el mismo patrón que ya usan `08-mcp.spec.mjs:550-557` y `20-marcar-tareas.spec.mjs:256`), comprobar que `$('.aviso')` está visible, que su texto contiene «No se han podido leer tus tareas guardadas», que es una región `role=\"status\"` (convención de `ui/avisos.js`) y que `localStorage.getItem('Context_TASKS_RESPALDO')` contiene el JSON original. Si prefieres una prueba unitaria en lugar de E2E, tendría que ejecutarse contra la app real (el `index.js` no es importable sin DOM), así que la vía E2E es la que puede comprobar de verdad lo que ve el usuario.\nCorrige el comentario de `index.js:375-377`, que dice «Este aviso dura más que los de un segundo»: la duración por defecto de `mostrarAviso` es 8000 ms (`ui/avisos.js:23`, `DURACION_AVISO = 8000`), no un segundo. El comentario tiene que describir lo que el código hace de verdad: que el aviso dura 60 s en lugar de los 8 s por defecto."
         }
       ],
       "reto": {
@@ -7734,7 +7759,8 @@
         "delicadeza": "alta",
         "motivo": "Guarda una copia del texto de tareas que no se pudo leer y avisa al usuario al arrancar, con prueba que arranca la app. Si se cuela, el usuario pierde sus tareas sin enterarse.",
         "at": "2026-11-25T15:54:10Z"
-      }
+      },
+      "firstTree": "c7248c2be1f9aeff534abdba8460cb5ca5fb6d23"
     },
     {
       "id": "T-096",
