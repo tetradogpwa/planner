@@ -35,8 +35,10 @@ de las propias licencias.
 El texto completo de la licencia MIT está disponible en:
 
 - https://opensource.org/license/mit/
-- Distribuido junto a `html2pdf.bundle.min.js` en su archivo `.LICENSE.txt`
-  generado por el bundler.
+
+La aplicación distribuye solo el resumen de la licencia de arriba: el
+bundle de html2pdf.js que se empaqueta es `vendor/html2pdf.bundle.min.js`
+y no lleva ningún fichero de licencia aparte.
 
 ## 2. Servicios externos (carga dinámica)
 
