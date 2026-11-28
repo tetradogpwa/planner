@@ -377,4 +377,51 @@ describe('Legal: URL pública de los documentos (T-029)', () => {
     expect(mcp.rel).toBe('noopener noreferrer');
     expect(mcp.target).toBe('_blank');
   });
+
+  // ── 8. El modal es un diálogo accesible (T-088) ───────────────────
+
+  it('el modal se declara como diálogo y el foco no sale con Tab', async () => {
+    // El mismo camino que el del punto 2: si el navegador falla, se
+    // muestra la copia local del documento en el modal.
+    await ponerAbridor({ fallar: true });
+    await $('a[data-doc="PRIVACY"]').click();
+
+    await browser.waitUntil(
+      async () => (await estadoModal()).oculto === false,
+      { timeout: 5_000, timeoutMsg: 'El modal no se abrió' },
+    );
+
+    // Es un diálogo modal y su nombre accesible es su título.
+    const dlg = await browser.execute(() => {
+      const modal = document.getElementById('legal-modal');
+      const dialogo = modal?.querySelector('[role="dialog"]');
+      const titulo = document.getElementById('legal-modal-title');
+      return {
+        hayDialogo: !!dialogo,
+        role:      dialogo?.getAttribute('role') ?? '',
+        modal:     dialogo?.getAttribute('aria-modal') ?? '',
+        etiquetado: dialogo?.getAttribute('aria-labelledby') ?? '',
+        tituloDentro: !!(dialogo && titulo && dialogo.contains(titulo)),
+        textoTitulo: (titulo?.textContent ?? '').trim(),
+      };
+    });
+    expect(dlg.hayDialogo).toBe(true);
+    expect(dlg.role).toBe('dialog');
+    expect(dlg.modal).toBe('true');
+    expect(dlg.etiquetado).toBe('legal-modal-title');
+    // El elemento etiquetado es el título del modal, y dice de qué
+    // documento se trata.
+    expect(dlg.tituloDentro).toBe(true);
+    expect(dlg.textoTitulo).toContain('privacidad');
+
+    // Y el tabulador no saca el foco del modal (diez veces seguidas).
+    for (let i = 0; i < 10; i++) {
+      await browser.keys('Tab');
+      const dentro = await browser.execute(() => {
+        const modal = document.getElementById('legal-modal');
+        return modal.contains(document.activeElement);
+      });
+      expect(dentro).toBe(true);
+    }
+  });
 });
