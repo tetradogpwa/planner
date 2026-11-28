@@ -65,3 +65,20 @@ export function guardarEstadoMcp(estado, almacen = globalThis.localStorage) {
     // igualmente, solo que no se restaurará al reiniciar la app.
   }
 }
+
+/**
+ * Arranca el servidor MCP: le pide a la capa nativa el token y se lo
+ * pasa al comando `mcp_start`.
+ *
+ * Es el ÚNICO sitio donde se arranca el servidor (T-083): antes lo
+ * hacían `index.js` (al cargar la app, si estaba activado) y la
+ * tarjeta de Ajustes (al mover el interruptor), cada uno con sus
+ * propias llamadas a la capa nativa.
+ */
+export async function arrancarServidorMcp(port, invoke = globalThis.window?.__TAURI__?.core?.invoke) {
+  const token = await invoke('mcp_token');
+  // Sin token el servidor arrancaría, pero no dejaría pasar ninguna
+  // petición: mejor no arrancarlo y avisar.
+  if (!token) throw new Error('No se pudo obtener el token del servidor.');
+  return invoke('mcp_start', { port, token });
+}

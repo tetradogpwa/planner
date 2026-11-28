@@ -16,11 +16,13 @@
 // nativa (Rust), que lo escribe en un fichero con permisos 0600
 // dentro del directorio de datos de la app. Aquí solo se pide con
 // `invoke('mcp_token')` para poder mostrarlo (el usuario lo copia a un
-// `claude mcp add`) y para arrancarlo con `mcp_start`. Así, ningún
-// script del WebView puede leerlo del `localStorage` (T-033).
+// `claude mcp add`); para arrancarlo se usa `arrancarServidorMcp`
+// (ui/mcp/mcp-state.js), el único sitio donde se arranca el servidor
+// (T-083). Así, ningún script del WebView puede leerlo del
+// `localStorage` (T-033).
 // ────────────────────────────────────────────────────────────────────
 
-import { guardarEstadoMcp, leerEstadoMcp, PUERTO_POR_DEFECTO } from './mcp-state.js';
+import { arrancarServidorMcp, guardarEstadoMcp, leerEstadoMcp, PUERTO_POR_DEFECTO } from './mcp-state.js';
 import { montarTarjeta } from '../base-card.js';
 
 export class McpCard {
@@ -172,16 +174,12 @@ export class McpCard {
       this.#mcpStatus('Solo disponible dentro de la app Tauri.');
       return;
     }
-    // El token lo guarda la capa nativa: se lo pedimos para
-    // arrancarlo. Nunca se guarda en el navegador.
-    const token = await this.#pedirToken();
-    if (!token) {
-      this.#mcpStatus('No se pudo obtener el token del servidor.');
-      return;
-    }
     try {
       if (s.enabled) {
-        await window.__TAURI__.core.invoke('mcp_start', { port: s.port, token });
+        // El token lo guarda la capa nativa: `arrancarServidorMcp` se
+        // lo pide y arranca el servidor. Nunca se guarda en el
+        // navegador.
+        await arrancarServidorMcp(s.port);
         this.#mcpStatus(`Servidor activo en 127.0.0.1:${s.port}/mcp`);
       } else {
         await window.__TAURI__.core.invoke('mcp_stop');

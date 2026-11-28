@@ -10,7 +10,7 @@ import { initMonetization, needsConsent, hasAds } from './monetization.js';
 import { shortcuts }       from './ui/shortcuts/shortcuts-card.js';
 import { isEditable, focusHeading, bindRovingTabindex } from './ui/a11y.js';
 import { startMcpBridge }  from './mcp-bridge.js';
-import { leerEstadoMcp, PUERTO_POR_DEFECTO } from './ui/mcp/mcp-state.js';
+import { arrancarServidorMcp, leerEstadoMcp, PUERTO_POR_DEFECTO } from './ui/mcp/mcp-state.js';
 import './api.js';   // monta window.PlannerApi
 
 // ── Términos de uso ───────────────────────────────────────
@@ -374,16 +374,16 @@ startMcpBridge().catch(err => console.warn('[mcp] bridge no iniciado:', err));
 //
 // El token NO está en el `localStorage`: lo genera y guarda la capa
 // nativa (fichero con permisos 0600 en el directorio de datos de la
-// app), así que lo pedimos con 'mcp_token' (T-033). Gracias a eso el
-// token sobrevive a un reinicio de la app y el comando `claude mcp add`
-// del usuario sigue funcionando.
+// app), así que `arrancarServidorMcp` (ui/mcp/mcp-state.js, el único
+// sitio donde arranca el servidor) lo pide con 'mcp_token' (T-033).
+// Gracias a eso el token sobrevive a un reinicio de la app y el
+// comando `claude mcp add` del usuario sigue funcionando.
 if (window.__TAURI__?.core?.invoke && !/android/i.test(navigator.userAgent)) {
   try {
     const saved = leerEstadoMcp();
     if (saved.enabled) {
-      const port  = Number(saved.port) || PUERTO_POR_DEFECTO;
-      const token = await window.__TAURI__.core.invoke('mcp_token');
-      await window.__TAURI__.core.invoke('mcp_start', { port, token });
+      const port = Number(saved.port) || PUERTO_POR_DEFECTO;
+      await arrancarServidorMcp(port);
     }
   } catch (err) {
     console.warn('[mcp] no se pudo reiniciar el servidor:', err);
