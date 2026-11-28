@@ -5,13 +5,13 @@
 > de cada tarea (dificultad y delicadeza) la hace MiniMax con
 > `tools/minimax/evaluar.sh`. No lo edites a mano: se sobrescribe.
 
-Actualizado: 2026-11-28 19:08 UTC
+Actualizado: 2026-11-28 19:34 UTC
 
 ## Ahora
 
 **T-093 · El progreso de cada día no es una región role=status**
 
-- Estado: Siguiente en la cola · intentos en total: 0 · correcciones recibidas: 0
+- Estado: Siguiente en la cola · intentos en total: 1 · correcciones recibidas: 1
 - Dificultad: 🟡 media · Delicadeza: 🟡 media
 - Reto: Quita las zonas vivas que se anunciaban en tromba y anuncia el cambio en un único sitio, con prueba. Un error hace que no se anuncie el progreso al marcar.
 
@@ -29,7 +29,7 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 
 | Tarea | Estado | Dificultad | Delicadeza | Intentos | Título |
 |---|---|---|---|---|---|
-| T-093 | Pendiente | 🟡 media | 🟡 media | 0 | El progreso de cada día no es una región role=status |
+| T-093 | Pendiente | 🟡 media | 🟡 media | 1 | El progreso de cada día no es una región role=status |
 | T-094 | Pendiente | 🟢 fácil | 🟢 baja | 0 | Prueba: marcar dos veces la misma aparición no la duplica |
 | T-095 | Pendiente | 🟡 media | 🔴 alta | 0 | Si las tareas guardadas no se pueden leer, no se pierden al editar |
 | T-096 | Pendiente | 🟡 media | 🔴 alta | 0 | Deshacer «Borrar todo» no borra las tareas creadas después |

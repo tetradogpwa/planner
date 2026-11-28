@@ -7524,8 +7524,8 @@
       "status": "pendiente",
       "relatedTo": "T-050",
       "created": "2026-11-25T15:25:45Z",
-      "updated": "2026-11-25T15:54:10Z",
-      "attempts": 0,
+      "updated": "2026-11-28T19:34:17Z",
+      "attempts": 1,
       "requests": [
         {
           "at": "2026-11-25T15:25:45Z",
@@ -7544,8 +7544,13 @@
         "E2E en el spec 20: (a) ningún .day-progress tiene role; (b) al marcar una tarea, #plannerStatus contiene 'hechas'. Prueba en rojo: sin la línea que escribe en #plannerStatus, (b) falla. Si alguna aserción del spec 20 buscaba role=status en .day-progress, cámbiala a #plannerStatus sin rebajarla.",
         "Empieza editando el código. Al terminar, git status --porcelain solo muestra los tres ficheros citados (y .tasks/)."
       ],
-      "feedback": [],
-      "baseTree": null,
+      "feedback": [
+        {
+          "at": "2026-11-28T19:34:17Z",
+          "note": "ui/week/taskItem/taskItem-card.css, líneas 106-107: el comentario \"/* Cuántas hay hechas: \"2/5 hechas\". Vive en una región role=\"status\", así que el cambio se anuncia a los lectores de pantalla. */\" ya es falso (T-093 quita ese role del span de taskItem-card.html:10) y contradice el criterio de accesibilidad de la tarea. Sustitúyelo por uno que describa lo que el código hace de verdad, por ejemplo: \"/* Cuántas hay hechas: \"2/5 hechas\". Es texto normal, no una región viva: el cambio se anuncia en la región global #plannerStatus (ver anunciarProgreso en taskItem-card.js). */\""
+        }
+      ],
+      "baseTree": "95e844b646330ba3e4b8fa25a43087e2a63d8368",
       "history": [
         {
           "at": "2026-11-25T15:25:45Z",
@@ -7560,6 +7565,26 @@
           "at": "2026-11-25T15:54:10Z",
           "event": "reto evaluado",
           "note": "media · delicadeza media"
+        },
+        {
+          "at": "2026-11-28T19:08:46Z",
+          "event": "foto del árbol",
+          "note": "95e844b646"
+        },
+        {
+          "at": "2026-11-28T19:08:46Z",
+          "event": "estado → en_curso",
+          "note": "MiniMax (minimax/MiniMax-M3.1-Flash en OpenCode) empieza; registro en .tasks/logs/T-093-20261128-200846.log"
+        },
+        {
+          "at": "2026-11-28T19:28:14Z",
+          "event": "estado → en_revision",
+          "note": "MiniMax ha terminado"
+        },
+        {
+          "at": "2026-11-28T19:34:17Z",
+          "event": "devuelta a MiniMax",
+          "note": "ui/week/taskItem/taskItem-card.css, líneas 106-107: el comentario \"/* Cuántas hay hechas: \"2/5 hechas\". Vive en una región role=\"status\", así que el cambio se anuncia a los lectores de pantalla. */\" ya es falso (T-093 quita ese role del span de taskItem-card.html:10) y contradice el criterio de accesibilidad de la tarea. Sustitúyelo por uno que describa lo que el código hace de verdad, por ejemplo: \"/* Cuántas hay hechas: \"2/5 hechas\". Es texto normal, no una región viva: el cambio se anuncia en la región global #plannerStatus (ver anunciarProgreso en taskItem-card.js). */\""
         }
       ],
       "reto": {
@@ -7567,7 +7592,8 @@
         "delicadeza": "media",
         "motivo": "Quita las zonas vivas que se anunciaban en tromba y anuncia el cambio en un único sitio, con prueba. Un error hace que no se anuncie el progreso al marcar.",
         "at": "2026-11-25T15:54:10Z"
-      }
+      },
+      "firstTree": "95e844b646330ba3e4b8fa25a43087e2a63d8368"
     },
     {
       "id": "T-094",
