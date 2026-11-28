@@ -5,13 +5,13 @@
 > de cada tarea (dificultad y delicadeza) la hace MiniMax con
 > `tools/minimax/evaluar.sh`. No lo edites a mano: se sobrescribe.
 
-Actualizado: 2026-11-28 17:48 UTC
+Actualizado: 2026-11-28 18:03 UTC
 
 ## Ahora
 
 **T-090 · Emojis decorativos con aria-hidden**
 
-- Estado: Siguiente en la cola · intentos en total: 0 · correcciones recibidas: 0
+- Estado: Siguiente en la cola · intentos en total: 1 · correcciones recibidas: 1
 - Dificultad: 🟡 media · Delicadeza: 🟡 media
 - Reto: Marca los emojis decorativos para que no se lean en voz alta, en varios ficheros, con prueba. Si se cuela, un lector de pantalla anuncia ruidos o se calla texto útil.
 
@@ -29,7 +29,7 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 
 | Tarea | Estado | Dificultad | Delicadeza | Intentos | Título |
 |---|---|---|---|---|---|
-| T-090 | Pendiente | 🟡 media | 🟡 media | 0 | Emojis decorativos con aria-hidden |
+| T-090 | Pendiente | 🟡 media | 🟡 media | 1 | Emojis decorativos con aria-hidden |
 | T-091 | Pendiente | 🟡 media | 🟡 media | 0 | Cada campo con su label for y fuera la nota vieja de ui/week |
 | T-092 | Pendiente | 🟢 fácil | 🟢 baja | 0 | Borrar ui/escape.js: un solo escapado de HTML |
 | T-093 | Pendiente | 🟡 media | 🟡 media | 0 | El progreso de cada día no es una región role=status |

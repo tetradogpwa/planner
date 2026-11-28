@@ -7272,8 +7272,8 @@
       "status": "pendiente",
       "relatedTo": null,
       "created": "2026-11-25T15:19:54Z",
-      "updated": "2026-11-28T14:23:08Z",
-      "attempts": 0,
+      "updated": "2026-11-28T18:03:52Z",
+      "attempts": 1,
       "requests": [
         {
           "at": "2026-11-25T15:19:54Z",
@@ -7293,8 +7293,13 @@
         "Al terminar, `git status --porcelain` solo muestra: los ficheros de ui/ citados y tests/unit/emojis.test.mjs (y .tasks/). No dejes sondas, scripts de diagnóstico ni carpetas temporales en el repo; si creas alguno para investigar, bórralo antes de entregar.",
         "Supervisor (28-nov): la lista de líneas de la nota anterior está desfasada; T-075 movió código de settings-card.js. Lista actual de emojis junto a texto sin aria-hidden: ui/print/print-card.html:5-6 (📄 📋), ui/print/print-card.js:110,113 (✅ ❌), ui/settings/settings-card.html:128,132,135 (☀ 🌙 💾), ui/settings/savedThemesList.js:32,70 (☀ 🌙: comprueba si ya van dentro de un span aria-hidden al pintarse; si no, envuélvelos), ui/settings/contrastPanel.js:129 (✓ ✗ del veredicto), ui/taskManager/editTask/editTask-card.html:13 (💾), ui/taskManager/taskForm/taskForm-card.js:232 (✕ Quitar), ui/dataManager/dataManager-card.html:13,27 (⬇️ 🗑️), ui/dataManager/dataManager-card.js:70,78,93,108,142,145. Los botones que SOLO tienen el icono y ya llevan aria-label (shortcuts-card.html:7, editTask-card.html:4, taskManager-card.js:110-111) se quedan como están. El mensaje de dataManager-card.js:145 va además a emitChanged → #plannerStatus: quita ahí el emoji del texto."
       ],
-      "feedback": [],
-      "baseTree": null,
+      "feedback": [
+        {
+          "at": "2026-11-28T18:03:52Z",
+          "note": "`bash tools/test.sh` sale en ✗: la E2E `tests/e2e/specs/03-datos.spec.mjs:94` falla con `Expected: \"✅ 3 tarea(s) importada(s)\" / Received: \"3 tarea(s) importada(s)\"`, porque `ui/dataManager/dataManager-card.js:117` ahora emite el mensaje sin emoji. Ajusta esa aserción al texto nuevo (la nota del supervisor lo permite: «si comprueba el texto exacto con emoji, ajústala al nuevo texto sin rebajarla») y deja la E2E comprobando que el mensaje de `import` sigue llegando. Comprueba además que las demás aserciones con emoji de `03-datos.spec.mjs` (líneas 150, 225, 236, 259), `22-deshacer.spec.mjs:242`, `23-copia-seguridad.spec.mjs:150,165,190,212,240,279`, `15-xss-pdf.spec.mjs:73`, `16-semana-navegacion.spec.mjs:257` y `21-veces-al-dia.spec.mjs:73` siguen en verde. No toques `tools/test.sh` ni `tests/e2e/wdio.conf.mjs`.\nQuedan dos emojis de la lista del supervisor sin `aria-hidden`, ambos junto a texto que sí se anuncia: `ui/settings/contrastPanel.js:129` (`<span class=\"contrast-verdict\">${ok ? '✓ Se lee bien' : `✗ Poco contraste (mín. ...)`}</span>`, dentro del `<ul id=\"contrastList\">`) y `ui/taskManager/taskForm/taskForm-card.js:232` (`<button class=\"btn-remove-week\" data-wi=\"${wi}\">✕ Quitar</button>`, que además no lleva `aria-label`). Envuelve el glifo en `<span aria-hidden=\"true\">…</span>` en los dos casos, como se hizo con el resto.\n`tests/unit/emojis.test.mjs` no puede detectar `✓`, `✗` ni `✕`: la regex `/\\p{Extended_Pictographic}/u` no casa con ellos (comprobado). Amplía la comprobación para que cubre también esos caracteres (por ejemplo `\\p{Extended_Pictographic}|\\p{Emoji_Presentation}|[\\u2190-\\u21FF\\u2713\\u2714\\u2715\\u2716\\u2717\\u2718]` o un conjunto explícito con `✓ ✗ ✕ ↗ ↘`), y añade casos en el test que comprueben que un `✓`/`✕` sin `aria-hidden` lodetecta, para que la prueba se ponga en rojo al quitar el `aria-hidden` de esos ficheros y no solo de los que ya están arreglados.\n`ui/settings/savedThemesList.js` se reescribió entero (`renderBaseOptions` pasó de una asignación de `innerHTML` a construir `<option>` con un `<span>` hijo) y no lo cubre ninguna prueba: `tests/e2e/specs/` no menciona `customBase` ni `saved:` en ningún sitio, así que el cambio no está verificado. Además el `<option>` con un elemento hijo no es HTML válido y su nombre accesible se calcula del texto, ignorando el `aria-hidden` en muchas implementaciones: el icono puede seguir leyéndose. Vuelve a la forma original (`<option value=\"…\">☀ nombre</option>` con `escapeHtml`/`escapeAttr`) o, si el icono debe quedar oculto, comprueba con una prueba real (E2E sobre `#customBase` con un tema guardado) que el nombre accesible de la opción no lleva el emoji, en vez de dar por hecho que el `aria-hidden` del span sirve dentro de un `<option>`.\n`#setStatus` está duplicado con el mismo cuerpo y el mismo comentario en `ui/print/print-card.js:41-54` y `ui/dataManager/dataManager-card.js:176-189`, y el bloque \"crear un `span` con `aria-hidden`\" aparece por tercera vez en `ui/settings/savedThemesList.js:77-79`. Saca el helper a un sitio único (por ejemplo `ui/a11y.js`, que ya reúne las utilidades de accesibilidad, o un `ui/emoji.js` nuevo) y úsalo en los tres sitios, para que la decisión de cómo se oculta un emoji decorativo viva en un solo lugar."
+        }
+      ],
+      "baseTree": "0527ece5dcc4706422e88e7eab7ed1e9c47c175b",
       "history": [
         {
           "at": "2026-11-25T15:19:54Z",
@@ -7314,6 +7319,26 @@
           "at": "2026-11-28T14:23:08Z",
           "event": "modificada",
           "note": "nota"
+        },
+        {
+          "at": "2026-11-28T17:48:42Z",
+          "event": "foto del árbol",
+          "note": "0527ece5dc"
+        },
+        {
+          "at": "2026-11-28T17:48:42Z",
+          "event": "estado → en_curso",
+          "note": "MiniMax (minimax/MiniMax-M3.1-Flash en OpenCode) empieza; registro en .tasks/logs/T-090-20261128-184841.log"
+        },
+        {
+          "at": "2026-11-28T17:58:41Z",
+          "event": "estado → en_revision",
+          "note": "MiniMax ha terminado"
+        },
+        {
+          "at": "2026-11-28T18:03:52Z",
+          "event": "devuelta a MiniMax",
+          "note": "`bash tools/test.sh` sale en ✗: la E2E `tests/e2e/specs/03-datos.spec.mjs:94` falla con `Expected: \"✅ 3 tarea(s) importada(s)\" / Received: \"3 tarea(s) importada(s)\"`, porque `ui/dataManager/dataManager-card.js:117` ahora emite el mensaje sin emoji. Ajusta esa aserción al texto nuevo (la nota del supervisor lo permite: «si comprueba el texto exacto con emoji, ajústala al nuevo texto sin rebajarla») y deja la E2E comprobando que el mensaje de `import` sigue llegando. Comprueba además que las demás aserciones con emoji de `03-datos.spec.mjs` (líneas 150, 225, 236, 259), `22-deshacer.spec.mjs:242`, `23-copia-seguridad.spec.mjs:150,165,190,212,240,279`, `15-xss-pdf.spec.mjs:73`, `16-semana-navegacion.spec.mjs:257` y `21-veces-al-dia.spec.mjs:73` siguen en verde. No toques `tools/test.sh` ni `tests/e2e/wdio.conf.mjs`.\nQuedan dos emojis de la lista del supervisor sin `aria-hidden`, ambos junto a texto que sí se anuncia: `ui/settings/contrastPanel.js:129` (`<span class=\"contrast-verdict\">${ok ? '✓ Se lee bien' : `✗ Poco contraste (mín. ...)`}</span>`, dentro del `<ul id=\"contrastList\">`) y `ui/taskManager/taskForm/taskForm-card.js:232` (`<button class=\"btn-remove-week\" data-wi=\"${wi}\">✕ Quitar</button>`, que además no lleva `aria-label`). Envuelve el glifo en `<span aria-hidden=\"true\">…</span>` en los dos casos, como se hizo con el resto.\n`tests/unit/emojis.test.mjs` no puede detectar `✓`, `✗` ni `✕`: la regex `/\\p{Extended_Pictographic}/u` no casa con ellos (comprobado). Amplía la comprobación para que cubre también esos caracteres (por ejemplo `\\p{Extended_Pictographic}|\\p{Emoji_Presentation}|[\\u2190-\\u21FF\\u2713\\u2714\\u2715\\u2716\\u2717\\u2718]` o un conjunto explícito con `✓ ✗ ✕ ↗ ↘`), y añade casos en el test que comprueben que un `✓`/`✕` sin `aria-hidden` lodetecta, para que la prueba se ponga en rojo al quitar el `aria-hidden` de esos ficheros y no solo de los que ya están arreglados.\n`ui/settings/savedThemesList.js` se reescribió entero (`renderBaseOptions` pasó de una asignación de `innerHTML` a construir `<option>` con un `<span>` hijo) y no lo cubre ninguna prueba: `tests/e2e/specs/` no menciona `customBase` ni `saved:` en ningún sitio, así que el cambio no está verificado. Además el `<option>` con un elemento hijo no es HTML válido y su nombre accesible se calcula del texto, ignorando el `aria-hidden` en muchas implementaciones: el icono puede seguir leyéndose. Vuelve a la forma original (`<option value=\"…\">☀ nombre</option>` con `escapeHtml`/`escapeAttr`) o, si el icono debe quedar oculto, comprueba con una prueba real (E2E sobre `#customBase` con un tema guardado) que el nombre accesible de la opción no lleva el emoji, en vez de dar por hecho que el `aria-hidden` del span sirve dentro de un `<option>`.\n`#setStatus` está duplicado con el mismo cuerpo y el mismo comentario en `ui/print/print-card.js:41-54` y `ui/dataManager/dataManager-card.js:176-189`, y el bloque \"crear un `span` con `aria-hidden`\" aparece por tercera vez en `ui/settings/savedThemesList.js:77-79`. Saca el helper a un sitio único (por ejemplo `ui/a11y.js`, que ya reúne las utilidades de accesibilidad, o un `ui/emoji.js` nuevo) y úsalo en los tres sitios, para que la decisión de cómo se oculta un emoji decorativo viva en un solo lugar."
         }
       ],
       "reto": {
@@ -7321,7 +7346,8 @@
         "delicadeza": "media",
         "motivo": "Marca los emojis decorativos para que no se lean en voz alta, en varios ficheros, con prueba. Si se cuela, un lector de pantalla anuncia ruidos o se calla texto útil.",
         "at": "2026-11-25T15:54:10Z"
-      }
+      },
+      "firstTree": "0527ece5dcc4706422e88e7eab7ed1e9c47c175b"
     },
     {
       "id": "T-091",
