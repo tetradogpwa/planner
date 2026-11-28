@@ -7372,11 +7372,11 @@
     {
       "id": "T-091",
       "title": "Cada campo con su label for y fuera la nota vieja de ui/week",
-      "status": "pendiente",
+      "status": "hecha",
       "relatedTo": null,
       "created": "2026-11-25T15:19:54Z",
-      "updated": "2026-11-28T14:23:28Z",
-      "attempts": 0,
+      "updated": "2026-11-28T19:00:36Z",
+      "attempts": 1,
       "requests": [
         {
           "at": "2026-11-25T15:19:54Z",
@@ -7398,7 +7398,7 @@
         "Supervisor (28-nov): las líneas de la nota siguen valiendo. Hay también labels implícitos generados desde JS (ui/accessibility/fontSizes-card.js:95, ui/taskManager/taskForm/taskForm-card.js:213, ui/settings/savedThemesList.js:42): quedan FUERA de esta tarea (no los toques); la prueba nueva solo recorre los .html."
       ],
       "feedback": [],
-      "baseTree": null,
+      "baseTree": "b23dbe3061195169859dcad45c70d6585e2a1061",
       "history": [
         {
           "at": "2026-11-25T15:19:54Z",
@@ -7418,6 +7418,26 @@
           "at": "2026-11-28T14:23:28Z",
           "event": "modificada",
           "note": "nota"
+        },
+        {
+          "at": "2026-11-28T18:28:50Z",
+          "event": "foto del árbol",
+          "note": "b23dbe3061"
+        },
+        {
+          "at": "2026-11-28T18:28:50Z",
+          "event": "estado → en_curso",
+          "note": "MiniMax (minimax/MiniMax-M3.1-Flash en OpenCode) empieza; registro en .tasks/logs/T-091-20261128-192850.log"
+        },
+        {
+          "at": "2026-11-28T18:44:00Z",
+          "event": "estado → en_revision",
+          "note": "MiniMax ha terminado"
+        },
+        {
+          "at": "2026-11-28T19:00:36Z",
+          "event": "estado → hecha",
+          "note": "Aprobada por la revisión automática; pruebas en verde y commit hecho."
         }
       ],
       "reto": {
@@ -7425,7 +7445,8 @@
         "delicadeza": "media",
         "motivo": "Relaciona cada etiqueta con su campo en varios formularios y añade una prueba que lo comprueba. Un error deja los campos sin nombre para el lector de pantalla.",
         "at": "2026-11-25T15:54:10Z"
-      }
+      },
+      "firstTree": "b23dbe3061195169859dcad45c70d6585e2a1061"
     },
     {
       "id": "T-092",
