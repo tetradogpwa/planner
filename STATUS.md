@@ -5,21 +5,21 @@
 > de cada tarea (dificultad y delicadeza) la hace MiniMax con
 > `tools/minimax/evaluar.sh`. No lo edites a mano: se sobrescribe.
 
-Actualizado: 2026-11-28 18:03 UTC
+Actualizado: 2026-11-28 18:28 UTC
 
 ## Ahora
 
-**T-090 · Emojis decorativos con aria-hidden**
+**T-091 · Cada campo con su label for y fuera la nota vieja de ui/week**
 
-- Estado: Siguiente en la cola · intentos en total: 1 · correcciones recibidas: 1
+- Estado: Siguiente en la cola · intentos en total: 0 · correcciones recibidas: 0
 - Dificultad: 🟡 media · Delicadeza: 🟡 media
-- Reto: Marca los emojis decorativos para que no se lean en voz alta, en varios ficheros, con prueba. Si se cuela, un lector de pantalla anuncia ruidos o se calla texto útil.
+- Reto: Relaciona cada etiqueta con su campo en varios formularios y añade una prueba que lo comprueba. Un error deja los campos sin nombre para el lector de pantalla.
 
 ## Resumen
 
-- Abiertas: 18 (0 sin evaluar)
-- Dificultad: 🟢 5 fácil · 🟡 12 media · 🔴 1 difícil
-- Delicadeza: 🟢 4 baja · 🟡 8 media · 🔴 6 alta
+- Abiertas: 17 (0 sin evaluar)
+- Dificultad: 🟢 5 fácil · 🟡 11 media · 🔴 1 difícil
+- Delicadeza: 🟢 4 baja · 🟡 7 media · 🔴 6 alta
 
 **Dificultad**: cuánto trabajo y riesgo de equivocarse tiene la tarea.
 **Delicadeza**: cuánto daño haría un error que se colara (datos del
@@ -29,7 +29,6 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 
 | Tarea | Estado | Dificultad | Delicadeza | Intentos | Título |
 |---|---|---|---|---|---|
-| T-090 | Pendiente | 🟡 media | 🟡 media | 1 | Emojis decorativos con aria-hidden |
 | T-091 | Pendiente | 🟡 media | 🟡 media | 0 | Cada campo con su label for y fuera la nota vieja de ui/week |
 | T-092 | Pendiente | 🟢 fácil | 🟢 baja | 0 | Borrar ui/escape.js: un solo escapado de HTML |
 | T-093 | Pendiente | 🟡 media | 🟡 media | 0 | El progreso de cada día no es una región role=status |
@@ -49,12 +48,6 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 | T-108 | Pendiente | 🟡 media | 🟡 media | 0 | Editar un color con un tema predefinido activo parte de ese tema y aplica el cambio |
 
 ## El reto de cada tarea
-
-### T-090 · Emojis decorativos con aria-hidden
-
-🟡 media · delicadeza 🟡 media
-
-Marca los emojis decorativos para que no se lean en voz alta, en varios ficheros, con prueba. Si se cuela, un lector de pantalla anuncia ruidos o se calla texto útil.
 
 ### T-091 · Cada campo con su label for y fuera la nota vieja de ui/week
 
@@ -160,8 +153,8 @@ Al editar un color con un tema predefinido, el cambio se guardará y partirá de
 
 ## Últimas terminadas
 
+- T-090 · Emojis decorativos con aria-hidden (2026-11-28, 2 intentos)
 - T-089 · Cada pestaña de términos controla su propio panel (2026-11-28, 1 intento)
 - T-088 · El modal legal es un diálogo accesible (2026-11-28, 1 intento)
 - T-087 · La pantalla de consentimiento atrapa el foco (2026-11-28, 1 intento)
 - T-085 · THIRD_PARTY_LICENSES.md sin ficheros que no existen, con prueba (2026-11-28, 1 intento)
-- T-083 · El servidor MCP se arranca desde un solo sitio del frontend (2026-11-28, 1 intento)
