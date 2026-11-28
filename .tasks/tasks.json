@@ -7118,11 +7118,11 @@
     {
       "id": "T-088",
       "title": "El modal legal es un diálogo accesible",
-      "status": "pendiente",
+      "status": "hecha",
       "relatedTo": null,
       "created": "2026-11-25T15:19:53Z",
-      "updated": "2026-11-25T15:54:10Z",
-      "attempts": 0,
+      "updated": "2026-11-28T17:25:32Z",
+      "attempts": 1,
       "requests": [
         {
           "at": "2026-11-25T15:19:53Z",
@@ -7142,7 +7142,7 @@
         "Al terminar, `git status --porcelain` solo muestra: ui/legal/legal-card.html y tests/e2e/specs/12-legal-url-publica.spec.mjs (y .tasks/). No dejes sondas, scripts de diagnóstico ni carpetas temporales en el repo; si creas alguno para investigar, bórralo antes de entregar."
       ],
       "feedback": [],
-      "baseTree": null,
+      "baseTree": "a46d766193d7db8c95d7a7fd3692fd8fc4af4a74",
       "history": [
         {
           "at": "2026-11-25T15:19:53Z",
@@ -7157,6 +7157,26 @@
           "at": "2026-11-25T15:54:10Z",
           "event": "reto evaluado",
           "note": "media · delicadeza media"
+        },
+        {
+          "at": "2026-11-28T17:01:04Z",
+          "event": "foto del árbol",
+          "note": "a46d766193"
+        },
+        {
+          "at": "2026-11-28T17:01:04Z",
+          "event": "estado → en_curso",
+          "note": "MiniMax (minimax/MiniMax-M3.1-Flash en OpenCode) empieza; registro en .tasks/logs/T-088-20261128-180104.log"
+        },
+        {
+          "at": "2026-11-28T17:17:40Z",
+          "event": "estado → en_revision",
+          "note": "MiniMax ha terminado"
+        },
+        {
+          "at": "2026-11-28T17:25:32Z",
+          "event": "estado → hecha",
+          "note": "Aprobada por la revisión automática; pruebas en verde y commit hecho."
         }
       ],
       "reto": {
@@ -7164,7 +7184,8 @@
         "delicadeza": "media",
         "motivo": "Marca el modal legal como diálogo accesible y comprueba que el foco no sale, en una prueba existente. Un error deja el modal mal anunciado o sin cerrar con teclado.",
         "at": "2026-11-25T15:54:10Z"
-      }
+      },
+      "firstTree": "a46d766193d7db8c95d7a7fd3692fd8fc4af4a74"
     },
     {
       "id": "T-089",

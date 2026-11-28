@@ -5,21 +5,21 @@
 > de cada tarea (dificultad y delicadeza) la hace MiniMax con
 > `tools/minimax/evaluar.sh`. No lo edites a mano: se sobrescribe.
 
-Actualizado: 2026-11-28 17:01 UTC
+Actualizado: 2026-11-28 17:25 UTC
 
 ## Ahora
 
-**T-088 · El modal legal es un diálogo accesible**
+**T-089 · Cada pestaña de términos controla su propio panel**
 
 - Estado: Siguiente en la cola · intentos en total: 0 · correcciones recibidas: 0
 - Dificultad: 🟡 media · Delicadeza: 🟡 media
-- Reto: Marca el modal legal como diálogo accesible y comprueba que el foco no sale, en una prueba existente. Un error deja el modal mal anunciado o sin cerrar con teclado.
+- Reto: Crea tres paneles de términos separados y los enlaza con sus pestañas, con prueba. Si se cuela, se ve el documento equivocado o no se lee la casilla.
 
 ## Resumen
 
-- Abiertas: 20 (0 sin evaluar)
-- Dificultad: 🟢 5 fácil · 🟡 14 media · 🔴 1 difícil
-- Delicadeza: 🟢 4 baja · 🟡 10 media · 🔴 6 alta
+- Abiertas: 19 (0 sin evaluar)
+- Dificultad: 🟢 5 fácil · 🟡 13 media · 🔴 1 difícil
+- Delicadeza: 🟢 4 baja · 🟡 9 media · 🔴 6 alta
 
 **Dificultad**: cuánto trabajo y riesgo de equivocarse tiene la tarea.
 **Delicadeza**: cuánto daño haría un error que se colara (datos del
@@ -29,7 +29,6 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 
 | Tarea | Estado | Dificultad | Delicadeza | Intentos | Título |
 |---|---|---|---|---|---|
-| T-088 | Pendiente | 🟡 media | 🟡 media | 0 | El modal legal es un diálogo accesible |
 | T-089 | Pendiente | 🟡 media | 🟡 media | 0 | Cada pestaña de términos controla su propio panel |
 | T-090 | Pendiente | 🟡 media | 🟡 media | 0 | Emojis decorativos con aria-hidden |
 | T-091 | Pendiente | 🟡 media | 🟡 media | 0 | Cada campo con su label for y fuera la nota vieja de ui/week |
@@ -51,12 +50,6 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 | T-108 | Pendiente | 🟡 media | 🟡 media | 0 | Editar un color con un tema predefinido activo parte de ese tema y aplica el cambio |
 
 ## El reto de cada tarea
-
-### T-088 · El modal legal es un diálogo accesible
-
-🟡 media · delicadeza 🟡 media
-
-Marca el modal legal como diálogo accesible y comprueba que el foco no sale, en una prueba existente. Un error deja el modal mal anunciado o sin cerrar con teclado.
 
 ### T-089 · Cada pestaña de términos controla su propio panel
 
@@ -174,8 +167,8 @@ Al editar un color con un tema predefinido, el cambio se guardará y partirá de
 
 ## Últimas terminadas
 
+- T-088 · El modal legal es un diálogo accesible (2026-11-28, 1 intento)
 - T-087 · La pantalla de consentimiento atrapa el foco (2026-11-28, 1 intento)
 - T-085 · THIRD_PARTY_LICENSES.md sin ficheros que no existen, con prueba (2026-11-28, 1 intento)
 - T-083 · El servidor MCP se arranca desde un solo sitio del frontend (2026-11-28, 1 intento)
 - T-082 · MCP en Rust: validar índice, vista y spec antes de llamar al frontend (2026-11-28, 2 intentos)
-- T-079 · MCP en Rust: ningún .lock().unwrap() (mutex envenenado) (2026-11-28, 1 intento)
