@@ -5,21 +5,21 @@
 > de cada tarea (dificultad y delicadeza) la hace MiniMax con
 > `tools/minimax/evaluar.sh`. No lo edites a mano: se sobrescribe.
 
-Actualizado: 2026-11-28 19:00 UTC
+Actualizado: 2026-11-28 19:08 UTC
 
 ## Ahora
 
-**T-092 · Borrar ui/escape.js: un solo escapado de HTML**
+**T-093 · El progreso de cada día no es una región role=status**
 
 - Estado: Siguiente en la cola · intentos en total: 0 · correcciones recibidas: 0
-- Dificultad: 🟢 fácil · Delicadeza: 🟢 baja
-- Reto: Borra un fichero de escapado duplicado que nadie usa y apunta su prueba al bueno. Si se cuela, solo sobra o falta código, sin efecto visible.
+- Dificultad: 🟡 media · Delicadeza: 🟡 media
+- Reto: Quita las zonas vivas que se anunciaban en tromba y anuncia el cambio en un único sitio, con prueba. Un error hace que no se anuncie el progreso al marcar.
 
 ## Resumen
 
-- Abiertas: 16 (0 sin evaluar)
-- Dificultad: 🟢 5 fácil · 🟡 10 media · 🔴 1 difícil
-- Delicadeza: 🟢 4 baja · 🟡 6 media · 🔴 6 alta
+- Abiertas: 15 (0 sin evaluar)
+- Dificultad: 🟢 4 fácil · 🟡 10 media · 🔴 1 difícil
+- Delicadeza: 🟢 3 baja · 🟡 6 media · 🔴 6 alta
 
 **Dificultad**: cuánto trabajo y riesgo de equivocarse tiene la tarea.
 **Delicadeza**: cuánto daño haría un error que se colara (datos del
@@ -29,7 +29,6 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 
 | Tarea | Estado | Dificultad | Delicadeza | Intentos | Título |
 |---|---|---|---|---|---|
-| T-092 | Pendiente | 🟢 fácil | 🟢 baja | 0 | Borrar ui/escape.js: un solo escapado de HTML |
 | T-093 | Pendiente | 🟡 media | 🟡 media | 0 | El progreso de cada día no es una región role=status |
 | T-094 | Pendiente | 🟢 fácil | 🟢 baja | 0 | Prueba: marcar dos veces la misma aparición no la duplica |
 | T-095 | Pendiente | 🟡 media | 🔴 alta | 0 | Si las tareas guardadas no se pueden leer, no se pierden al editar |
@@ -47,12 +46,6 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 | T-108 | Pendiente | 🟡 media | 🟡 media | 0 | Editar un color con un tema predefinido activo parte de ese tema y aplica el cambio |
 
 ## El reto de cada tarea
-
-### T-092 · Borrar ui/escape.js: un solo escapado de HTML
-
-🟢 fácil · delicadeza 🟢 baja · sigue a T-061
-
-Borra un fichero de escapado duplicado que nadie usa y apunta su prueba al bueno. Si se cuela, solo sobra o falta código, sin efecto visible.
 
 ### T-093 · El progreso de cada día no es una región role=status
 
@@ -146,8 +139,8 @@ Al editar un color con un tema predefinido, el cambio se guardará y partirá de
 
 ## Últimas terminadas
 
+- T-092 · Borrar ui/escape.js: un solo escapado de HTML (2026-11-28, 1 intento)
 - T-091 · Cada campo con su label for y fuera la nota vieja de ui/week (2026-11-28, 1 intento)
 - T-090 · Emojis decorativos con aria-hidden (2026-11-28, 2 intentos)
 - T-089 · Cada pestaña de términos controla su propio panel (2026-11-28, 1 intento)
 - T-088 · El modal legal es un diálogo accesible (2026-11-28, 1 intento)
-- T-087 · La pantalla de consentimiento atrapa el foco (2026-11-28, 1 intento)
