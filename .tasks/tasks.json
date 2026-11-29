@@ -8577,11 +8577,11 @@
     {
       "id": "T-106",
       "title": "PRIVACY.md y DATA_SAFETY.md nombran todos los datos que la app guarda en el dispositivo",
-      "status": "pendiente",
+      "status": "hecha",
       "relatedTo": "T-067",
       "created": "2026-11-28T14:22:54Z",
-      "updated": "2026-11-28T14:24:00Z",
-      "attempts": 0,
+      "updated": "2026-11-29T15:23:51Z",
+      "attempts": 1,
       "requests": [
         {
           "at": "2026-11-28T14:22:54Z",
@@ -8601,7 +8601,7 @@
         "Al terminar, git status --porcelain solo muestra legal/PRIVACY.md, legal/DATA_SAFETY.md y tests/unit/privacidad-datos.test.mjs (y .tasks/)."
       ],
       "feedback": [],
-      "baseTree": null,
+      "baseTree": "11d062ad57ccc9a37b35969061244d9af8b4c82c",
       "history": [
         {
           "at": "2026-11-28T14:22:54Z",
@@ -8611,6 +8611,26 @@
           "at": "2026-11-28T14:24:00Z",
           "event": "reto evaluado",
           "note": "fácil · delicadeza alta"
+        },
+        {
+          "at": "2026-11-29T14:59:20Z",
+          "event": "foto del árbol",
+          "note": "11d062ad57"
+        },
+        {
+          "at": "2026-11-29T14:59:20Z",
+          "event": "estado → en_curso",
+          "note": "MiniMax (minimax/MiniMax-M3.1-Flash en OpenCode) empieza; registro en .tasks/logs/T-106-20261129-155920.log"
+        },
+        {
+          "at": "2026-11-29T15:17:25Z",
+          "event": "estado → en_revision",
+          "note": "MiniMax ha terminado"
+        },
+        {
+          "at": "2026-11-29T15:23:51Z",
+          "event": "estado → hecha",
+          "note": "Aprobada por la revisión automática; pruebas en verde y commit hecho."
         }
       ],
       "reto": {
@@ -8618,7 +8638,8 @@
         "delicadeza": "alta",
         "motivo": "Solo reescribe dos documentos de privacidad y añade una prueba que los revisa. El trabajo es fácil, pero si el texto queda falso o incompleto, el usuario creería que la app guarda o envía datos que no es así.",
         "at": "2026-11-28T14:24:00Z"
-      }
+      },
+      "firstTree": "11d062ad57ccc9a37b35969061244d9af8b4c82c"
     },
     {
       "id": "T-107",
