@@ -7857,11 +7857,11 @@
     {
       "id": "T-097",
       "title": "Deshacer varios borrados en otro orden deja cada tarea en su sitio",
-      "status": "pendiente",
+      "status": "hecha",
       "relatedTo": "T-053",
       "created": "2026-11-25T15:38:20Z",
-      "updated": "2026-11-29T09:30:34Z",
-      "attempts": 2,
+      "updated": "2026-11-29T09:59:39Z",
+      "attempts": 3,
       "requests": [
         {
           "at": "2026-11-25T15:38:20Z",
@@ -7888,7 +7888,7 @@
           "note": "La revisión automática aprobó el trabajo, pero las pruebas no pasan (log en logs/). Corrige lo que fallen."
         }
       ],
-      "baseTree": "bca0da8fc006ec90711b4395f39fe3e82a57bb39",
+      "baseTree": "b7930228f7c782a9cc5ccba17b2a07e4b4f18533",
       "history": [
         {
           "at": "2026-11-25T15:38:20Z",
@@ -7943,6 +7943,26 @@
           "at": "2026-11-29T09:30:34Z",
           "event": "devuelta a MiniMax",
           "note": "La revisión automática aprobó el trabajo, pero las pruebas no pasan (log en logs/). Corrige lo que fallen."
+        },
+        {
+          "at": "2026-11-29T09:30:44Z",
+          "event": "foto del árbol",
+          "note": "b7930228f7"
+        },
+        {
+          "at": "2026-11-29T09:30:44Z",
+          "event": "estado → en_curso",
+          "note": "MiniMax (minimax/MiniMax-M3.1-Flash en OpenCode) empieza; registro en .tasks/logs/T-097-20261129-103044.log"
+        },
+        {
+          "at": "2026-11-29T09:53:38Z",
+          "event": "estado → en_revision",
+          "note": "MiniMax ha terminado"
+        },
+        {
+          "at": "2026-11-29T09:59:39Z",
+          "event": "estado → hecha",
+          "note": "Aprobada por la revisión automática; pruebas en verde y commit hecho."
         }
       ],
       "reto": {
