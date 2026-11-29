@@ -20,6 +20,7 @@ import {
   saveSavedThemes,
   BASES,
   SAVED_PREFIX,
+  resolvedTheme,
 } from './preferences.js';
 import { montarTarjeta } from '../base-card.js';
 import { mostrarAviso } from '../avisos.js';
@@ -140,9 +141,17 @@ export class SettingsCard {
   setColor(key, value, { fromHex = false } = {}) {
     const { theme, custom } = getPreferences();
     // Si el tema activo es uno de los predefinidos, el cambio se hace
-    // sobre un borrador: pasamos a «custom» sin tema guardad.
+    // sobre un borrador que parte de ese tema: el color que se cambia
+    // se guarda y el resto son los del tema que se estaba viendo.
     if (theme !== 'custom') {
-      setPreferences({ theme: 'custom', custom: { ...custom, savedId: null } });
+      const base = BASES[theme] ? theme : resolvedTheme(theme);
+      setPreferences({
+        theme: 'custom',
+        custom: { base, colors: { [key]: value }, scheme: null, savedId: null },
+      });
+      this.syncColorInputs();
+      // El esquema del borrador es el de la base de la que parte.
+      this.syncCustomScheme();
       this.enterDraft();
     } else {
       setPreferences({ custom: { ...custom, colors: { ...custom.colors, [key]: value } } });
@@ -154,23 +163,19 @@ export class SettingsCard {
 
   loadBase() {
     const value = this.$('#customBase').value;
-    const { theme, custom } = getPreferences();
     if (value.startsWith(SAVED_PREFIX)) {
       const themeId = value.slice(SAVED_PREFIX.length);
       const themeEntry = getSavedThemes().find(t => t.id === themeId);
       if (themeEntry) {
-        if (theme !== 'custom') {
-          setPreferences({ theme: 'custom', custom: { ...custom, savedId: null } });
-        } else {
-          setPreferences({
-            custom: {
-              base: themeEntry.base,
-              colors: { ...themeEntry.colors },
-              scheme: themeEntry.scheme ?? null,
-              savedId: null,
-            },
-          });
-        }
+        setPreferences({
+          theme: 'custom',
+          custom: {
+            base: themeEntry.base,
+            colors: { ...themeEntry.colors },
+            scheme: themeEntry.scheme ?? null,
+            savedId: null,
+          },
+        });
         this.$('#customBase').value = themeEntry.base;
         this.syncColorInputs();
         this.syncCustomScheme();
@@ -182,11 +187,7 @@ export class SettingsCard {
       }
     }
     const base = value;
-    if (theme !== 'custom') {
-      setPreferences({ theme: 'custom', custom: { ...custom, savedId: null } });
-    } else {
-      setPreferences({ custom: { base, colors: {}, savedId: null } });
-    }
+    setPreferences({ theme: 'custom', custom: { base, colors: {}, savedId: null } });
     this.syncColorInputs();
     this.renderContrast();
     this.renderSavedThemes();

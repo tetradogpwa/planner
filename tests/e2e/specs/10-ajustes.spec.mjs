@@ -30,10 +30,16 @@
 //   8. La pestaña Asistente (MCP) expone #mcpTitle, #mcpEnabled,
 //      #mcpToken y los mismos selectores que la antigua sección de
 //      ui/settings; el server sigue funcionando con el mismo flujo.
+//
+//   9. Editar un color con un tema predefinido activo (T-108): el
+//      color editado se guarda, el borrador parte del tema que se
+//      estaba viendo y cargar una base con un predefinido activo pasa
+//      a «Personalizado» con esa base.
 
 import { Key } from 'webdriverio';
 import {
   abrirAppNueva,
+  elegirTema,
   esperarPestanaAjustes,
   esperarPintado,
   irAPestanaAjustes,
@@ -477,5 +483,162 @@ describe('Vista Ajustes con pestañas', () => {
       const legal = document.getElementById('legal-modal');
       if (legal) legal.hidden = true;
     });
+  });
+});
+
+// ── Editar un color con un tema predefinido activo (T-108) ───────────
+//
+// Con un tema predefinido («Oscuro», «Claro»…) activo, el primer color
+// que se edita tiene que:
+//   1. quedarse guardado (no perderse al pasar a «Personalizado»),
+//   2. dejar el borrador partiendo de ese tema (su base es ese tema).
+// Y cargar una base con un predefinido activo tiene que pasar a
+// «Personalizado» con esa base.
+//
+// La app ya está abierta (la abrió el describe de arriba): por eso este
+// describe no vuelve a abrirla.
+
+describe('Editar un color con un tema predefinido activo (T-108)', () => {
+
+  // Las preferencias, tal y como quedan guardadas en el navegador.
+  const prefsGuardadas = () => browser.execute(
+    () => JSON.parse(localStorage.getItem('a11yPrefs')),
+  );
+
+  // Centra un elemento en la ventana antes de pulsarlo: la barra
+  // superior de la app es fija y lo tapa si el navegador lo deja
+  // arriba al hacer scroll (el clic sale "intercepted").
+  const verEnCentro = (selector) => browser.execute(
+    (sel) => document.querySelector(sel)?.scrollIntoView({ block: 'center' }),
+    selector,
+  );
+
+  // Elige un tema con un clic real sobre su radio, como haría una
+  // persona. Antes se centra el radio en la ventana (la pestaña
+  // Apariencia es larga y el scroll lo lleva .content).
+  const elegirTemaCentrado = async (valor) => {
+    await verEnCentro(`input[name="theme"][value="${valor}"]`);
+    await elegirTema(valor);
+  };
+
+  // Activa el modo edición (si no lo está). El <input> está
+  // visualmente oculto: se pulsa el slider visible que tiene al lado,
+  // como haría una persona.
+  const activarModoEdicion = async () => {
+    const yaEsta = await browser.execute(
+      () => document.getElementById('customEditToggle')?.checked === true,
+    );
+    if (!yaEsta) {
+      await verEnCentro('#customEditToggle + .settings-slider');
+      const slider = await $('#customEditToggle + .settings-slider');
+      await slider.click();
+    }
+    await browser.waitUntil(
+      async () => await browser.execute(
+        () => document.getElementById('customEditToggle')?.checked === true,
+      ),
+      { timeout: 5_000, timeoutMsg: 'No se activó el modo edición' },
+    );
+  };
+
+  // Elige una opción del desplegable «Empezar desde». El <select> se
+  // cambia por script (el clic sobre la <option> de un desplegable
+  // cerrado no es fiable) y se avisa con el mismo evento que dispara
+  // el ratón al elegirla.
+  const elegirBase = async (valor) => {
+    await browser.execute((v) => {
+      const select = document.querySelector('#customBase');
+      if (!select) throw new Error('No existe el desplegable #customBase');
+      select.value = v;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    }, valor);
+    await browser.waitUntil(
+      async () => await browser.execute(
+        () => document.querySelector('#customBase')?.value ?? '',
+      ) === valor,
+      { timeout: 5_000, timeoutMsg: `El desplegable no quedó en «${valor}»` },
+    );
+  };
+
+  // Pulsa «Cargar estos colores» (el botón está junto al desplegable).
+  const cargarBase = async () => {
+    await verEnCentro('#customBaseApply');
+    await $('#customBaseApply').click();
+  };
+
+  it('con un predefinido activo, el color editado se guarda y el borrador parte de ese tema', async () => {
+    // Tema predefinido «Oscuro».
+    await elegirTemaCentrado('dark');
+    await activarModoEdicion();
+
+    // Escribimos un color nuevo en el campo hexadecimal del texto
+    // principal y avisamos a la app con el mismo evento que dispara
+    // el teclado ('input'). Se hace de una sola vez para que la app
+    // reciba el cambio una vez, como cuando la persona termina de
+    // escribir.
+    await browser.execute(() => {
+      const campo = document.querySelector('#hex-text');
+      if (!campo) throw new Error('No existe el campo #hex-text');
+      campo.value = '#ff8800';
+      campo.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+
+    const prefs = await prefsGuardadas();
+    // Ha pasado a «Personalizado»…
+    expect(prefs.theme).toBe('custom');
+    // …el borrador parte del tema que se estaba viendo…
+    expect(prefs.custom.base).toBe('dark');
+    // …y el color que se eligió se ha guardado (no se ha perdido).
+    expect(prefs.custom.colors.text).toBe('#ff8800');
+    // El campo enseña el color que de verdad tiene el tema.
+    expect(await $('#hex-text').getValue()).toBe('#ff8800');
+  });
+
+  it('cargar una base con un predefinido activo pasa a Personalizado con esa base', async () => {
+    await elegirTemaCentrado('dark');
+    await activarModoEdicion();
+
+    // En «Empezar desde» elegimos el estilo «Claro» y cargamos sus
+    // colores con el botón.
+    await elegirBase('light');
+    await cargarBase();
+
+    const prefs = await prefsGuardadas();
+    expect(prefs.theme).toBe('custom');
+    expect(prefs.custom.base).toBe('light');
+  });
+
+  it('cargar un tema guardado con un predefinido activo pasa a Personalizado con ese tema', async () => {
+    await elegirTemaCentrado('dark');
+    await activarModoEdicion();
+
+    // Un borrador que parte del estilo «Claro»…
+    await elegirBase('light');
+    await cargarBase();
+
+    // …del que se guarda un tema propio («Mi tema»).
+    await verEnCentro('#customName');
+    await $('#customName').setValue('Mi tema');
+    await verEnCentro('#customSave');
+    await $('#customSave').click();
+    const idTema = await browser.execute(() => {
+      const lista = JSON.parse(localStorage.getItem('savedCustomThemes')) ?? [];
+      return lista[0]?.id ?? '';
+    });
+    expect(idTema).not.toBe('');
+
+    // Ahora el borrador parte del estilo «Oscuro»…
+    await elegirBase('dark');
+    await cargarBase();
+
+    // …y con el predefinido «Oscuro» activo se carga el tema guardado.
+    await elegirTemaCentrado('dark');
+    await elegirBase(`saved:${idTema}`);
+    await cargarBase();
+
+    const prefs = await prefsGuardadas();
+    expect(prefs.theme).toBe('custom');
+    // La base es la del tema guardado («Claro»), no la del predefinido.
+    expect(prefs.custom.base).toBe('light');
   });
 });
