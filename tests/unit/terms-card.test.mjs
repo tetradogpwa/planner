@@ -35,6 +35,10 @@ function elemento({ id = '', tag = 'DIV' } = {}) {
     getAttribute: (n) => (atributos.has(n) ? atributos.get(n) : null),
     setAttribute: (n, v) => atributos.set(n, String(v)),
     addEventListener: (tipo, fn) => listeners.set(tipo, fn),
+    removeEventListener: (tipo, fn) => {
+      if (listeners.get(tipo) === fn) listeners.delete(tipo);
+    },
+    querySelectorAll: () => [],
     focus() {},
     /** Pulsa el elemento, como haría una persona. */
     async pulsa() {
@@ -54,12 +58,14 @@ function crearRaiz() {
     return tab;
   });
   const tablist  = elemento();
+  const gate     = elemento({ tag: 'DIV' });
   const aceptar  = elemento({ tag: 'BUTTON' });
   const rechazar = elemento({ tag: 'BUTTON' });
   const titulo   = elemento({ tag: 'H2' });
 
   const porSelector = {
     '.terms-doc':            doc,
+    '.terms-gate':           gate,
     '[role="tablist"]':      tablist,
     '[data-action="accept"]':  aceptar,
     '[data-action="reject"]':  rechazar,
@@ -68,9 +74,24 @@ function crearRaiz() {
 
   return {
     innerHTML: '',
-    doc, tabs, tablist, aceptar, rechazar, titulo,
+    doc, tabs, tablist, gate, aceptar, rechazar, titulo,
     querySelector(sel) { return porSelector[sel] ?? null; },
     querySelectorAll(sel) { return sel === '.terms-tab' ? tabs : []; },
+  };
+}
+
+/** El `document` de mentira: la app que queda detrás de la pantalla
+ *  (la que el gate declara inerte mientras está delante). */
+function crearDocumento() {
+  const fondo = {
+    '.topbar':          { inert: false },
+    '.sidebar-overlay': { inert: false },
+    '.layout':          { inert: false },
+  };
+  return {
+    activeElement: null,
+    querySelector(sel) { return fondo[sel] ?? null; },
+    fondo,
   };
 }
 
@@ -103,7 +124,7 @@ beforeEach(() => {
   limpiarCache();
   roto = null;
   globalThis.localStorage = crearAlmacen();
-  globalThis.document = { activeElement: null };
+  globalThis.document = crearDocumento();
   globalThis.fetch = async (url) => {
     if (url === roto) {
       // Como un 404: la respuesta llega, pero no es el fichero.
@@ -182,4 +203,34 @@ test('si la plantilla se carga, el arranque espera a que se acepte', async () =>
   assert.equal(terminado, true);
   // La aceptación queda guardada con la versión de los documentos.
   assert.ok(globalThis.localStorage.getItem('termsAccepted'));
+});
+
+// ── La pantalla bloquea la app de detrás ──────────────────────────────
+
+test('con la pantalla delante, la app que queda detrás no se puede usar', async () => {
+  const raiz = crearRaiz();
+  const tarjeta = new TermsCard(raiz);
+
+  tarjeta.init();
+  // La pantalla se ha pintado.
+  await new Promise(resolve => setTimeout(resolve, 0));
+
+  assert.equal(globalThis.document.fondo['.layout'].inert, true,
+    'la app de detrás queda inerte mientras la pantalla está delante');
+});
+
+test('al aceptar los términos, la app que queda detrás vuelve a ser usable', async () => {
+  const raiz = crearRaiz();
+  const tarjeta = new TermsCard(raiz);
+
+  const arranque = tarjeta.init();
+  await new Promise(resolve => setTimeout(resolve, 0));
+  assert.equal(globalThis.document.fondo['.layout'].inert, true);
+
+  // La persona acepta.
+  await raiz.aceptar.pulsa();
+  await resolverOColgar(arranque);
+
+  assert.equal(globalThis.document.fondo['.layout'].inert, false,
+    'al terminar los términos, la app de detrás deja de estar inerte');
 });

@@ -65,7 +65,15 @@ export function trapFocus(container, { onEscape } = {}) {
 
   const getFocusable = () =>
     Array.from(container.querySelectorAll(focusableSelector))
-      .filter(el => !el.hasAttribute('disabled') && el.offsetParent !== null);
+      .filter(el => !el.hasAttribute('disabled')
+                  && el.offsetParent !== null
+                  // Un elemento con tabindex="-1" no está en el orden
+                  // de tabulación del teclado (así funciona el
+                  // tabindex itinerante de un tablist, como las
+                  // pestañas de los términos). Si lo contáramos, el
+                  // "primer" y el "último" no serían los del teclado y
+                  // el Tab se saldría del diálogo.
+                  && el.getAttribute('tabindex') !== '-1');
 
   // Foco inicial.
   const firstFocus = getFocusable()[0] || container;

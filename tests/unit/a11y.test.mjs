@@ -256,6 +256,31 @@ test('trapFocus: un elemento deshabilitado o invisible no es enfocable', () => {
   release();
 });
 
+test('trapFocus: un elemento con tabindex="-1" no cuenta (no está en el recorrido del teclado)', () => {
+  // El tabindex itinerante de un tablist (las pestañas de los
+  // términos): la pestaña que NO está seleccionada tiene tabindex="-1"
+  // y no aparece en el recorrido del Tab. Si la trampa la contara,
+  // su "primer" y su "último" no serían los del teclado y el Tab se
+  // saldría del diálogo.
+  const primero = elemento();
+  const ultimo = elemento();
+  const fuera = elemento({ atributos: { tabindex: '-1' } });
+  const cont = contenedor([fuera, primero, ultimo]);
+
+  const release = trapFocus(cont);
+
+  assert.equal(documento.activeElement, primero, 'el foco no va al tabindex="-1"');
+
+  // Shift+Tab en el primero vuelve al último (no se sale del diálogo).
+  documento.activeElement = primero;
+  const evento = tecla('Tab', { shiftKey: true });
+  cont.pulsaTecla(evento);
+
+  assert.equal(evento.prevented, true, 'el Shift+Tab no puede salir del diálogo');
+  assert.equal(documento.activeElement, ultimo);
+  release();
+});
+
 // ── bindRovingTabindex ────────────────────────────────────────────────
 
 test('bindRovingTabindex: la flecha abajo mueve el foco al siguiente', () => {

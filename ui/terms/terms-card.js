@@ -13,6 +13,7 @@
 
 import { renderMarkdown } from '../legal/legal-markdown.js';
 import { cargarFragmento, montarTarjeta } from '../base-card.js';
+import { trapFocus, bloquearFondo } from '../a11y.js';
 
 const STORAGE_KEY = 'termsAccepted';
 
@@ -137,6 +138,12 @@ export class TermsCard {
       .addEventListener('click', () => this.reject());
 
     this.showDoc('TERMS');
+    // La pantalla se declara como diálogo modal (aria-modal): el foco
+    // no puede salir de ella mientras esté abierta y la app que queda
+    // detrás queda inerte (ni el ratón, ni el teclado, ni el lector de
+    // pantalla llegan a ella).
+    bloquearFondo(true);
+    this.soltarFoco = trapFocus(this.root.querySelector('.terms-gate'));
     this.root.querySelector('h2').focus();
   }
 
@@ -170,6 +177,10 @@ export class TermsCard {
       acceptedAt: new Date().toISOString(),
     }));
     this.root.innerHTML = '';
+    // Se suelta la trampa de foco y se desbloquea la app de detrás:
+    // al terminar los términos, la app vuelve a ser usable.
+    this.soltarFoco?.();
+    bloquearFondo(false);
     this.resolveDone();
   }
 

@@ -106,6 +106,97 @@ describe('Términos: cada pestaña tiene su panel (T-089)', () => {
   });
 });
 
+import { Key } from 'webdriverio';
+import {
+  abrirAppNueva,
+  aceptarTerminos,
+  esperarArranque,
+  ventanaMovil,
+  ventanaEscritorio,
+} from '../helpers.mjs';
+
+// ────────────────────────────────────────────────────────────────────
+// Foco atrapado en el gate de términos (T-104).
+//
+// La pantalla de términos se declara como diálogo modal
+// (role="dialog" aria-modal="true"), así que el foco NO puede salir de
+// ella: ni con Tab ni con Shift+Tab. Y la app que queda detrás se
+// declara inerte, para que tampoco se pueda usar con el ratón.
+//
+// Este bloque va ANTES del del consentimiento a propósito: la pantalla
+// de términos solo está en pie hasta que se aceptan, y este bloque los
+// acepta al final.
+
+/** ¿Está el foco dentro del gate de términos? */
+const focoDentroDelGateDeTerminos = () => browser.execute(() => {
+  const gate = document.querySelector('.terms-gate');
+  return !!gate && gate.contains(document.activeElement);
+});
+
+/** Qué elemento tiene el foco (para comprobar que se va moviendo). */
+const elementoConFocoEnTerminos = () => browser.execute(() => {
+  const el = document.activeElement;
+  if (!el) return '';
+  return el.getAttribute('data-action')
+      || el.id
+      || el.tagName;
+});
+
+describe('Gate de términos: el foco no sale de la pantalla (T-104)', () => {
+
+  it('Tab y Shift+Tab no sacan el foco del gate de términos, y al aceptar la app deja de estar inerte', async () => {
+    // La pantalla de términos es lo primero que ve la persona en una
+    // instalación nueva: aquí sigue en pie.
+    expect(await esperarArranque()).toBe('terminos');
+
+    // Se quita la pantalla de arranque (body.booting), que mientras
+    // están los términos deja la app de detrás oculta. Sin esto NO
+    // habría nada enfocable fuera de la pantalla (todo lo demás está
+    // oculto o inerte), así que el Tab no podría salirse ni sin la
+    // trampa de foco y la comprobación de abajo no probaría nada. Con
+    // la app de detrás a la vista, el Tab sí se saldría si la pantalla
+    // no atrapase el foco.
+    await browser.execute(() => {
+      document.body.classList.remove('booting');
+    });
+
+    // Con la pantalla delante, la app que queda detrás no se puede
+    // usar: ni con el ratón, ni con el teclado, ni con el lector de
+    // pantalla.
+    const fondoBloqueado = await browser.execute(() =>
+      document.querySelector('.layout')?.inert === true,
+    );
+    expect(fondoBloqueado).toBe(true);
+
+    // Quince Tabs: el foco sigue dentro de la pantalla...
+    const vistos = new Set();
+    for (let i = 0; i < 15; i++) {
+      await browser.keys([Key.Tab]);
+      expect(await focoDentroDelGateDeTerminos()).toBe(true);
+      vistos.add(await elementoConFocoEnTerminos());
+    }
+    // ...y de verdad se va moviendo entre sus controles (si no, la
+    // comprobación de arriba no probaría nada).
+    expect(vistos.size).toBeGreaterThan(1);
+
+    // Quince Shift+Tabs: tampoco sale.
+    for (let i = 0; i < 15; i++) {
+      await browser.keys([Key.Shift, Key.Tab]);
+      expect(await focoDentroDelGateDeTerminos()).toBe(true);
+      vistos.add(await elementoConFocoEnTerminos());
+    }
+    expect(vistos.size).toBeGreaterThan(1);
+
+    // Al aceptar los términos, la pantalla desaparece y la app vuelve
+    // a estar usable (deja de estar inert).
+    await aceptarTerminos();
+    const fondoLibre = await browser.execute(() =>
+      document.querySelector('.layout')?.inert === true,
+    );
+    expect(fondoLibre).toBe(false);
+  });
+});
+
 // ────────────────────────────────────────────────────────────────────
 // Foco atrapado en el gate de consentimiento (T-087).
 //
@@ -119,14 +210,6 @@ describe('Términos: cada pestaña tiene su panel (T-089)', () => {
 // pantalla no sale sola (la spec 11 lo comprueba): aquí se monta a
 // mano, con la misma clase que usa la app (ui/consent/consent-card.js),
 // y se recorre con el teclado real.
-
-import { Key } from 'webdriverio';
-import {
-  aceptarTerminos,
-  esperarArranque,
-  ventanaMovil,
-  ventanaEscritorio,
-} from '../helpers.mjs';
 
 /** ¿Está el foco dentro del gate de consentimiento? */
 const focoDentroDelGate = () => browser.execute(() => {
@@ -147,9 +230,11 @@ const elementoConFoco = () => browser.execute(() => {
 describe('Gate de consentimiento: el foco no sale de la pantalla (T-087)', () => {
 
   before(async () => {
-    // La app tiene que estar en marcha: si siguen delante los
-    // términos, el consentimiento se montaría detrás de ellos.
-    await aceptarTerminos();
+    // La app tiene que estar en marcha: si siguen delante los términos,
+    // el consentimiento se montaría detrás de ellos. Si otra prueba de
+    // este fichero ya aceptó los términos (la del gate de términos),
+    // solo hay que esperar a que la app esté pintada.
+    await abrirAppNueva();
   });
 
   afterEach(async () => {
