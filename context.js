@@ -12,6 +12,10 @@ export class Context {
   // marcas ya interpretadas (se releen si el almacenamiento cambia).
   static #marcasRaw = null;
   static #marcas = null;
+  // El orden de las tareas de la lista (T-097). Los ids de las tareas
+  // borradas no salen de aquí: se quedan como huecos, para que la foto
+  // de otra tarea siga sabiendo el orden en que estaban todas.
+  static #ref = [];
 
   static get KeyTasks()     { return `${Context.name}_TASKS`; }
   static get KeyStartDate() { return `${Context.name}_START_DATE`; }
@@ -258,15 +262,24 @@ export class Context {
    *  deshacer su borrado.
    *
    *  La foto guarda también la posición que tenía, para devolverla al
-   *  mismo sitio. Devuelve null si la tarea no existe. */
+   *  mismo sitio, y el orden de todas las tareas de la lista (el mismo
+   *  que lleva el contexto, con los ids de las borradas como huecos)
+   *  y el sitio que la tarea ocupaba en ese orden: con esto cada
+   *  tarea vuelve a su sitio aunque se deshagan varios borrados en
+   *  cualquier orden (T-097).
+   *
+   *  Devuelve null si la tarea no existe. */
   static FotoTarea(id) {
     const tarea = Context.#validarId(id);
     const i = Context.Tasks.findIndex(t => t.Id === tarea);
     if (i === -1) return null;
+    Context.#refSync();
     return {
       json: ToJson([Context.Tasks[i]]),
       marcas: { [tarea]: Context.GetMarks(tarea) },
       posicion: i,
+      ref: Context.#ref,
+      indice: Context.#ref.indexOf(tarea),
     };
   }
 
@@ -281,12 +294,90 @@ export class Context {
     const tareas = FromJson(foto.json, { origin: Context.StartDate });
     if (tareas.length === 0) return null;
     if (Context.Tasks.some(t => t.Id === tareas[0].Id)) return null;
-    const pos = Math.max(0, Math.min(foto.posicion ?? 0, Context.Tasks.length));
+    // El orden se pone al día antes de buscar sitio: así la foto ve
+    // también las tareas que se hayan creado después de tomarla.
+    Context.#refSync();
+    const pos = Context.#posicionRestauracion(foto, tareas[0].Id);
     Context.Tasks.splice(pos, 0, tareas[0]);
     for (const [id, marcas] of Object.entries(foto.marcas ?? {})) {
       Context.RestoreMarks(id, marcas);
     }
     return tareas[0];
+  }
+
+  /** Dónde se mete en la lista una tarea que se está restaurando.
+   *
+   *  La foto guarda el orden de todas las tareas de la lista y el
+   *  sitio que ocupaba la tarea en ese orden. Al restaurar, se busca
+   *  hacia delante la primera de esas tareas que siga en la lista y se
+   *  mete justo delante de ella; si no hay ninguna, se busca hacia
+   *  atrás la última y se mete detrás (T-097).
+   *
+   *  Las fotos antiguas, que no guardan ese orden, se colocan en la
+   *  posición que guardaban. */
+  static #posicionRestauracion(foto, id) {
+    const ref = Array.isArray(foto.ref) ? foto.ref : null;
+    if (ref) {
+      // El orden es el mismo que lleva el contexto (lo comparten), así
+      // que se busca desde el sitio que ocupa ahora la tarea en él.
+      const sitio = ref.indexOf(id);
+      const indice = sitio >= 0 ? sitio : (foto.indice ?? -1);
+      if (indice >= 0) {
+        const donde = (otro) => Context.Tasks.findIndex(t => t.Id === otro);
+        for (let k = indice + 1; k < ref.length; k++) {
+          const pos = donde(ref[k]);
+          if (pos !== -1) return pos;
+        }
+        for (let k = indice - 1; k >= 0; k--) {
+          const pos = donde(ref[k]);
+          if (pos !== -1) return pos + 1;
+        }
+      }
+    }
+    return Math.max(0, Math.min(foto.posicion ?? 0, Context.Tasks.length));
+  }
+
+  /** Pone al día el orden de las tareas (#ref) con la lista que hay
+   *  ahora.
+   *
+   *  Los ids de las tareas que se han borrado se quedan donde
+   *  estaban, como huecos: no se quitan. Así, la foto de una tarea
+   *  sigue sabiendo el orden en que estaban todas, y al deshacer
+   *  varios borrados cada tarea vuelve a su sitio, se deshagan en el
+   *  orden que sea (T-097).
+   *
+   *  Los ids que se han añadido se colocan donde la lista los tiene.
+   *
+   *  El array se cambia en su sitio (no se sustituye): las fotos
+   *  guardan esta misma lista y tienen que ver los ids que se
+   *  añadan después de tomarlas. */
+  static #refSync() {
+    const live  = Context.Tasks.map(t => t.Id);
+    const vivo  = new Set(live);
+    const out   = [];
+    const visto = new Set();
+    const meter = (id) => {
+      if (visto.has(id)) return;
+      visto.add(id);
+      out.push(id);
+    };
+
+    let i = 0;
+    for (const id of Context.#ref) {
+      // Un id que ya no está en la lista se queda donde estaba: es un
+      // hueco, y las fotos lo necesitan para saber el orden.
+      if (!vivo.has(id)) { meter(id); continue; }
+      // Este id sigue en la lista: en la referencia tiene que estar en
+      // el mismo orden que en la lista.
+      while (i < live.length && live[i] !== id) { meter(live[i]); i++; }
+      meter(id);
+      i++;
+    }
+    while (i < live.length) { meter(live[i]); i++; }
+
+    const ref = Context.#ref;
+    ref.length = 0;
+    for (const id of out) ref.push(id);
   }
 
   /** Una foto de TODAS las tareas y de sus marcas de «hecho», para

@@ -207,3 +207,154 @@ test('deshacer «Borrar todo» conserva las tareas creadas después del borrado'
     'la tarea creada después del borrado sigue en la lista');
   assert.equal(Context.Tasks[2].Id, nueva.Id, 'y conserva su id');
 });
+
+// ── 4. Deshacer varios borrados en cualquier orden (T-097) ───────────────
+//
+// La posición que guarda la foto es la que tenía la tarea cuando se
+// borró: si después se borra otra tarea más, esa posición ya no vale
+// (la lista se ha acortado). Por eso la foto guarda además el orden
+// de todas las tareas que han estado en la lista (los ids de las
+// borradas se quedan como huecos): con ese orden cada tarea vuelve a
+// su sitio, se deshagan los borrados en el orden que sea.
+
+test('deshacer dos borrados devuelve las tareas a su sitio', () => {
+  const a = tarea('A');
+  const b = tarea('B');
+  const c = tarea('C');
+  Context.Tasks = [a, b, c];
+
+  // Se borran A y B, una detrás de otra.
+  const fotoA = Context.FotoTarea(a.Id);
+  Context.Tasks.splice(0, 1);
+  const fotoB = Context.FotoTarea(b.Id);
+  Context.Tasks.splice(0, 1);
+  assert.deepEqual(Context.Tasks.map(t => t.Name), ['C'], 'solo queda C');
+
+  // Y se deshace: primero A y luego B.
+  Context.RestaurarTarea(fotoA);
+  Context.RestaurarTarea(fotoB);
+
+  assert.deepEqual(Context.Tasks.map(t => t.Name), ['A', 'B', 'C'],
+    'las dos tareas vuelven a su sitio, aunque la foto guarde una posición antigua');
+});
+
+test('deshacer un borrado devuelve la tarea a su sitio aunque se borren las de al lado', () => {
+  const a = tarea('A');
+  const b = tarea('B');
+  const c = tarea('C');
+  Context.Tasks = [a, b, c];
+
+  // Se borra la del medio y, después, la de delante.
+  const fotoB = Context.FotoTarea(b.Id);
+  Context.Tasks.splice(1, 1);
+  const fotoA = Context.FotoTarea(a.Id);
+  Context.Tasks.splice(0, 1);
+  assert.deepEqual(Context.Tasks.map(t => t.Name), ['C'], 'solo queda C');
+
+  // Y se deshace.
+  Context.RestaurarTarea(fotoB);
+  Context.RestaurarTarea(fotoA);
+
+  assert.deepEqual(Context.Tasks.map(t => t.Name), ['A', 'B', 'C'],
+    'las dos tareas vuelven a su sitio');
+});
+
+test('deshacer un borrado devuelve la tarea a su sitio aunque se cree otra tarea después', () => {
+  const a = tarea('A');
+  const b = tarea('B');
+  const c = tarea('C');
+  Context.Tasks = [a, b, c];
+
+  // Se borra la del medio: la foto guarda la posición que tenía.
+  const fotoB = Context.FotoTarea(b.Id);
+  Context.Tasks.splice(1, 1);
+  // Y se borran las otras dos, para que no quede ninguna de las que
+  // estaban en la lista cuando se hizo la foto.
+  Context.Tasks.splice(0, 1);
+  Context.Tasks.splice(0, 1);
+  assert.deepEqual(Context.Tasks.map(t => t.Name), [], 'no queda ninguna');
+
+  // Antes de deshacer, el usuario crea otra tarea.
+  Context.Tasks.push(tarea('Nueva'));
+
+  // Y se deshace: B vuelve delante de la nueva, que se creó después.
+  Context.RestaurarTarea(fotoB);
+
+  assert.deepEqual(Context.Tasks.map(t => t.Name), ['B', 'Nueva'],
+    'la tarea vuelve a su sitio, delante de la que se creó después');
+});
+
+test('deshacer tres borrados devuelve las tareas a su sitio', () => {
+  const a = tarea('A');
+  const b = tarea('B');
+  const c = tarea('C');
+  Context.Tasks = [a, b, c];
+
+  // Se borran las tres, una detrás de otra.
+  const fotoA = Context.FotoTarea(a.Id);
+  Context.Tasks.splice(0, 1);
+  const fotoB = Context.FotoTarea(b.Id);
+  Context.Tasks.splice(0, 1);
+  const fotoC = Context.FotoTarea(c.Id);
+  Context.Tasks.splice(0, 1);
+  assert.deepEqual(Context.Tasks.map(t => t.Name), [], 'no queda ninguna');
+
+  // Y se deshace, en el mismo orden en que se borraron.
+  Context.RestaurarTarea(fotoA);
+  Context.RestaurarTarea(fotoB);
+  Context.RestaurarTarea(fotoC);
+
+  assert.deepEqual(Context.Tasks.map(t => t.Name), ['A', 'B', 'C'],
+    'las tres tareas vuelven a su sitio');
+});
+
+test('deshacer tres borrados devuelve las tareas a su sitio si no se deshacen en el mismo orden', () => {
+  const a = tarea('A');
+  const b = tarea('B');
+  const c = tarea('C');
+  Context.Tasks = [a, b, c];
+
+  // Se borran las tres, una detrás de otra.
+  const fotoA = Context.FotoTarea(a.Id);
+  Context.Tasks.splice(0, 1);
+  const fotoB = Context.FotoTarea(b.Id);
+  Context.Tasks.splice(0, 1);
+  const fotoC = Context.FotoTarea(c.Id);
+  Context.Tasks.splice(0, 1);
+
+  // Y se deshace en otro orden: primero A, luego C y después B.
+  Context.RestaurarTarea(fotoA);
+  Context.RestaurarTarea(fotoC);
+  Context.RestaurarTarea(fotoB);
+
+  assert.deepEqual(Context.Tasks.map(t => t.Name), ['A', 'B', 'C'],
+    'las tres tareas vuelven a su sitio');
+});
+
+test('deshacer cuatro borrados devuelve las tareas a su sitio', () => {
+  const a = tarea('A');
+  const b = tarea('B');
+  const c = tarea('C');
+  const d = tarea('D');
+  Context.Tasks = [a, b, c, d];
+
+  // Se borran las cuatro, una detrás de otra.
+  const fotoA = Context.FotoTarea(a.Id);
+  Context.Tasks.splice(0, 1);
+  const fotoB = Context.FotoTarea(b.Id);
+  Context.Tasks.splice(0, 1);
+  const fotoC = Context.FotoTarea(c.Id);
+  Context.Tasks.splice(0, 1);
+  const fotoD = Context.FotoTarea(d.Id);
+  Context.Tasks.splice(0, 1);
+  assert.deepEqual(Context.Tasks.map(t => t.Name), [], 'no queda ninguna');
+
+  // Y se deshace, saltándose el orden en que se borraron.
+  Context.RestaurarTarea(fotoA);
+  Context.RestaurarTarea(fotoC);
+  Context.RestaurarTarea(fotoB);
+  Context.RestaurarTarea(fotoD);
+
+  assert.deepEqual(Context.Tasks.map(t => t.Name), ['A', 'B', 'C', 'D'],
+    'las cuatro tareas vuelven a su sitio');
+});
