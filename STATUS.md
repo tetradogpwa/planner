@@ -5,21 +5,21 @@
 > de cada tarea (dificultad y delicadeza) la hace MiniMax con
 > `tools/minimax/evaluar.sh`. No lo edites a mano: se sobrescribe.
 
-Actualizado: 2026-11-29 14:24 UTC
+Actualizado: 2026-11-29 14:59 UTC
 
 ## Ahora
 
-**T-104 · La pantalla de términos atrapa el foco y bloquea la app de detrás**
+**T-106 · PRIVACY.md y DATA_SAFETY.md nombran todos los datos que la app guarda en el dispositivo**
 
 - Estado: Siguiente en la cola · intentos en total: 0 · correcciones recibidas: 0
-- Dificultad: 🟡 media · Delicadeza: 🟡 media
-- Reto: La pantalla de términos atrapa el teclado y bloquea la app de detrás. Es un añadido pequeño, pero si sale mal el foco se pierde y la app queda inservible con el teclado.
+- Dificultad: 🟢 fácil · Delicadeza: 🔴 alta
+- Reto: Solo reescribe dos documentos de privacidad y añade una prueba que los revisa. El trabajo es fácil, pero si el texto queda falso o incompleto, el usuario creería que la app guarda o envía datos que no es así.
 
 ## Resumen
 
-- Abiertas: 4 (0 sin evaluar)
-- Dificultad: 🟢 1 fácil · 🟡 3 media · 🔴 0 difícil
-- Delicadeza: 🟢 0 baja · 🟡 3 media · 🔴 1 alta
+- Abiertas: 3 (0 sin evaluar)
+- Dificultad: 🟢 1 fácil · 🟡 2 media · 🔴 0 difícil
+- Delicadeza: 🟢 0 baja · 🟡 2 media · 🔴 1 alta
 
 **Dificultad**: cuánto trabajo y riesgo de equivocarse tiene la tarea.
 **Delicadeza**: cuánto daño haría un error que se colara (datos del
@@ -29,18 +29,11 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 
 | Tarea | Estado | Dificultad | Delicadeza | Intentos | Título |
 |---|---|---|---|---|---|
-| T-104 | Pendiente | 🟡 media | 🟡 media | 0 | La pantalla de términos atrapa el foco y bloquea la app de detrás |
 | T-106 | Pendiente | 🟢 fácil | 🔴 alta | 0 | PRIVACY.md y DATA_SAFETY.md nombran todos los datos que la app guarda en el dispositivo |
 | T-107 | Pendiente | 🟡 media | 🟡 media | 0 | Las sugerencias de contraste del editor cambian el color que falla |
 | T-108 | Pendiente | 🟡 media | 🟡 media | 0 | Editar un color con un tema predefinido activo parte de ese tema y aplica el cambio |
 
 ## El reto de cada tarea
-
-### T-104 · La pantalla de términos atrapa el foco y bloquea la app de detrás
-
-🟡 media · delicadeza 🟡 media
-
-La pantalla de términos atrapa el teclado y bloquea la app de detrás. Es un añadido pequeño, pero si sale mal el foco se pierde y la app queda inservible con el teclado.
 
 ### T-106 · PRIVACY.md y DATA_SAFETY.md nombran todos los datos que la app guarda en el dispositivo
 
@@ -62,8 +55,8 @@ Al editar un color con un tema predefinido, el cambio se guardará y partirá de
 
 ## Últimas terminadas
 
+- T-104 · La pantalla de términos atrapa el foco y bloquea la app de detrás (2026-11-29, 1 intento)
 - T-103 · Una sola función para bloquear la app detrás de una pantalla (2026-11-29, 1 intento)
 - T-102 · MCP en Rust: arrancar y parar el servidor por turnos (2026-11-29, 1 intento)
 - T-101 · MCP en Rust: rechazar puertos por debajo de 1024 (2026-11-29, 3 intentos)
 - T-100 · MCP en Rust: call_frontend usa EntradaPendiente (2026-11-29, 1 intento)
-- T-099 · MCP en Rust: una entrada pendiente que se borra sola (EntradaPendiente) (2026-11-29, 1 intento)
