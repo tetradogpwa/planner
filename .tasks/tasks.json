@@ -8301,11 +8301,11 @@
     {
       "id": "T-102",
       "title": "MCP en Rust: arrancar y parar el servidor por turnos",
-      "status": "pendiente",
+      "status": "hecha",
       "relatedTo": null,
       "created": "2026-11-25T16:00:53Z",
-      "updated": "2026-11-25T16:01:14Z",
-      "attempts": 0,
+      "updated": "2026-11-29T14:08:13Z",
+      "attempts": 1,
       "requests": [
         {
           "at": "2026-11-25T16:00:53Z",
@@ -8327,7 +8327,7 @@
         "Empieza editando el código: no construyas herramientas de medición. Al terminar, `git status --porcelain` solo muestra: src-tauri/src/mcp.rs y src-tauri/src/lib.rs (y .tasks/). Sin sondas ni ficheros de diagnóstico."
       ],
       "feedback": [],
-      "baseTree": null,
+      "baseTree": "6043f39a4d3b5cbc5dc63d25b476aef133f1e387",
       "history": [
         {
           "at": "2026-11-25T16:00:53Z",
@@ -8337,6 +8337,26 @@
           "at": "2026-11-25T16:01:14Z",
           "event": "reto evaluado",
           "note": "difícil · delicadeza alta"
+        },
+        {
+          "at": "2026-11-29T13:42:35Z",
+          "event": "foto del árbol",
+          "note": "6043f39a4d"
+        },
+        {
+          "at": "2026-11-29T13:42:35Z",
+          "event": "estado → en_curso",
+          "note": "MiniMax (minimax/MiniMax-M3.1-Flash en OpenCode) empieza; registro en .tasks/logs/T-102-20261129-144235.log"
+        },
+        {
+          "at": "2026-11-29T13:58:40Z",
+          "event": "estado → en_revision",
+          "note": "MiniMax ha terminado"
+        },
+        {
+          "at": "2026-11-29T14:08:13Z",
+          "event": "estado → hecha",
+          "note": "Aprobada por la revisión automática; pruebas en verde y commit hecho."
         }
       ],
       "reto": {
@@ -8344,7 +8364,8 @@
         "delicadeza": "alta",
         "motivo": "Arrancar y parar el servidor de asistentes se turnan con un cerrojo para que dos pulsaciones a la vez no se pisen. Es un reto delicado: si parar se llama desde arrancar, la app se queda colgada para siempre.",
         "at": "2026-11-25T16:01:14Z"
-      }
+      },
+      "firstTree": "6043f39a4d3b5cbc5dc63d25b476aef133f1e387"
     },
     {
       "id": "T-103",
