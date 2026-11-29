@@ -8188,8 +8188,8 @@
       "status": "pendiente",
       "relatedTo": null,
       "created": "2026-11-25T16:00:53Z",
-      "updated": "2026-11-25T16:01:14Z",
-      "attempts": 0,
+      "updated": "2026-11-29T11:20:11Z",
+      "attempts": 1,
       "requests": [
         {
           "at": "2026-11-25T16:00:53Z",
@@ -8208,8 +8208,13 @@
         "Comprueba con `(cd src-tauri && cargo test)` mientras trabajas (es rápido); `bash tools/test.sh` al final.",
         "Empieza editando el código: no construyas herramientas de medición. Al terminar, `git status --porcelain` solo muestra: src-tauri/src/mcp.rs (y .tasks/). Sin sondas ni ficheros de diagnóstico."
       ],
-      "feedback": [],
-      "baseTree": null,
+      "feedback": [
+        {
+          "at": "2026-11-29T11:20:11Z",
+          "note": "La revisión automática aprobó el trabajo, pero las pruebas no pasan (log en logs/). Corrige lo que fallen."
+        }
+      ],
+      "baseTree": "f78c743e10969722eea6f5eda9469ef64a2e524d",
       "history": [
         {
           "at": "2026-11-25T16:00:53Z",
@@ -8219,6 +8224,26 @@
           "at": "2026-11-25T16:01:14Z",
           "event": "reto evaluado",
           "note": "fácil · delicadeza baja"
+        },
+        {
+          "at": "2026-11-29T11:06:46Z",
+          "event": "foto del árbol",
+          "note": "f78c743e10"
+        },
+        {
+          "at": "2026-11-29T11:06:46Z",
+          "event": "estado → en_curso",
+          "note": "MiniMax (minimax/MiniMax-M3.1-Flash en OpenCode) empieza; registro en .tasks/logs/T-101-20261129-120646.log"
+        },
+        {
+          "at": "2026-11-29T11:08:10Z",
+          "event": "estado → en_revision",
+          "note": "MiniMax ha terminado"
+        },
+        {
+          "at": "2026-11-29T11:20:11Z",
+          "event": "devuelta a MiniMax",
+          "note": "La revisión automática aprobó el trabajo, pero las pruebas no pasan (log en logs/). Corrige lo que fallen."
         }
       ],
       "reto": {
@@ -8226,7 +8251,8 @@
         "delicadeza": "baja",
         "motivo": "Se añade una comprobación que rechaza los puertos reservados del sistema y el cero, con el mensaje en español. El código está dado y las seis pruebas son directas.",
         "at": "2026-11-25T16:01:14Z"
-      }
+      },
+      "firstTree": "f78c743e10969722eea6f5eda9469ef64a2e524d"
     },
     {
       "id": "T-102",
