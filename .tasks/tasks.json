@@ -8713,11 +8713,11 @@
     {
       "id": "T-108",
       "title": "Editar un color con un tema predefinido activo parte de ese tema y aplica el cambio",
-      "status": "pendiente",
+      "status": "hecha",
       "relatedTo": "T-075",
       "created": "2026-11-28T14:36:07Z",
-      "updated": "2026-11-28T14:51:48Z",
-      "attempts": 0,
+      "updated": "2026-11-29T16:14:59Z",
+      "attempts": 1,
       "requests": [
         {
           "at": "2026-11-28T14:36:07Z",
@@ -8740,7 +8740,7 @@
         "Al terminar, `git status --porcelain` solo muestra: ui/settings/settings-card.js y tests/e2e/specs/10-ajustes.spec.mjs (y .tasks/). Sin sondas ni ficheros de diagnóstico."
       ],
       "feedback": [],
-      "baseTree": null,
+      "baseTree": "6b3e4ef1a78ebc44fd60732afe4c767f6ef36e89",
       "history": [
         {
           "at": "2026-11-28T14:36:07Z",
@@ -8755,6 +8755,26 @@
           "at": "2026-11-28T14:51:48Z",
           "event": "reto evaluado",
           "note": "media · delicadeza media"
+        },
+        {
+          "at": "2026-11-29T15:35:19Z",
+          "event": "foto del árbol",
+          "note": "6b3e4ef1a7"
+        },
+        {
+          "at": "2026-11-29T15:35:19Z",
+          "event": "estado → en_curso",
+          "note": "MiniMax (minimax/MiniMax-M3.1-Flash en OpenCode) empieza; registro en .tasks/logs/T-108-20261129-163518.log"
+        },
+        {
+          "at": "2026-11-29T16:06:50Z",
+          "event": "estado → en_revision",
+          "note": "MiniMax ha terminado"
+        },
+        {
+          "at": "2026-11-29T16:14:59Z",
+          "event": "estado → hecha",
+          "note": "Aprobada por la revisión automática; pruebas en verde y commit hecho."
         }
       ],
       "reto": {
@@ -8762,7 +8782,8 @@
         "delicadeza": "media",
         "motivo": "Al editar un color con un tema predefinido, el cambio se guardará y partirá de ese tema. Toca cómo se guardan las preferencias y sus pruebas manejan la app real, que son más lentas.",
         "at": "2026-11-28T14:51:48Z"
-      }
+      },
+      "firstTree": "6b3e4ef1a78ebc44fd60732afe4c767f6ef36e89"
     }
   ]
 }
