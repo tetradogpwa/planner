@@ -1,6 +1,6 @@
 # Política de Privacidad
 
-**Última actualización:** 20 de octubre de 2026
+**Última actualización:** 29 de noviembre de 2026
 
 **Planificador Semanal** (en adelante, "la Aplicación") es una
 aplicación desarrollada por **Gabriel Cat Developer** (en adelante,
@@ -19,11 +19,25 @@ compras dentro de la app y 100 % local**.
 Por defecto, la Aplicación **no envía datos personales del usuario a
 ningún servidor**: ni propio ni de terceros. Concretamente:
 
-- Las tareas, hábitos, fechas y configuraciones se guardan
-  **únicamente en el dispositivo del usuario** mediante el
-  almacenamiento local del sistema (LocalStorage en navegadores web;
-  en las aplicaciones Tauri nativas se utiliza el sistema de archivos
-  del usuario gestionado por Tauri).
+- Los datos del planificador se guardan **únicamente en el
+  dispositivo del usuario** mediante el almacenamiento local del
+  sistema (LocalStorage en navegadores web; en las aplicaciones Tauri
+  nativas se utiliza el sistema de archivos del usuario gestionado por
+  Tauri). Concretamente, la Aplicación guarda en el dispositivo:
+- **Las tareas** del planificador: su nombre, los días y la hora a la
+  que aparecen y sus repeticiones.
+- **La fecha de inicio** del planificador, de la que dependen las
+  semanas que se pintan.
+- **Las marcas de «hecho»** de cada día: qué apariciones de tarea has
+  completado y en qué fecha.
+- **Las preferencias de apariencia**: el tema elegido (claro, oscuro,
+  alto contraste o uno creado por ti) y los tamaños de letra de cada
+  parte de la interfaz.
+- **Los temas de color guardados** por ti.
+- Si el **menú lateral** está plegado o desplegado.
+- El **estado del servidor MCP local**: si está activado y el puerto en
+  el que escucha. El token de acceso no se guarda ahí, sino en un
+  fichero del disco (ver la sección 9).
 - La Aplicación **no envía** tareas, nombres, descripciones, fechas
   ni configuraciones a ningún servidor.
 - La Aplicación **no crea perfiles de usuario**, **no asigna
@@ -60,6 +74,10 @@ sincronizar datos ni rastrear al usuario.
   almacenamiento local.
 - El usuario puede **exportar** una copia de seguridad en JSON desde
   la sección "Ajustes › Datos → Exportar JSON".
+- El JSON exportado contiene las **tareas** del planificador, las
+  **marcas de «hecho»** de cada día, la **fecha de inicio** del
+  planificador, las **preferencias de apariencia** (tema y tamaños de
+  letra) y los **temas de color guardados** por el usuario.
 - El usuario puede **importar** un JSON previamente exportado desde
   la misma sección.
 - Los JSON exportados **no salen del dispositivo** a menos que el
@@ -204,6 +222,11 @@ que un asistente de IA pueda leer y modificar el plan desde
 - Si se activa, exige un **token Bearer** aleatorio de 64 caracteres
   generado por la propia Aplicación. La Aplicación no envía ese token
   a ningún servidor externo.
+- El token se guarda en un fichero llamado **`mcp-token`** dentro del
+  directorio de datos de la Aplicación y es legible **solo por el
+  usuario** de la aplicación (permisos 0600). No se guarda en el
+  almacenamiento del navegador: en el navegador solo queda si el
+  servidor está activado y en qué puerto.
 - No abre ningún puerto en Android (la función no está disponible
   en esa plataforma).
 

@@ -1,5 +1,7 @@
 # Google Play — Sección "Data Safety" (plantilla)
 
+**Última actualización:** 29 de noviembre de 2026
+
 > Esta plantilla refleja exactamente las respuestas que el Desarrollador
 > debería marcar en el formulario **Data Safety** del Google Play
 > Console al subir el APK. Las respuestas deben coincidir con el
@@ -25,10 +27,10 @@ anuncios, sin compras y 100 % local.
 | Mensajes | ❌ no | ❌ no | Sin chat |
 | Fotos y vídeos | ❌ no | ❌ no | No se accede a cámara |
 | Archivos de audio | ❌ no | ❌ no | Sin micrófono |
-| Archivos y documentos | ❌ no | ❌ no | Solo JSON en disco local |
+| Archivos y documentos | ❌ no | ❌ no | Solo JSON en disco local (la copia de seguridad) |
 | Calendario | ❌ no | ❌ no | Solo calendario interno |
 | Contactos | ❌ no | ❌ no | No se accede |
-| Actividad en la app | ❌ no | ❌ no | Sin analítica |
+| Actividad en la app | ❌ no | ❌ no | Sin analítica. Las marcas de «hecho» se quedan en el dispositivo |
 | Información del dispositivo | ❌ no | ❌ no | Sin identificador de dispositivo |
 | Identificadores de cuenta | ❌ no | ❌ no | No hay login |
 | Ubicación | ❌ no | ❌ no | No se geolocaliza |
@@ -38,6 +40,20 @@ anuncios, sin compras y 100 % local.
 **Sí.** Por defecto, **toda la información de la app vive en el
 dispositivo del usuario**. El Desarrollador no recibe ninguna de las
 categorías anteriores.
+
+Lo que la app guarda en el dispositivo, y solo en el dispositivo: las
+**tareas** del planificador, la **fecha de inicio**, las **marcas de
+«hecho»** de cada día, las **preferencias de apariencia** (tema y
+tamaños de letra), los **temas de color guardados**, si el **menú
+lateral** está plegado y el **estado del servidor MCP local**
+(activado y puerto). El **token de acceso** del servidor MCP se guarda
+en un fichero `mcp-token` dentro del directorio de datos de la app,
+legible solo por el usuario. Ninguno de estos datos se recoge ni se
+envía fuera del dispositivo.
+
+La **copia de seguridad** que el usuario puede exportar es un JSON con
+las tareas, las marcas de «hecho», la fecha de inicio, las
+preferencias de apariencia y los temas de color guardados.
 
 ## C. ¿Qué ocurre cuando la versión muestra anuncios?
 
