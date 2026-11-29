@@ -8370,11 +8370,11 @@
     {
       "id": "T-103",
       "title": "Una sola función para bloquear la app detrás de una pantalla",
-      "status": "pendiente",
+      "status": "hecha",
       "relatedTo": null,
       "created": "2026-11-25T16:00:53Z",
-      "updated": "2026-11-25T16:01:14Z",
-      "attempts": 0,
+      "updated": "2026-11-29T14:24:19Z",
+      "attempts": 1,
       "requests": [
         {
           "at": "2026-11-25T16:00:53Z",
@@ -8393,7 +8393,7 @@
         "Empieza editando el código: no construyas herramientas de medición. Al terminar, `git status --porcelain` solo muestra: ui/a11y.js, ui/consent/consent-card.js y tests/unit/a11y.test.mjs (y .tasks/). Sin sondas ni ficheros de diagnóstico."
       ],
       "feedback": [],
-      "baseTree": null,
+      "baseTree": "83e6db34a9fc02a0f78d7307aea4bfc21e751582",
       "history": [
         {
           "at": "2026-11-25T16:00:53Z",
@@ -8403,6 +8403,26 @@
           "at": "2026-11-25T16:01:14Z",
           "event": "reto evaluado",
           "note": "fácil · delicadeza media"
+        },
+        {
+          "at": "2026-11-29T14:08:18Z",
+          "event": "foto del árbol",
+          "note": "83e6db34a9"
+        },
+        {
+          "at": "2026-11-29T14:08:18Z",
+          "event": "estado → en_curso",
+          "note": "MiniMax (minimax/MiniMax-M3.1-Flash en OpenCode) empieza; registro en .tasks/logs/T-103-20261129-150817.log"
+        },
+        {
+          "at": "2026-11-29T14:15:56Z",
+          "event": "estado → en_revision",
+          "note": "MiniMax ha terminado"
+        },
+        {
+          "at": "2026-11-29T14:24:19Z",
+          "event": "estado → hecha",
+          "note": "Aprobada por la revisión automática; pruebas en verde y commit hecho."
         }
       ],
       "reto": {
@@ -8410,7 +8430,8 @@
         "delicadeza": "media",
         "motivo": "La lógica que deja la app de detrás sin poder recibir el ratón ni el teclado se traslada a un archivo común y la usa la pantalla de consentimiento. Es mover código casi literal; si se olvida alguna parte, el fondo queda interactivo pero no se rompe nada.",
         "at": "2026-11-25T16:01:14Z"
-      }
+      },
+      "firstTree": "83e6db34a9fc02a0f78d7307aea4bfc21e751582"
     },
     {
       "id": "T-104",
