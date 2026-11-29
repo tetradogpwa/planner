@@ -5,13 +5,13 @@
 > de cada tarea (dificultad y delicadeza) la hace MiniMax con
 > `tools/minimax/evaluar.sh`. No lo edites a mano: se sobrescribe.
 
-Actualizado: 2026-11-29 11:20 UTC
+Actualizado: 2026-11-29 12:36 UTC
 
 ## Ahora
 
 **T-101 · MCP en Rust: rechazar puertos por debajo de 1024**
 
-- Estado: Siguiente en la cola · intentos en total: 1 · correcciones recibidas: 1
+- Estado: Siguiente en la cola · intentos en total: 2 · correcciones recibidas: 2
 - Dificultad: 🟢 fácil · Delicadeza: 🟢 baja
 - Reto: Se añade una comprobación que rechaza los puertos reservados del sistema y el cero, con el mensaje en español. El código está dado y las seis pruebas son directas.
 
@@ -29,7 +29,7 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 
 | Tarea | Estado | Dificultad | Delicadeza | Intentos | Título |
 |---|---|---|---|---|---|
-| T-101 | Pendiente | 🟢 fácil | 🟢 baja | 1 | MCP en Rust: rechazar puertos por debajo de 1024 |
+| T-101 | Pendiente | 🟢 fácil | 🟢 baja | 2 | MCP en Rust: rechazar puertos por debajo de 1024 |
 | T-102 | Pendiente | 🔴 difícil | 🔴 alta | 0 | MCP en Rust: arrancar y parar el servidor por turnos |
 | T-103 | Pendiente | 🟢 fácil | 🟡 media | 0 | Una sola función para bloquear la app detrás de una pantalla |
 | T-104 | Pendiente | 🟡 media | 🟡 media | 0 | La pantalla de términos atrapa el foco y bloquea la app de detrás |

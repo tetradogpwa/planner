@@ -8188,8 +8188,8 @@
       "status": "pendiente",
       "relatedTo": null,
       "created": "2026-11-25T16:00:53Z",
-      "updated": "2026-11-29T11:20:11Z",
-      "attempts": 1,
+      "updated": "2026-11-29T12:36:55Z",
+      "attempts": 2,
       "requests": [
         {
           "at": "2026-11-25T16:00:53Z",
@@ -8212,9 +8212,13 @@
         {
           "at": "2026-11-29T11:20:11Z",
           "note": "La revisión automática aprobó el trabajo, pero las pruebas no pasan (log en logs/). Corrige lo que fallen."
+        },
+        {
+          "at": "2026-11-29T12:36:55Z",
+          "note": "La revisión automática aprobó el trabajo, pero las pruebas no pasan (log en logs/). Corrige lo que fallen."
         }
       ],
-      "baseTree": "f78c743e10969722eea6f5eda9469ef64a2e524d",
+      "baseTree": "5e605e2e294bb983792ff29510f559111bc9459e",
       "history": [
         {
           "at": "2026-11-25T16:00:53Z",
@@ -8242,6 +8246,26 @@
         },
         {
           "at": "2026-11-29T11:20:11Z",
+          "event": "devuelta a MiniMax",
+          "note": "La revisión automática aprobó el trabajo, pero las pruebas no pasan (log en logs/). Corrige lo que fallen."
+        },
+        {
+          "at": "2026-11-29T11:20:15Z",
+          "event": "foto del árbol",
+          "note": "5e605e2e29"
+        },
+        {
+          "at": "2026-11-29T11:20:15Z",
+          "event": "estado → en_curso",
+          "note": "MiniMax (minimax/MiniMax-M3.1-Flash en OpenCode) empieza; registro en .tasks/logs/T-101-20261129-122015.log"
+        },
+        {
+          "at": "2026-11-29T11:32:21Z",
+          "event": "estado → en_revision",
+          "note": "MiniMax ha terminado"
+        },
+        {
+          "at": "2026-11-29T12:36:55Z",
           "event": "devuelta a MiniMax",
           "note": "La revisión automática aprobó el trabajo, pero las pruebas no pasan (log en logs/). Corrige lo que fallen."
         }
