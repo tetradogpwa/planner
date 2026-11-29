@@ -427,14 +427,11 @@ impl ServerHandler for PlannerServer {
 /// Una respuesta pendiente en `pending` que se borra sola al salir de
 /// ámbito: tanto si llega la respuesta como si vence el plazo, se
 /// cancela la llamada o falla el envío.
-// se usa en call_frontend (siguiente tarea)
-#[allow(dead_code)]
 struct EntradaPendiente {
     mapa: ReplyMap,
     id: String,
 }
 
-#[allow(dead_code)]
 impl EntradaPendiente {
     fn nueva(mapa: ReplyMap, id: String, tx: oneshot::Sender<McpReply>) -> Self {
         bloquear(&mapa).insert(id.clone(), tx);
@@ -465,13 +462,14 @@ impl PlannerServer {
 
         // Canal oneshot: el frontend lo resolverá con `mcp_reply`.
         let (tx, rx) = oneshot::channel::<McpReply>();
-        bloquear(&self.pending).insert(id.clone(), tx);
+        // La entrada se borra sola del mapa al salir de ámbito, tanto
+        // si la llamada va bien como si falla el envío o vence el plazo.
+        let _entrada = EntradaPendiente::nueva(self.pending.clone(), id.clone(), tx);
 
         // Emitimos el evento al webview. Si no hay ventana principal
         // (p.ej. el usuario la cerró), devolvemos un error claro.
         let payload = serde_json::json!({ "id": id, "tool": tool, "args": args });
         if let Err(err) = self.app.emit("mcp:call", payload) {
-            bloquear(&self.pending).remove(&id);
             return Err(McpError::internal_error(
                 format!("No se pudo enviar la llamada al frontend: {err}"),
                 None,
@@ -489,7 +487,6 @@ impl PlannerServer {
                 ));
             }
             Err(_elapsed) => {
-                bloquear(&self.pending).remove(&id);
                 return Err(McpError::internal_error(
                     "El frontend no respondió en 10 s. ¿Ha aceptado términos y consentimiento?",
                     None,
@@ -1023,5 +1020,29 @@ mod tests {
 
         drop(entrada);
         assert!(bloquear(&mapa).is_empty());
+    }
+
+    /// El camino del plazo vencido (el frontend no contesta) no deja
+    /// entradas colgando en el mapa: al salir de la llamada, la entrada
+    /// pendiente se borra sola.
+    ///
+    /// Reproduce lo que hace `call_frontend` sin `AppHandle`: crea la
+    /// entrada, espera el plazo y, al salir del bloque, comprueba que
+    /// el mapa queda vacío.
+    #[tokio::test]
+    async fn el_plazo_vencido_deja_el_mapa_sin_entradas() {
+        let mapa: ReplyMap = Arc::new(Mutex::new(std::collections::HashMap::new()));
+        let (tx, rx) = oneshot::channel::<McpReply>();
+
+        {
+            let _entrada = EntradaPendiente::nueva(mapa.clone(), "x".into(), tx);
+            // El frontend no responde: el plazo se agota.
+            let _ = tokio::time::timeout(std::time::Duration::from_millis(10), rx).await;
+        }
+
+        assert!(
+            bloquear(&mapa).is_empty(),
+            "tras vencer el plazo el mapa no debería quedar con entradas"
+        );
     }
 }
