@@ -8644,11 +8644,11 @@
     {
       "id": "T-107",
       "title": "Las sugerencias de contraste del editor cambian el color que falla",
-      "status": "pendiente",
+      "status": "hecha",
       "relatedTo": "T-075",
       "created": "2026-11-28T14:36:07Z",
-      "updated": "2026-11-28T14:51:48Z",
-      "attempts": 0,
+      "updated": "2026-11-29T15:35:14Z",
+      "attempts": 1,
       "requests": [
         {
           "at": "2026-11-28T14:36:07Z",
@@ -8670,7 +8670,7 @@
         "Al terminar, `git status --porcelain` solo muestra: ui/settings/contrastPanel.js y tests/unit/contraste-sugerencias.test.mjs (y .tasks/). Sin sondas ni ficheros de diagnóstico."
       ],
       "feedback": [],
-      "baseTree": null,
+      "baseTree": "f5feb00f11627bbe6a7e737b0144d0144c1fff56",
       "history": [
         {
           "at": "2026-11-28T14:36:07Z",
@@ -8680,6 +8680,26 @@
           "at": "2026-11-28T14:51:48Z",
           "event": "reto evaluado",
           "note": "media · delicadeza media"
+        },
+        {
+          "at": "2026-11-29T15:23:55Z",
+          "event": "foto del árbol",
+          "note": "f5feb00f11"
+        },
+        {
+          "at": "2026-11-29T15:23:55Z",
+          "event": "estado → en_curso",
+          "note": "MiniMax (minimax/MiniMax-M3.1-Flash en OpenCode) empieza; registro en .tasks/logs/T-107-20261129-162355.log"
+        },
+        {
+          "at": "2026-11-29T15:28:39Z",
+          "event": "estado → en_revision",
+          "note": "MiniMax ha terminado"
+        },
+        {
+          "at": "2026-11-29T15:35:14Z",
+          "event": "estado → hecha",
+          "note": "Aprobada por la revisión automática; pruebas en verde y commit hecho."
         }
       ],
       "reto": {
@@ -8687,7 +8707,8 @@
         "delicadeza": "media",
         "motivo": "Los botones de sugerencia de contraste pasarán a cambiar el color correcto. Son dos ficheros y una lógica corta, pero hay que traducir el papel del color a su clave real.",
         "at": "2026-11-28T14:51:48Z"
-      }
+      },
+      "firstTree": "f5feb00f11627bbe6a7e737b0144d0144c1fff56"
     },
     {
       "id": "T-108",
