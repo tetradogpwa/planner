@@ -96,12 +96,18 @@ export function renderContrast(contenedor, colores) {
       if (fixes.lighter) {
         const f = fixes.lighter;
         const what = f.target === 'fg' ? 'texto' : 'fondo';
+        // `f.target` dice el PAPEL en la pareja ('fg' o 'bg'); la clave
+        // del color es la de la pareja (check.fg / check.bg): con la
+        // clave, el botón cambia el color que falla y no otro.
+        const clave   = f.target === 'fg' ? check.fg : check.bg;
+        const nuevoFg = f.target === 'fg' ? f.value : fg;
+        const nuevoBg = f.target === 'bg' ? f.value : bg;
         buttons.push(`
-            <button type="button" class="contrast-fix" data-target="${f.target}" data-value="${f.value}"
+            <button type="button" class="contrast-fix" data-target="${clave}" data-value="${f.value}"
                     title="Aplicar ${f.value} (contraste ${formatRatio(f.ratio)}:1)"
                     aria-label="Aclarar ${what} a ${f.value} para que se lea mejor">
               <span class="contrast-fix-preview"
-                    style="background:${bg};color:${f.value}" aria-hidden="true">Aa</span>
+                    style="background:${nuevoBg};color:${nuevoFg}" aria-hidden="true">Aa</span>
               <span class="contrast-fix-info">
                 <span class="contrast-fix-action">↗ Aclarar ${what}</span>
                 <span class="contrast-fix-value">${f.value} · ${formatRatio(f.ratio)}:1</span>
@@ -111,12 +117,17 @@ export function renderContrast(contenedor, colores) {
       if (fixes.darker) {
         const f = fixes.darker;
         const what = f.target === 'fg' ? 'texto' : 'fondo';
+        // Igual que arriba: la clave del color que cambia y la pareja
+        // tal como quedaría con ese cambio.
+        const clave   = f.target === 'fg' ? check.fg : check.bg;
+        const nuevoFg = f.target === 'fg' ? f.value : fg;
+        const nuevoBg = f.target === 'bg' ? f.value : bg;
         buttons.push(`
-            <button type="button" class="contrast-fix" data-target="${f.target}" data-value="${f.value}"
+            <button type="button" class="contrast-fix" data-target="${clave}" data-value="${f.value}"
                     title="Aplicar ${f.value} (contraste ${formatRatio(f.ratio)}:1)"
                     aria-label="Oscurecer ${what} a ${f.value} para que se lea mejor">
               <span class="contrast-fix-preview"
-                    style="background:${f.value};color:${fg}" aria-hidden="true">Aa</span>
+                    style="background:${nuevoBg};color:${nuevoFg}" aria-hidden="true">Aa</span>
               <span class="contrast-fix-info">
                 <span class="contrast-fix-action">↘ Oscurecer ${what}</span>
                 <span class="contrast-fix-value">${f.value} · ${formatRatio(f.ratio)}:1</span>
