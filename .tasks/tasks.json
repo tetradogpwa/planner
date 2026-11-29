@@ -8117,11 +8117,11 @@
     {
       "id": "T-100",
       "title": "MCP en Rust: call_frontend usa EntradaPendiente",
-      "status": "pendiente",
+      "status": "hecha",
       "relatedTo": null,
       "created": "2026-11-25T16:00:53Z",
-      "updated": "2026-11-25T16:01:13Z",
-      "attempts": 0,
+      "updated": "2026-11-29T11:06:42Z",
+      "attempts": 1,
       "requests": [
         {
           "at": "2026-11-25T16:00:53Z",
@@ -8142,7 +8142,7 @@
         "Empieza editando el código: no construyas herramientas de medición. Al terminar, `git status --porcelain` solo muestra: src-tauri/src/mcp.rs (y .tasks/). Sin sondas ni ficheros de diagnóstico."
       ],
       "feedback": [],
-      "baseTree": null,
+      "baseTree": "852f0c46663d2260a5b62966b876f90ff22edf2f",
       "history": [
         {
           "at": "2026-11-25T16:00:53Z",
@@ -8152,6 +8152,26 @@
           "at": "2026-11-25T16:01:13Z",
           "event": "reto evaluado",
           "note": "media · delicadeza media"
+        },
+        {
+          "at": "2026-11-29T10:41:06Z",
+          "event": "foto del árbol",
+          "note": "852f0c4666"
+        },
+        {
+          "at": "2026-11-29T10:41:06Z",
+          "event": "estado → en_curso",
+          "note": "MiniMax (minimax/MiniMax-M3.1-Flash en OpenCode) empieza; registro en .tasks/logs/T-100-20261129-114106.log"
+        },
+        {
+          "at": "2026-11-29T10:50:18Z",
+          "event": "estado → en_revision",
+          "note": "MiniMax ha terminado"
+        },
+        {
+          "at": "2026-11-29T11:06:42Z",
+          "event": "estado → hecha",
+          "note": "Aprobada por la revisión automática; pruebas en verde y commit hecho."
         }
       ],
       "reto": {
@@ -8159,7 +8179,8 @@
         "delicadeza": "media",
         "motivo": "La respuesta pendiente del servidor de asistentes pasa a borrarse sola, así una llamada cancelada o caducada no deja entradas colgadas. Son tres cambios pequeños, pero un fallo en el nombre de la variable soltaría la entrada antes de tiempo.",
         "at": "2026-11-25T16:01:13Z"
-      }
+      },
+      "firstTree": "852f0c46663d2260a5b62966b876f90ff22edf2f"
     },
     {
       "id": "T-101",

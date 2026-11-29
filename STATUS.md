@@ -5,21 +5,21 @@
 > de cada tarea (dificultad y delicadeza) la hace MiniMax con
 > `tools/minimax/evaluar.sh`. No lo edites a mano: se sobrescribe.
 
-Actualizado: 2026-11-29 10:41 UTC
+Actualizado: 2026-11-29 11:06 UTC
 
 ## Ahora
 
-**T-100 · MCP en Rust: call_frontend usa EntradaPendiente**
+**T-101 · MCP en Rust: rechazar puertos por debajo de 1024**
 
 - Estado: Siguiente en la cola · intentos en total: 0 · correcciones recibidas: 0
-- Dificultad: 🟡 media · Delicadeza: 🟡 media
-- Reto: La respuesta pendiente del servidor de asistentes pasa a borrarse sola, así una llamada cancelada o caducada no deja entradas colgadas. Son tres cambios pequeños, pero un fallo en el nombre de la variable soltaría la entrada antes de tiempo.
+- Dificultad: 🟢 fácil · Delicadeza: 🟢 baja
+- Reto: Se añade una comprobación que rechaza los puertos reservados del sistema y el cero, con el mensaje en español. El código está dado y las seis pruebas son directas.
 
 ## Resumen
 
-- Abiertas: 8 (0 sin evaluar)
-- Dificultad: 🟢 3 fácil · 🟡 4 media · 🔴 1 difícil
-- Delicadeza: 🟢 1 baja · 🟡 5 media · 🔴 2 alta
+- Abiertas: 7 (0 sin evaluar)
+- Dificultad: 🟢 3 fácil · 🟡 3 media · 🔴 1 difícil
+- Delicadeza: 🟢 1 baja · 🟡 4 media · 🔴 2 alta
 
 **Dificultad**: cuánto trabajo y riesgo de equivocarse tiene la tarea.
 **Delicadeza**: cuánto daño haría un error que se colara (datos del
@@ -29,7 +29,6 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 
 | Tarea | Estado | Dificultad | Delicadeza | Intentos | Título |
 |---|---|---|---|---|---|
-| T-100 | Pendiente | 🟡 media | 🟡 media | 0 | MCP en Rust: call_frontend usa EntradaPendiente |
 | T-101 | Pendiente | 🟢 fácil | 🟢 baja | 0 | MCP en Rust: rechazar puertos por debajo de 1024 |
 | T-102 | Pendiente | 🔴 difícil | 🔴 alta | 0 | MCP en Rust: arrancar y parar el servidor por turnos |
 | T-103 | Pendiente | 🟢 fácil | 🟡 media | 0 | Una sola función para bloquear la app detrás de una pantalla |
@@ -39,12 +38,6 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 | T-108 | Pendiente | 🟡 media | 🟡 media | 0 | Editar un color con un tema predefinido activo parte de ese tema y aplica el cambio |
 
 ## El reto de cada tarea
-
-### T-100 · MCP en Rust: call_frontend usa EntradaPendiente
-
-🟡 media · delicadeza 🟡 media
-
-La respuesta pendiente del servidor de asistentes pasa a borrarse sola, así una llamada cancelada o caducada no deja entradas colgadas. Son tres cambios pequeños, pero un fallo en el nombre de la variable soltaría la entrada antes de tiempo.
 
 ### T-101 · MCP en Rust: rechazar puertos por debajo de 1024
 
@@ -90,8 +83,8 @@ Al editar un color con un tema predefinido, el cambio se guardará y partirá de
 
 ## Últimas terminadas
 
+- T-100 · MCP en Rust: call_frontend usa EntradaPendiente (2026-11-29, 1 intento)
 - T-099 · MCP en Rust: una entrada pendiente que se borra sola (EntradaPendiente) (2026-11-29, 1 intento)
 - T-098 · La copia de seguridad incluye los temas guardados (2026-11-29, 1 intento)
 - T-097 · Deshacer varios borrados en otro orden deja cada tarea en su sitio (2026-11-29, 3 intentos)
 - T-096 · Deshacer «Borrar todo» no borra las tareas creadas después (2026-11-28, 1 intento)
-- T-095 · Si las tareas guardadas no se pueden leer, no se pierden al editar (2026-11-28, 2 intentos)
