@@ -12,6 +12,8 @@
 //   - `focusHeading(section)`: al cambiar de vista, mueve el foco al
 //     primer encabezado (h1/h2/h3) de la sección activa con
 //     `tabindex="-1"`.
+//   - `bloquearFondo(bloqueado)`: pone `inert` en la app que queda
+//     detrás de una pantalla previa (términos o consentimiento).
 // ────────────────────────────────────────────────────────────────────
 
 /** Elementos donde escribiría el usuario y en los que NO se deben
@@ -188,4 +190,16 @@ export function focusHeading(section) {
   const target  = heading || section;
   if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
   target.focus({ preventScroll: false });
+}
+
+/** Las partes de la app que quedan detrás de una pantalla previa. */
+const FONDO = ['.topbar', '.sidebar-overlay', '.layout'];
+
+/** Pone (o quita) `inert` en la app de detrás: ni el ratón ni el
+ *  teclado ni el lector de pantalla llegan a ella. */
+export function bloquearFondo(bloqueado) {
+  for (const sel of FONDO) {
+    const el = document.querySelector(sel);
+    if (el) el.inert = bloqueado;
+  }
 }

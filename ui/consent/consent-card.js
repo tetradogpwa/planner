@@ -22,9 +22,7 @@ import {
   openPaidVersion,
 } from '../../monetization.js';
 import { montarTarjeta } from '../base-card.js';
-import { trapFocus } from '../a11y.js';
-
-const BLOCKED_SELECTORS = ['.topbar', '.sidebar-overlay', '.layout'];
+import { trapFocus, bloquearFondo } from '../a11y.js';
 
 export class ConsentCard {
   constructor(root, { mode = 'gate' } = {}) {
@@ -109,10 +107,7 @@ export class ConsentCard {
   }
 
   setBlocked(blocked) {
-    BLOCKED_SELECTORS.forEach(sel => {
-      const el = document.querySelector(sel);
-      if (el) el.inert = blocked;
-    });
+    bloquearFondo(blocked);
   }
 
   close() {

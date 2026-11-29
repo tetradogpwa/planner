@@ -10,12 +10,18 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { isEditable, trapFocus, bindRovingTabindex, focusHeading } from '../../ui/a11y.js';
+import { isEditable, trapFocus, bindRovingTabindex, focusHeading, bloquearFondo } from '../../ui/a11y.js';
 
 // ── Dobles mínimos ─────────────────────────────────────────────────────
 
-/** El `document` de mentira: solo hace falta `activeElement`. */
-const documento = { activeElement: null };
+/** El `document` de mentira: hace falta `activeElement` y poder
+ *  encontrar elementos por selector (`elementos` va de selector a
+ *  elemento; lo que no está, `querySelector` devuelve `null`). */
+const documento = {
+  activeElement: null,
+  elementos: {},
+  querySelector(sel) { return this.elementos[sel] ?? null; },
+};
 globalThis.document = documento;
 
 /** Un elemento de mentira: lo mínimo que usan las utilidades de a11y. */
@@ -69,7 +75,7 @@ function tecla(key, extra = {}) {
   };
 }
 
-beforeEach(() => { documento.activeElement = null; });
+beforeEach(() => { documento.activeElement = null; documento.elementos = {}; });
 
 // ── isEditable ─────────────────────────────────────────────────────────
 
@@ -441,4 +447,40 @@ test('focusHeading: si no hay encabezado, el foco se queda en la sección', () =
 test('focusHeading: sin sección no hace nada', () => {
   focusHeading(null);
   assert.equal(documento.activeElement, null);
+});
+
+// ── bloquearFondo ──────────────────────────────────────────────────────
+
+test('bloquearFondo: pone inert en la app que queda detrás de la pantalla', () => {
+  const topbar = elemento({ tag: 'HEADER' });
+  const layout = elemento({ tag: 'DIV' });
+  documento.elementos = { '.topbar': topbar, '.layout': layout };
+
+  bloquearFondo(true);
+
+  assert.equal(topbar.inert, true, 'la barra superior queda inerte');
+  assert.equal(layout.inert, true, 'el contenido queda inerte');
+});
+
+test('bloquearFondo: si una parte de la app no existe, no falla', () => {
+  const topbar = elemento();
+  // No hay '.layout' ni '.sidebar-overlay': como en el navegador, esos
+  // selectores no encuentran nada.
+  documento.elementos = { '.topbar': topbar };
+
+  bloquearFondo(true);
+
+  assert.equal(topbar.inert, true, 'la parte que sí existe queda inerte');
+});
+
+test('bloquearFondo: quitar el bloqueo deja la app usable otra vez', () => {
+  const topbar = elemento();
+  const layout = elemento();
+  documento.elementos = { '.topbar': topbar, '.layout': layout };
+
+  bloquearFondo(true);
+  bloquearFondo(false);
+
+  assert.equal(topbar.inert, false, 'la barra superior vuelve a ser usable');
+  assert.equal(layout.inert, false, 'el contenido vuelve a ser usable');
 });
