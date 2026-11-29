@@ -14,12 +14,13 @@
 //     tasks:      [ … ],                   // las tareas
 //     completions:{ … },                   // las marcas de «hecho»
 //     startDate:  '2026-11-23',            // la fecha de inicio del planificador
-//     preferences:{ … }                    // el tema y los tamaños de letra
+//     preferences:{ … },                   // el tema y los tamaños de letra
+//     savedThemes:[ … ]                    // los temas guardados por el usuario
 //   }
 //
 // La importación acepta también los formatos antiguos (un array de
 // tareas o el envoltorio { tasks: [...] }), que no traen marcas, ni
-// fecha de inicio, ni preferencias.
+// fecha de inicio, ni preferencias, ni temas guardados.
 //
 // Este módulo no toca el DOM ni el almacenamiento: solo sabe leer y
 // escribir el formato.
@@ -37,13 +38,15 @@ export const BACKUP_VERSION = 2;
 /** Construye la copia de seguridad: el objeto que se guarda en el JSON.
  *
  *  `tasks` son las tareas, `completions` las marcas de «hecho» (por id
- *  de tarea y fecha), `startDate` la fecha de inicio del planificador y
- *  `preferences` sus preferencias de apariencia. */
+ *  de tarea y fecha), `startDate` la fecha de inicio del planificador,
+ *  `preferences` sus preferencias de apariencia y `savedThemes` los
+ *  temas que el usuario ha guardado (T-098). */
 export function buildBackup({
   tasks = [],
   completions = {},
   startDate = null,
   preferences = null,
+  savedThemes = null,
   now = new Date(),
 } = {}) {
   return {
@@ -54,6 +57,7 @@ export function buildBackup({
     completions: marcasDe(completions),
     startDate,
     preferences: preferences ?? null,
+    savedThemes: Array.isArray(savedThemes) ? savedThemes : null,
   };
 }
 
@@ -72,8 +76,9 @@ export function backupFileName(date = new Date()) {
  *
  *  Devuelve las tareas que se han reconocido, cuántas se han descartado
  *  por no reconocerlas y lo que traía el archivo aparte de las tareas:
- *  las marcas de «hecho», la fecha de inicio y las preferencias (si el
- *  archivo las trae; los archivos antiguos no las tienen).
+ *  las marcas de «hecho», la fecha de inicio, las preferencias y los
+ *  temas guardados (si el archivo los trae; los archivos antiguos no
+ *  los tienen).
  *
  *  Lanza un `Error` en español si el archivo no es un JSON válido o si
  *  no trae una lista de tareas. */
@@ -87,6 +92,7 @@ export function parseBackup(dataStr, opts = {}) {
     completions: tieneCompletions(datos) ? marcasDe(datos.completions) : null,
     startDate: startDateDe(datos),
     preferences: preferencesDe(datos),
+    savedThemes: savedThemesDe(datos),
   };
 }
 
@@ -134,5 +140,15 @@ function startDateDe(datos) {
 function preferencesDe(datos) {
   const valor = datos?.preferences;
   if (!valor || typeof valor !== 'object' || Array.isArray(valor)) return null;
+  return valor;
+}
+
+/** Los temas guardados del archivo, si trae alguno.
+ *
+ *  Los archivos antiguos no los traen: entonces vale null y al
+ *  importarlos no se tocan los temas que ya había en la app. */
+function savedThemesDe(datos) {
+  const valor = datos?.savedThemes;
+  if (!Array.isArray(valor)) return null;
   return valor;
 }

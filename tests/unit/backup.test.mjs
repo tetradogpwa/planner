@@ -2,8 +2,8 @@
 //
 // La copia tiene que guardar TODO lo que la app tiene: las tareas (con
 // su id y su fecha de inicio), las marcas de «hecho», la fecha de
-// inicio del planificador y las preferencias. Al importarla, la app
-// tiene que quedar igual.
+// inicio del planificador, las preferencias y los temas guardados por
+// el usuario. Al importarla, la app tiene que quedar igual.
 //
 // La importación también acepta los formatos antiguos (un array de
 // tareas o el envoltorio { tasks: [...] }) y dice cuántas tareas ha
@@ -33,6 +33,19 @@ const MARCAS = {
   'tarea-agua':  { '2026-06-01': [0] },
   'tarea-gym':   { '2026-06-02': [0, 1] },
 };
+
+// Los temas guardados por el usuario (savedCustomThemes).
+const TEMAS = () => ([
+  {
+    id: 'tema-nocturno',
+    name: 'Nocturno',
+    base: 'dark',
+    scheme: 'dark',
+    colors: { bg: '#101010' },
+    navIconSize: null,
+    createdAt: 1_763_000_000_000,
+  },
+]);
 
 test('la copia dice quién la hizo, con qué versión y cuándo se hizo', () => {
   const copia = buildBackup({ tasks: TAREAS(), now: new Date('2026-11-25T10:00:00Z') });
@@ -70,6 +83,11 @@ test('la copia guarda la fecha de inicio del planificador y las preferencias', (
   assert.deepEqual(copia.preferences, { theme: 'dark', textScale: 130 });
 });
 
+test('la copia guarda los temas guardados por el usuario', () => {
+  const copia = buildBackup({ tasks: TAREAS(), savedThemes: TEMAS() });
+  assert.deepEqual(copia.savedThemes, TEMAS());
+});
+
 test('ida y vuelta: las tareas vuelven iguales (tipo, nombre, id e inicio)', () => {
   const tareas = TAREAS();
   const leida = parseBackup(backupToJson({ tasks: tareas, completions: MARCAS }));
@@ -98,16 +116,30 @@ test('ida y vuelta: la fecha de inicio y las preferencias vuelven iguales', () =
   assert.deepEqual(leida.preferences, { theme: 'dark', textScale: 130, sizes: { title: 150 } });
 });
 
+test('ida y vuelta: los temas guardados vuelven iguales', () => {
+  const leida = parseBackup(backupToJson({ tasks: TAREAS(), savedThemes: TEMAS() }));
+  assert.deepEqual(leida.savedThemes, TEMAS());
+});
+
+test('un archivo antiguo (sin temas guardados) se sigue importando', () => {
+  // Una copia sin temas guardados: al importarla no se tocan los que
+  // ya había en la app.
+  const leida = parseBackup(backupToJson({ tasks: TAREAS() }));
+  assert.equal(leida.savedThemes, null);
+});
+
 test('un JSON antiguo (un array de tareas) se sigue importando', () => {
   const viejo = TaskBase.toJson(TAREAS());
   const leida = parseBackup(viejo);
 
   assert.equal(leida.tareas.length, 2);
   assert.equal(leida.tareas[0].Name, 'Agua');
-  // Un archivo antiguo no trae marcas, ni fecha de inicio, ni preferencias.
+  // Un archivo antiguo no trae marcas, ni fecha de inicio, ni preferencias,
+  // ni temas guardados.
   assert.equal(leida.completions, null);
   assert.equal(leida.startDate, null);
   assert.equal(leida.preferences, null);
+  assert.equal(leida.savedThemes, null);
 });
 
 test('un JSON antiguo con envoltorio { tasks: [...] } se sigue importando', () => {

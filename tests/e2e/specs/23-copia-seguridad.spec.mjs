@@ -11,6 +11,9 @@
 //   3. Un JSON antiguo (un array de tareas) se sigue importando.
 //   4. La importación avisa de cuántas tareas ha descartado.
 //   5. Cancelar la importación no toca nada.
+//   6. La copia también lleva los temas guardados por el usuario: al
+//      importarla en otro dispositivo vuelven el tema activo y los
+//      destinos automáticos (T-098).
 
 import {
   abrirAppNueva,
@@ -58,6 +61,14 @@ async function elegirTema(valor) {
     { timeout: 5_000, timeoutMsg: `El tema ${valor} no quedó marcado` },
   );
 }
+
+/** Centra un elemento en la ventana antes de pulsarlo: la barra
+ *  superior de la app es fija y lo tapa si el navegador lo deja arriba
+ *  al hacer scroll (el clic sale "intercepted"). */
+const verEnCentro = (selector) => browser.execute(
+  (sel) => document.querySelector(sel)?.scrollIntoView({ block: 'center' }),
+  selector,
+);
 
 /** Lo que tiene que quedar igual tras una ida y vuelta: las tareas
  *  (con su id y su fecha de inicio), las marcas de «hecho» y la fecha
@@ -279,6 +290,169 @@ describe('Copia de seguridad completa (T-054)', () => {
     await esperarStatus('#dataStatus', '✅ 1 tarea(s) importada(s)');
 
     expect(await browser.execute(() => document.documentElement.dataset.theme)).toBe('dark');
+  });
+
+  // T-098: los temas guardados por el usuario (savedCustomThemes) también
+  // van en la copia. Sin ellos, al importarla en otro dispositivo se
+  // pierden y el tema activo y los destinos automáticos vuelven a los de
+  // por defecto.
+  it('la copia también guarda los temas guardados, el tema activo y los automáticos', async () => {
+    // La copia tiene que traer alguna tarea: si no, la importación avisa
+    // de que el JSON no trae tareas reconocibles y no toca nada.
+    await irATareas();
+    await crearTarea('Tarea de la copia', 'daily');
+    const numTareas = await browser.execute(() => window.PlannerApi.listTasks().length);
+
+    // ── 1. Se guarda un tema propio y se pone como activo ────────────
+    await navegarVistaAlt(6);
+    await browser.waitUntil(
+      async () => await browser.execute(
+        () => document.querySelectorAll('input[name="theme"]').length > 0,
+      ),
+      { timeout: 5_000, timeoutMsg: 'Los radios de Tema no se han pintado' },
+    );
+
+    // Modo automático: solo entonces sale el bloque «Sistema en
+    // claro/oscuro», donde se elige a qué tema se apunta.
+    await $('input[name="theme"][value="auto"]').click();
+    await browser.waitUntil(
+      async () => await browser.execute(
+        () => document.querySelector('#autoMapping')?.hidden === false,
+      ),
+      { timeout: 5_000, timeoutMsg: 'No salió el bloque del modo automático' },
+    );
+
+    // Modo edición: sin él no sale el formulario de guardar el tema. El
+    // <input> está visualmente oculto: se pulsa el slider visible que
+    // tiene al lado, como haría una persona.
+    const slider = await $('#customEditToggle + .settings-slider');
+    await slider.scrollIntoView();
+    await slider.click();
+    await browser.waitUntil(
+      async () => await browser.execute(
+        () => document.getElementById('customEditToggle')?.checked === true,
+      ),
+      { timeout: 5_000, timeoutMsg: 'No se activó el modo edición' },
+    );
+
+    await $('#customName').setValue('Nocturno');
+    await $('input[name="customScheme"][value="dark"]').click();
+    await $('#customSave').click();
+
+    // El tema guardado aparece en la lista de «Tema».
+    await browser.waitUntil(
+      async () => await browser.execute(
+        () => document.querySelectorAll('#savedThemeOptions .saved-theme-row').length === 1,
+      ),
+      { timeout: 5_000, timeoutMsg: 'El tema guardado no apareció' },
+    );
+    const idTema = await browser.execute(
+      () => document.querySelector('#savedThemeOptions .saved-theme-delete')?.dataset.id ?? '',
+    );
+    expect(idTema).not.toBe('');
+
+    // El destino automático en oscuro apunta a ese tema.
+    await browser.execute((v) => {
+      const select = document.querySelector('#autoDark');
+      if (!select) throw new Error('No existe el desplegable #autoDark');
+      select.value = v;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    }, 'saved:' + idTema);
+    await browser.waitUntil(
+      async () => await browser.execute(
+        (v) => document.querySelector('#autoDark')?.value === v,
+        'saved:' + idTema,
+      ),
+      { timeout: 5_000, timeoutMsg: 'El destino automático no quedó apuntado al tema' },
+    );
+
+    // Y el tema guardado pasa a ser el activo.
+    await verEnCentro(`input[name="theme"][value="saved:${idTema}"]`);
+    await $(`input[name="theme"][value="saved:${idTema}"]`).click();
+    await browser.waitUntil(
+      async () => await browser.execute(
+        (v) => document.querySelector(`input[name="theme"][value="${v}"]`)?.checked === true,
+        'saved:' + idTema,
+      ),
+      { timeout: 5_000, timeoutMsg: 'El tema guardado no quedó como activo' },
+    );
+
+    // ── 2. Se exporta la copia ────────────────────────────────────────
+    await irAGestionDatos();
+    const { texto } = await descargarYLeer('#exportJsonBtn');
+    const copia = JSON.parse(texto);
+
+    // La copia lleva los temas guardados…
+    expect(copia.savedThemes.map(t => t.id)).toContain(idTema);
+    expect(copia.savedThemes.find(t => t.id === idTema).name).toBe('Nocturno');
+    // …y con ellos, el tema activo y el destino automático.
+    expect(copia.preferences.custom.savedId).toBe(idTema);
+    expect(copia.preferences.autoDark).toBe('saved:' + idTema);
+
+    // ── 3. Se borran los datos (como si fuera otro dispositivo) ───────
+    await irAGestionDatos();
+    await $('#clearAllBtn').click();
+    await pulsarEnDialogo('aceptar');
+    await esperarStatus('#dataStatus', '🗑️ Datos borrados');
+
+    // Y se borra el tema guardado.
+    await navegarVistaAlt(6);
+    await browser.waitUntil(
+      async () => await browser.execute(
+        () => document.querySelectorAll('#savedThemeOptions .saved-theme-row').length === 1,
+      ),
+      { timeout: 5_000, timeoutMsg: 'El tema guardado no está en la lista' },
+    );
+    const botonBorrar = await $('#savedThemeOptions .saved-theme-delete');
+    await verEnCentro('#savedThemeOptions .saved-theme-delete');
+    await botonBorrar.click();
+    await browser.waitUntil(
+      async () => await browser.execute(
+        () => document.querySelectorAll('#savedThemeOptions .saved-theme-row').length === 0,
+      ),
+      { timeout: 5_000, timeoutMsg: 'El tema guardado no se borró' },
+    );
+
+    // ── 4. Se importa la copia ────────────────────────────────────────
+    await recargar();
+    await irAGestionDatos();
+    await cargarTextoEnInput('#importJsonInput', texto, 'planificador.json');
+    await pulsarEnDialogo('aceptar');
+    await esperarStatus('#dataStatus', `✅ ${numTareas} tarea(s) importada(s)`);
+
+    // ── 5. El tema guardado vuelve, y sigue siendo el activo ─────────
+    await recargar();
+    await navegarVistaAlt(6);
+    await browser.waitUntil(
+      async () => await browser.execute(
+        () => document.querySelectorAll('#savedThemeOptions .saved-theme-row').length === 1,
+      ),
+      { timeout: 5_000, timeoutMsg: 'El tema guardado no volvió tras importar la copia' },
+    );
+    const nombre = await browser.execute(
+      () => document.querySelector('#savedThemeOptions .saved-theme-name')?.textContent?.trim() ?? '',
+    );
+    expect(nombre).toContain('Nocturno');
+
+    // Su radio sigue marcado: es el tema activo.
+    const activo = await browser.execute(
+      (v) => document.querySelector(`input[name="theme"][value="${v}"]`)?.checked === true,
+      'saved:' + idTema,
+    );
+    expect(activo).toBe(true);
+    // Y la app lo aplica (el <html> lleva su esquema).
+    expect(await browser.execute(() => document.documentElement.dataset.theme)).toBe('dark');
+
+    // El destino automático sigue apuntando al tema guardado.
+    await $('input[name="theme"][value="auto"]').click();
+    await browser.waitUntil(
+      async () => await browser.execute(
+        () => document.querySelector('#autoMapping')?.hidden === false,
+      ),
+      { timeout: 5_000, timeoutMsg: 'No salió el bloque del modo automático' },
+    );
+    const autoDark = await browser.execute(() => document.querySelector('#autoDark')?.value ?? '');
+    expect(autoDark).toBe('saved:' + idTema);
   });
 
 });

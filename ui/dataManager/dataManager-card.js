@@ -3,7 +3,8 @@ import { emitChanged }                                    from '../../api.js';
 import { formatLocalDate, parseLocalDate }                from '../../back/calendar.js';
 import { montarTarjeta }                                  from '../base-card.js';
 import { abrirDialogo, mostrarAviso }                      from '../avisos.js';
-import { getPreferences, sanitizePreferences, setPreferences } from '../settings/preferences.js';
+import { getPreferences, getSavedThemes, sanitizePreferences, saveSavedThemes, setPreferences }
+  from '../settings/preferences.js';
 import { escribirEstado, nodoIconoOculto }                 from '../emoji.js';
 
 export class DataManagerCard {
@@ -27,14 +28,16 @@ export class DataManagerCard {
 
   mount() {
     // Exportar la copia de seguridad. No solo van las tareas: también la
-    // fecha de inicio del planificador, las marcas de «hecho» y las
-    // preferencias, que antes se perdían al exportar (T-054).
+    // fecha de inicio del planificador, las marcas de «hecho», las
+    // preferencias y los temas guardados, que antes se perdían al
+    // exportar (T-054, T-098).
     this.root.querySelector('#exportJsonBtn').onclick = () => {
       const texto = backupToJson({
         tasks:       this.context.Tasks,
         completions: this.context.GetAllMarks(),
         startDate:   formatLocalDate(this.context.StartDate),
         preferences: getPreferences(),
+        savedThemes: getSavedThemes(),
       });
       const blob = new Blob([texto], { type: 'application/json' });
       const url  = URL.createObjectURL(blob);
@@ -106,6 +109,11 @@ export class DataManagerCard {
         // La fecha de inicio del planificador y las preferencias, si el
         // archivo las trae.
         if (copia.startDate) this.context.StartDate = parseLocalDate(copia.startDate);
+        // Los temas guardados van ANTES de las preferencias: al sanear
+        // estas, el tema activo (custom.savedId) y los destinos
+        // automáticos (autoLight/autoDark) solo se conservan si el tema
+        // guardado que señalan está en la lista (T-098).
+        if (copia.savedThemes !== null) saveSavedThemes(copia.savedThemes);
         if (copia.preferences) setPreferences(sanitizePreferences(copia.preferences));
 
         // El mensaje que se anuncia (el del evento, que va a la región
