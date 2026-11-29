@@ -424,6 +424,30 @@ impl ServerHandler for PlannerServer {
 
 // ── Implementación: reenviar la llamada al frontend y esperar la respuesta
 
+/// Una respuesta pendiente en `pending` que se borra sola al salir de
+/// ámbito: tanto si llega la respuesta como si vence el plazo, se
+/// cancela la llamada o falla el envío.
+// se usa en call_frontend (siguiente tarea)
+#[allow(dead_code)]
+struct EntradaPendiente {
+    mapa: ReplyMap,
+    id: String,
+}
+
+#[allow(dead_code)]
+impl EntradaPendiente {
+    fn nueva(mapa: ReplyMap, id: String, tx: oneshot::Sender<McpReply>) -> Self {
+        bloquear(&mapa).insert(id.clone(), tx);
+        Self { mapa, id }
+    }
+}
+
+impl Drop for EntradaPendiente {
+    fn drop(&mut self) {
+        bloquear(&self.mapa).remove(&self.id);
+    }
+}
+
 impl PlannerServer {
     /// Emite un evento 'mcp:call' al webview con `tool` y `args`, y
     /// espera (timeout 10s) a que el frontend conteste con `mcp_reply`.
@@ -845,8 +869,7 @@ pub fn mcp_token_regenerate(app: AppHandle) -> Result<String, String> {
 
 #[cfg(test)]
 mod tests {
-    use super::bloquear;
-    use super::{validar_indice, validar_spec, validar_vista};
+    use super::*;
     use std::sync::{Arc, Mutex};
 
     /// Un mutex envenenado no debe reventar la app.
@@ -948,5 +971,57 @@ mod tests {
             validar_spec(&spec),
             Err("La tarea debe ser un objeto".to_string())
         );
+    }
+
+    /// Una respuesta pendiente se borra sola del mapa al soltarla: si
+    /// la llamada se cancela o caduca, no queda nada colgando.
+    #[test]
+    fn entrada_pendiente_se_borra_sola_al_soltarla() {
+        let mapa: ReplyMap = Arc::new(Mutex::new(std::collections::HashMap::new()));
+        let (tx, _rx) = oneshot::channel::<McpReply>();
+
+        let entrada = EntradaPendiente::nueva(mapa.clone(), "a".to_string(), tx);
+        assert!(
+            bloquear(&mapa).contains_key("a"),
+            "la entrada recién creada debería estar en el mapa"
+        );
+
+        drop(entrada);
+        assert!(
+            bloquear(&mapa).is_empty(),
+            "al soltar la entrada el mapa debería quedar vacío"
+        );
+    }
+
+    /// Al soltar una entrada solo se borra la suya: las demás siguen
+    /// esperando su respuesta.
+    #[test]
+    fn entrada_pendiente_solo_borra_la_suya() {
+        let mapa: ReplyMap = Arc::new(Mutex::new(std::collections::HashMap::new()));
+        let (tx_a, _rx_a) = oneshot::channel::<McpReply>();
+        let (tx_b, _rx_b) = oneshot::channel::<McpReply>();
+
+        let entrada_a = EntradaPendiente::nueva(mapa.clone(), "a".to_string(), tx_a);
+        let _entrada_b = EntradaPendiente::nueva(mapa.clone(), "b".to_string(), tx_b);
+
+        drop(entrada_a);
+
+        let ids: Vec<String> = bloquear(&mapa).keys().cloned().collect();
+        assert_eq!(ids, vec!["b".to_string()]);
+    }
+
+    /// Si la respuesta ya se consumió (`mcp_reply` quitó la entrada del
+    /// mapa), soltar la entrada no debe fallar ni dejar nada.
+    #[test]
+    fn entrada_pendiente_no_falla_si_la_respuesta_ya_se_consumo() {
+        let mapa: ReplyMap = Arc::new(Mutex::new(std::collections::HashMap::new()));
+        let (tx, _rx) = oneshot::channel::<McpReply>();
+
+        let entrada = EntradaPendiente::nueva(mapa.clone(), "a".to_string(), tx);
+        // Como hace `mcp_reply` al responder: quita la entrada del mapa.
+        bloquear(&mapa).remove("a");
+
+        drop(entrada);
+        assert!(bloquear(&mapa).is_empty());
     }
 }
