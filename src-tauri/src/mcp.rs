@@ -108,6 +108,8 @@ pub struct McpState {
     /// Mapa de respuestas pendientes: el id de la llamada al canal
     /// que el frontend usa para responder.
     pub pending: ReplyMap,
+    /// Turno para arrancar o parar: start tiene esperas en medio y dos llamadas a la vez se pisarían.
+    pub arranque: tokio::sync::Mutex<()>,
 }
 
 impl Default for McpState {
@@ -117,6 +119,7 @@ impl Default for McpState {
             task: Mutex::new(None),
             port: Mutex::new(None),
             pending: Arc::new(Mutex::new(std::collections::HashMap::new())),
+            arranque: tokio::sync::Mutex::new(()),
         }
     }
 }
@@ -575,6 +578,7 @@ pub async fn start(
 ) -> Result<(), String> {
     let port = validar_puerto(port)?;
     let state = app.state::<McpState>();
+    let _turno = state.arranque.lock().await;
 
     // Si ya había un servidor corriendo, lo paramos y limpiamos el
     // estado. Da igual que el puerto cambie o no: queremos volver a
@@ -674,8 +678,9 @@ pub async fn start(
 }
 
 /// Detiene el servidor. Limpia token, puerto y la tarea en background.
-pub fn stop(app: &AppHandle<Wry>) {
+pub async fn stop(app: &AppHandle<Wry>) {
     let state = app.state::<McpState>();
+    let _turno = state.arranque.lock().await;
     *bloquear(&state.token) = None;
     *bloquear(&state.port) = None;
     if let Some(handle) = bloquear(&state.task).take() {

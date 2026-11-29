@@ -252,8 +252,8 @@ async fn mcp_start(
 /// Detiene el servidor MCP. Limpia token, puerto y la tarea.
 #[cfg(desktop)]
 #[tauri::command]
-fn mcp_stop(app: tauri::AppHandle) {
-    mcp::stop(&app);
+async fn mcp_stop(app: tauri::AppHandle) {
+    mcp::stop(&app).await;
 }
 
 /// Devuelve el estado actual del servidor: `active` y `port`.
