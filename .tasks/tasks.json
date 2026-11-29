@@ -7976,11 +7976,11 @@
     {
       "id": "T-098",
       "title": "La copia de seguridad incluye los temas guardados",
-      "status": "pendiente",
+      "status": "hecha",
       "relatedTo": "T-054",
       "created": "2026-11-25T15:38:20Z",
-      "updated": "2026-11-25T15:54:10Z",
-      "attempts": 0,
+      "updated": "2026-11-29T10:23:15Z",
+      "attempts": 1,
       "requests": [
         {
           "at": "2026-11-25T15:38:20Z",
@@ -7999,7 +7999,7 @@
         "Empieza editando el código: no construyas herramientas de medición. No dejes sondas ni ficheros de diagnóstico. Al terminar, git status --porcelain solo muestra los cuatro ficheros (y .tasks/)."
       ],
       "feedback": [],
-      "baseTree": null,
+      "baseTree": "adfc08c055931c6394ca0e11a04a3a2d3330a69a",
       "history": [
         {
           "at": "2026-11-25T15:38:20Z",
@@ -8014,6 +8014,26 @@
           "at": "2026-11-25T15:54:10Z",
           "event": "reto evaluado",
           "note": "media · delicadeza alta"
+        },
+        {
+          "at": "2026-11-29T09:59:44Z",
+          "event": "foto del árbol",
+          "note": "adfc08c055"
+        },
+        {
+          "at": "2026-11-29T09:59:44Z",
+          "event": "estado → en_curso",
+          "note": "MiniMax (minimax/MiniMax-M3.1-Flash en OpenCode) empieza; registro en .tasks/logs/T-098-20261129-105944.log"
+        },
+        {
+          "at": "2026-11-29T10:12:11Z",
+          "event": "estado → en_revision",
+          "note": "MiniMax ha terminado"
+        },
+        {
+          "at": "2026-11-29T10:23:15Z",
+          "event": "estado → hecha",
+          "note": "Aprobada por la revisión automática; pruebas en verde y commit hecho."
         }
       ],
       "reto": {
@@ -8021,7 +8041,8 @@
         "delicadeza": "alta",
         "motivo": "La copia de seguridad debe llevar también los temas guardados y el tema activo, con prueba unitaria y de la app. Si se cuela, el usuario pierde su configuración al importar en otro dispositivo.",
         "at": "2026-11-25T15:54:10Z"
-      }
+      },
+      "firstTree": "adfc08c055931c6394ca0e11a04a3a2d3330a69a"
     },
     {
       "id": "T-099",
