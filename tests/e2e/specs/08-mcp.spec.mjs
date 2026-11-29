@@ -527,6 +527,15 @@ describe('Servidor MCP local', () => {
     // Reiniciamos la app de verdad: se cierra el proceso y se vuelve
     // a abrir. El token tiene que seguir siendo el mismo, porque el
     // usuario lo pegó en un `claude mcp add`.
+    //
+    // Antes la cerramos nosotros con el comando nativo `exit_app` (el
+    // mismo que usa la pantalla de términos cuando el usuario rechaza
+    // los documentos). Si la matamos a la fuerza, el WebView no llega
+    // a volcar su `localStorage` a disco y la app vuelve a pedir los
+    // términos al arrancar, sin que nada haya cambiado de verdad.
+    await browser.execute(async () => {
+      await window.__TAURI__.core.invoke('exit_app');
+    }).catch(() => {});   // al cerrarse la app muere la sesión: es normal
     await browser.reloadSession();
     expect(await esperarArranque()).toBe('app');
 

@@ -553,6 +553,15 @@ struct McpHandle {
 
 // ── Arranque y parada del servidor ──────────────────────────────────
 
+/// Los puertos por debajo de 1024 son del sistema y el 0 elegiría uno
+/// al azar: el usuario no sabría dónde conectarse.
+fn validar_puerto(port: u16) -> Result<u16, String> {
+    if port < 1024 {
+        return Err(format!("El puerto debe estar entre 1024 y 65535 (has puesto {port})"));
+    }
+    Ok(port)
+}
+
 /// Arranca el servidor HTTP en `127.0.0.1:port` con el token dado.
 ///
 /// Si ya está activo, para la tarea anterior antes de rearrancar
@@ -564,6 +573,7 @@ pub async fn start(
     port: u16,
     token: String,
 ) -> Result<(), String> {
+    let port = validar_puerto(port)?;
     let state = app.state::<McpState>();
 
     // Si ya había un servidor corriendo, lo paramos y limpiamos el
@@ -892,6 +902,29 @@ mod tests {
 
         // El mutex está envenenado, pero el valor sigue ahí.
         assert_eq!(*bloquear(&m), 42);
+    }
+
+    /// Un puerto por debajo de 1024 es del sistema (o el 0, que elegiría
+    /// uno al azar): hay que rechazarlo antes de abrir el socket.
+    #[test]
+    fn validar_puerto_rechaza_puertos_de_sistema() {
+        for port in [0u16, 80, 1023] {
+            let err = validar_puerto(port)
+                .expect_err("debería rechazar un puerto por debajo de 1024");
+            assert!(
+                err.contains("entre 1024 y 65535"),
+                "el mensaje debería decir el rango permitido, no: {err}"
+            );
+        }
+    }
+
+    /// Un puerto de usuario (1024 o más) se acepta tal cual: el
+    /// servidor escucha en el que le pidan.
+    #[test]
+    fn validar_puerto_acepta_puertos_de_usuario() {
+        for port in [1024u16, 41237, 65535] {
+            assert_eq!(validar_puerto(port), Ok(port));
+        }
     }
 
     /// Un índice negativo no es la posición de ninguna tarea.
