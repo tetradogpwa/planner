@@ -5,13 +5,13 @@
 > de cada tarea (dificultad y delicadeza) la hace MiniMax con
 > `tools/minimax/evaluar.sh`. No lo edites a mano: se sobrescribe.
 
-Actualizado: 2026-11-28 21:13 UTC
+Actualizado: 2026-11-29 09:30 UTC
 
 ## Ahora
 
 **T-097 · Deshacer varios borrados en otro orden deja cada tarea en su sitio**
 
-- Estado: Siguiente en la cola · intentos en total: 1 · correcciones recibidas: 1
+- Estado: Siguiente en la cola · intentos en total: 2 · correcciones recibidas: 2
 - Dificultad: 🟡 media · Delicadeza: 🔴 alta
 - Reto: Al deshacer varios borrados, cada tarea vuelve junto a su vecina. Es poco código, pero un fallo desordena la lista de tareas del usuario.
 
@@ -29,7 +29,7 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 
 | Tarea | Estado | Dificultad | Delicadeza | Intentos | Título |
 |---|---|---|---|---|---|
-| T-097 | Pendiente | 🟡 media | 🔴 alta | 1 | Deshacer varios borrados en otro orden deja cada tarea en su sitio |
+| T-097 | Pendiente | 🟡 media | 🔴 alta | 2 | Deshacer varios borrados en otro orden deja cada tarea en su sitio |
 | T-098 | Pendiente | 🟡 media | 🔴 alta | 0 | La copia de seguridad incluye los temas guardados |
 | T-099 | Pendiente | 🟡 media | 🟢 baja | 0 | MCP en Rust: una entrada pendiente que se borra sola (EntradaPendiente) |
 | T-100 | Pendiente | 🟡 media | 🟡 media | 0 | MCP en Rust: call_frontend usa EntradaPendiente |
