@@ -8185,11 +8185,11 @@
     {
       "id": "T-101",
       "title": "MCP en Rust: rechazar puertos por debajo de 1024",
-      "status": "pendiente",
+      "status": "hecha",
       "relatedTo": null,
       "created": "2026-11-25T16:00:53Z",
-      "updated": "2026-11-29T12:36:55Z",
-      "attempts": 2,
+      "updated": "2026-11-29T13:42:29Z",
+      "attempts": 3,
       "requests": [
         {
           "at": "2026-11-25T16:00:53Z",
@@ -8218,7 +8218,7 @@
           "note": "La revisión automática aprobó el trabajo, pero las pruebas no pasan (log en logs/). Corrige lo que fallen."
         }
       ],
-      "baseTree": "5e605e2e294bb983792ff29510f559111bc9459e",
+      "baseTree": "d3ffdc9b0397e61cccd53af9ec4f3b5fc5e1bac6",
       "history": [
         {
           "at": "2026-11-25T16:00:53Z",
@@ -8268,6 +8268,26 @@
           "at": "2026-11-29T12:36:55Z",
           "event": "devuelta a MiniMax",
           "note": "La revisión automática aprobó el trabajo, pero las pruebas no pasan (log en logs/). Corrige lo que fallen."
+        },
+        {
+          "at": "2026-11-29T12:37:07Z",
+          "event": "foto del árbol",
+          "note": "d3ffdc9b03"
+        },
+        {
+          "at": "2026-11-29T12:37:07Z",
+          "event": "estado → en_curso",
+          "note": "MiniMax (minimax/MiniMax-M3.1-Flash en OpenCode) empieza; registro en .tasks/logs/T-101-20261129-133707.log"
+        },
+        {
+          "at": "2026-11-29T13:32:04Z",
+          "event": "estado → en_revision",
+          "note": "MiniMax ha terminado"
+        },
+        {
+          "at": "2026-11-29T13:42:29Z",
+          "event": "estado → hecha",
+          "note": "Aprobada por la revisión automática; pruebas en verde y commit hecho."
         }
       ],
       "reto": {

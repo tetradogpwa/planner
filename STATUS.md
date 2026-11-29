@@ -5,21 +5,21 @@
 > de cada tarea (dificultad y delicadeza) la hace MiniMax con
 > `tools/minimax/evaluar.sh`. No lo edites a mano: se sobrescribe.
 
-Actualizado: 2026-11-29 12:36 UTC
+Actualizado: 2026-11-29 13:42 UTC
 
 ## Ahora
 
-**T-101 · MCP en Rust: rechazar puertos por debajo de 1024**
+**T-102 · MCP en Rust: arrancar y parar el servidor por turnos**
 
-- Estado: Siguiente en la cola · intentos en total: 2 · correcciones recibidas: 2
-- Dificultad: 🟢 fácil · Delicadeza: 🟢 baja
-- Reto: Se añade una comprobación que rechaza los puertos reservados del sistema y el cero, con el mensaje en español. El código está dado y las seis pruebas son directas.
+- Estado: Siguiente en la cola · intentos en total: 0 · correcciones recibidas: 0
+- Dificultad: 🔴 difícil · Delicadeza: 🔴 alta
+- Reto: Arrancar y parar el servidor de asistentes se turnan con un cerrojo para que dos pulsaciones a la vez no se pisen. Es un reto delicado: si parar se llama desde arrancar, la app se queda colgada para siempre.
 
 ## Resumen
 
-- Abiertas: 7 (0 sin evaluar)
-- Dificultad: 🟢 3 fácil · 🟡 3 media · 🔴 1 difícil
-- Delicadeza: 🟢 1 baja · 🟡 4 media · 🔴 2 alta
+- Abiertas: 6 (0 sin evaluar)
+- Dificultad: 🟢 2 fácil · 🟡 3 media · 🔴 1 difícil
+- Delicadeza: 🟢 0 baja · 🟡 4 media · 🔴 2 alta
 
 **Dificultad**: cuánto trabajo y riesgo de equivocarse tiene la tarea.
 **Delicadeza**: cuánto daño haría un error que se colara (datos del
@@ -29,7 +29,6 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 
 | Tarea | Estado | Dificultad | Delicadeza | Intentos | Título |
 |---|---|---|---|---|---|
-| T-101 | Pendiente | 🟢 fácil | 🟢 baja | 2 | MCP en Rust: rechazar puertos por debajo de 1024 |
 | T-102 | Pendiente | 🔴 difícil | 🔴 alta | 0 | MCP en Rust: arrancar y parar el servidor por turnos |
 | T-103 | Pendiente | 🟢 fácil | 🟡 media | 0 | Una sola función para bloquear la app detrás de una pantalla |
 | T-104 | Pendiente | 🟡 media | 🟡 media | 0 | La pantalla de términos atrapa el foco y bloquea la app de detrás |
@@ -38,12 +37,6 @@ usuario, seguridad, textos legales, lo que ve todo el mundo).
 | T-108 | Pendiente | 🟡 media | 🟡 media | 0 | Editar un color con un tema predefinido activo parte de ese tema y aplica el cambio |
 
 ## El reto de cada tarea
-
-### T-101 · MCP en Rust: rechazar puertos por debajo de 1024
-
-🟢 fácil · delicadeza 🟢 baja
-
-Se añade una comprobación que rechaza los puertos reservados del sistema y el cero, con el mensaje en español. El código está dado y las seis pruebas son directas.
 
 ### T-102 · MCP en Rust: arrancar y parar el servidor por turnos
 
@@ -83,8 +76,8 @@ Al editar un color con un tema predefinido, el cambio se guardará y partirá de
 
 ## Últimas terminadas
 
+- T-101 · MCP en Rust: rechazar puertos por debajo de 1024 (2026-11-29, 3 intentos)
 - T-100 · MCP en Rust: call_frontend usa EntradaPendiente (2026-11-29, 1 intento)
 - T-099 · MCP en Rust: una entrada pendiente que se borra sola (EntradaPendiente) (2026-11-29, 1 intento)
 - T-098 · La copia de seguridad incluye los temas guardados (2026-11-29, 1 intento)
 - T-097 · Deshacer varios borrados en otro orden deja cada tarea en su sitio (2026-11-29, 3 intentos)
-- T-096 · Deshacer «Borrar todo» no borra las tareas creadas después (2026-11-28, 1 intento)
